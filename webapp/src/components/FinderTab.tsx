@@ -204,6 +204,101 @@ const CONTEXT_OPTIONS: Array<{
 
 const QUICK_AMOUNTS = [150, 500, 1500, 3000, 10000];
 const BILLING_DAY_OPTIONS = Array.from({ length: 28 }, (_, idx) => idx + 1);
+const FINDER_SEARCH_STORAGE_KEY = 'finder_last_search_2027';
+
+interface PersistedFinderSearch {
+  query: string;
+  selectedMerchant: Merchant | null;
+  isVirtual: boolean;
+  spendContext: SpendContextMode;
+  activeScenarioId: string | null;
+  plannedAmountText: string;
+}
+
+let lastFinderSearchCache: PersistedFinderSearch | null = null;
+
+function loadInitialFinderSearch(
+  merchants: Merchant[],
+  defaultMerchant: Merchant | undefined,
+): PersistedFinderSearch {
+  const fallback: PersistedFinderSearch = {
+    query: defaultMerchant?.name || '',
+    selectedMerchant: defaultMerchant || null,
+    isVirtual: false,
+    spendContext: 'auto',
+    activeScenarioId: null,
+    plannedAmountText: '',
+  };
+
+  let saved: PersistedFinderSearch | null = lastFinderSearchCache;
+  if (!saved) {
+    try {
+      const raw = window.sessionStorage.getItem(FINDER_SEARCH_STORAGE_KEY);
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          saved = parsed as PersistedFinderSearch;
+        }
+      }
+    } catch {
+      saved = null;
+    }
+  }
+
+  if (!saved) return fallback;
+
+  const safeContext: SpendContextMode =
+    saved.spendContext === 'domestic_physical' ||
+    saved.spendContext === 'online' ||
+    saved.spendContext === 'overseas'
+      ? saved.spendContext
+      : 'auto';
+  const safePlannedAmountText =
+    typeof saved.plannedAmountText === 'string' ? saved.plannedAmountText : '';
+  const savedQuery = typeof saved.query === 'string' ? saved.query : '';
+
+  if (typeof saved.activeScenarioId === 'string' && saved.activeScenarioId) {
+    const sc = QUICK_SCENARIOS.find((item) => item.id === saved.activeScenarioId);
+    if (sc) {
+      return {
+        query: savedQuery.trim() ? savedQuery : sc.merchant.name,
+        selectedMerchant: sc.merchant,
+        isVirtual: false,
+        spendContext: safeContext === 'auto' ? sc.context : safeContext,
+        activeScenarioId: sc.id,
+        plannedAmountText: safePlannedAmountText,
+      };
+    }
+  }
+
+  if (saved.isVirtual && savedQuery.trim()) {
+    const resolved = resolveMerchantFromQuery(savedQuery.trim(), merchants);
+    return {
+      query: savedQuery,
+      selectedMerchant: resolved.merchant,
+      isVirtual: resolved.isVirtual,
+      spendContext: safeContext,
+      activeScenarioId: null,
+      plannedAmountText: safePlannedAmountText,
+    };
+  }
+
+  if (saved.selectedMerchant?.id) {
+    const matched = merchants.find((m) => m.id === saved.selectedMerchant?.id);
+    if (matched) {
+      return {
+        query: savedQuery.trim() ? savedQuery : matched.name,
+        selectedMerchant: matched,
+        isVirtual: false,
+        spendContext: safeContext,
+        activeScenarioId: null,
+        plannedAmountText: safePlannedAmountText,
+      };
+    }
+  }
+
+  return fallback;
+}
 
 export function FinderTab({
   merchants,
@@ -233,14 +328,21 @@ export function FinderTab({
     () => merchants.find((m) => m.id === 'mcdonalds') ?? merchants[0],
     [merchants],
   );
-
-  const [query, setQuery] = useState<string>(defaultMerchant?.name || '');
-  const [selectedMerchant, setSelectedMerchant] = useState<Merchant | null>(
-    defaultMerchant || null,
+  const [initialSearch] = useState<PersistedFinderSearch>(() =>
+    loadInitialFinderSearch(merchants, defaultMerchant),
   );
-  const [isVirtual, setIsVirtual] = useState<boolean>(false);
-  const [spendContext, setSpendContext] = useState<SpendContextMode>('auto');
-  const [activeScenarioId, setActiveScenarioId] = useState<string | null>(null);
+
+  const [query, setQuery] = useState<string>(initialSearch.query);
+  const [selectedMerchant, setSelectedMerchant] = useState<Merchant | null>(
+    initialSearch.selectedMerchant,
+  );
+  const [isVirtual, setIsVirtual] = useState<boolean>(initialSearch.isVirtual);
+  const [spendContext, setSpendContext] = useState<SpendContextMode>(
+    initialSearch.spendContext,
+  );
+  const [activeScenarioId, setActiveScenarioId] = useState<string | null>(
+    initialSearch.activeScenarioId,
+  );
   const [dropdownOpen, setDropdownOpen] = useState<boolean>(false);
   const [showAllOtherCards, setShowAllOtherCards] = useState<boolean>(false);
   const [onlyCashOrFlex, setOnlyCashOrFlex] = useState<boolean>(false);
@@ -248,7 +350,9 @@ export function FinderTab({
   const [expandedCardIds, setExpandedCardIds] = useState<Record<string, boolean>>({});
   const [merchantNotesOpen, setMerchantNotesOpen] = useState<boolean>(false);
   const [addModalOpen, setAddModalOpen] = useState<boolean>(false);
-  const [plannedAmountText, setPlannedAmountText] = useState<string>('');
+  const [plannedAmountText, setPlannedAmountText] = useState<string>(
+    initialSearch.plannedAmountText,
+  );
   const [useNextCycleMap, setUseNextCycleMap] = useState<Record<string, boolean>>({});
   const [loggedToastMap, setLoggedToastMap] = useState<Record<string, string>>({});
 
@@ -259,6 +363,33 @@ export function FinderTab({
     const num = Number(plannedAmountText);
     return Number.isFinite(num) && num > 0 ? Math.round(num) : 0;
   }, [plannedAmountText]);
+
+  useEffect(() => {
+    const snapshot: PersistedFinderSearch = {
+      query,
+      selectedMerchant,
+      isVirtual,
+      spendContext,
+      activeScenarioId,
+      plannedAmountText,
+    };
+    lastFinderSearchCache = snapshot;
+    try {
+      window.sessionStorage.setItem(
+        FINDER_SEARCH_STORAGE_KEY,
+        JSON.stringify(snapshot),
+      );
+    } catch {
+      // Ignore sessionStorage quota or privacy mode errors
+    }
+  }, [
+    query,
+    selectedMerchant,
+    isVirtual,
+    spendContext,
+    activeScenarioId,
+    plannedAmountText,
+  ]);
 
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
