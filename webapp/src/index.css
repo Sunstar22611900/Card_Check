@@ -2540,6 +2540,37 @@ select {
   margin-top: 2px;
 }
 
+.billing-missing-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.billing-missing-bank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.billing-missing-bank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(180, 83, 9, 0.18);
+}
+
+.billing-missing-bank-name {
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
 .reg-checklist {
   display: flex;
   flex-direction: column;

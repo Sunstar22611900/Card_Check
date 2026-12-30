@@ -1,5 +1,6 @@
 import {
   STANDARD_PAYMENTS,
+  type BankBillingDays,
   type CardDetail,
   type CardPlanOption,
   type CardRegistrationItem,
@@ -17,6 +18,7 @@ import {
 } from '../types/creditCard';
 
 export const USER_CARD_SETTINGS_KEY = 'my_card_settings_2027';
+export const USER_BANK_BILLING_DAYS_KEY = 'my_bank_billing_days_2027';
 export const USER_REG_CHECKS_KEY = 'my_card_reg_checks_2027';
 export const USER_SPEND_LEDGER_KEY = 'my_card_spend_ledger_2027';
 export const USER_PREFERRED_PAYMENTS_KEY = 'my_preferred_payments_2027';
@@ -73,6 +75,81 @@ export function saveUserCardSettings(settings: UserCardSettings): void {
   } catch {
     // Ignore storage quota errors
   }
+}
+
+export function deriveBankBillingDaysFromCardSettings(
+  cards: Pick<CardDetail, 'id' | 'bank'>[],
+  cardSettings: UserCardSettings,
+  base: BankBillingDays = {},
+): BankBillingDays {
+  const result: BankBillingDays = {};
+  for (const [bank, day] of Object.entries(base)) {
+    if (typeof day === 'number' && Number.isFinite(day) && day >= 1 && day <= 31) {
+      result[bank] = Math.round(day);
+    }
+  }
+  for (const card of cards) {
+    const legacyDay = cardSettings[card.id]?.billingDay;
+    if (
+      typeof legacyDay === 'number' &&
+      Number.isFinite(legacyDay) &&
+      legacyDay >= 1 &&
+      legacyDay <= 31 &&
+      !(card.bank in result)
+    ) {
+      result[card.bank] = Math.round(legacyDay);
+    }
+  }
+  return result;
+}
+
+export function loadBankBillingDays(
+  cards: Pick<CardDetail, 'id' | 'bank'>[],
+  legacyCardSettings?: UserCardSettings,
+): BankBillingDays {
+  let stored: BankBillingDays = {};
+  try {
+    const raw = window.localStorage.getItem(USER_BANK_BILLING_DAYS_KEY);
+    if (raw) {
+      const parsed: unknown = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        const cleaned: BankBillingDays = {};
+        for (const [bank, day] of Object.entries(parsed)) {
+          if (typeof day === 'number' && Number.isFinite(day) && day >= 1 && day <= 31) {
+            cleaned[bank] = Math.round(day);
+          }
+        }
+        stored = cleaned;
+      }
+    }
+  } catch {
+    stored = {};
+  }
+  return deriveBankBillingDaysFromCardSettings(cards, legacyCardSettings || {}, stored);
+}
+
+export function saveBankBillingDays(map: BankBillingDays): void {
+  try {
+    window.localStorage.setItem(USER_BANK_BILLING_DAYS_KEY, JSON.stringify(map));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function getEffectiveBillingDay(
+  card: Pick<CardDetail, 'id' | 'bank'>,
+  bankBillingDays: BankBillingDays,
+  cardSetting?: UserCardSetting,
+): number | undefined {
+  const fromBank = bankBillingDays[card.bank];
+  if (typeof fromBank === 'number' && Number.isFinite(fromBank) && fromBank >= 1 && fromBank <= 31) {
+    return Math.round(fromBank);
+  }
+  const fromCard = cardSetting?.billingDay;
+  if (typeof fromCard === 'number' && Number.isFinite(fromCard) && fromCard >= 1 && fromCard <= 31) {
+    return Math.round(fromCard);
+  }
+  return undefined;
 }
 
 export function loadRegistrationChecks(): RegistrationCheckMap {

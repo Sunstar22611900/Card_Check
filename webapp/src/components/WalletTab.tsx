@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import {
   STANDARD_PAYMENTS,
+  type BankBillingDays,
   type CardDetail,
   type CardRegistrationItem,
   type PaymentMethod,
@@ -46,6 +47,7 @@ import {
   getCardPlanOptions,
   getCardTierOptions,
   getCardTransitOptions,
+  getEffectiveBillingDay,
   getEffectiveNetwork,
   getEffectiveTier,
   getEffectiveTransitCard,
@@ -57,6 +59,7 @@ interface WalletTabProps {
   cards: CardDetail[];
   myCardIds: string[];
   cardSettings: UserCardSettings;
+  bankBillingDays: BankBillingDays;
   regChecks: RegistrationCheckMap;
   spendLedger: SpendLedgerEntry[];
   preferredPayments: PaymentMethod[];
@@ -66,7 +69,7 @@ interface WalletTabProps {
   onClearAll: () => void;
   onApplyStarterPack: () => void;
   onSelectCardDetail: (card: CardDetail) => void;
-  onSetBillingDay: (cardId: string, billingDay: number | undefined) => void;
+  onSetBankBillingDay: (bank: string, billingDay: number | undefined) => void;
   onUpdateCardSetting: (cardId: string, patch: Partial<UserCardSetting>) => void;
   onToggleRegCheck: (periodKey: string) => void;
   onDeleteSpendEntry: (entryId: string) => void;
@@ -88,6 +91,7 @@ export function WalletTab({
   cards,
   myCardIds,
   cardSettings,
+  bankBillingDays,
   regChecks,
   spendLedger,
   preferredPayments,
@@ -97,7 +101,7 @@ export function WalletTab({
   onClearAll,
   onApplyStarterPack,
   onSelectCardDetail,
-  onSetBillingDay,
+  onSetBankBillingDay,
   onUpdateCardSetting,
   onToggleRegCheck,
   onDeleteSpendEntry,
@@ -145,15 +149,25 @@ export function WalletTab({
     [ownedRegistrations],
   );
 
-  const missingBillingDayCards = useMemo(
-    () =>
-      ownedCards.filter(
-        (c) =>
-          c.cycleType === 'billing_cycle' &&
-          !(typeof cardSettings[c.id]?.billingDay === 'number'),
-      ),
-    [ownedCards, cardSettings],
-  );
+  const missingBillingDayBanks = useMemo(() => {
+    const bankMap = new Map<string, CardDetail[]>();
+    for (const card of ownedCards) {
+      if (card.cycleType !== 'billing_cycle') continue;
+      if (
+        typeof getEffectiveBillingDay(card, bankBillingDays, cardSettings[card.id]) ===
+        'number'
+      ) {
+        continue;
+      }
+      const list = bankMap.get(card.bank) || [];
+      list.push(card);
+      bankMap.set(card.bank, list);
+    }
+    return Array.from(bankMap.entries()).map(([bank, bankCards]) => ({
+      bank,
+      cards: bankCards,
+    }));
+  }, [ownedCards, bankBillingDays, cardSettings]);
 
   const missingVariantCards = useMemo(
     () =>
@@ -346,7 +360,7 @@ export function WalletTab({
       ) : (
         <>
           {(ownedRegistrations.length > 0 ||
-            missingBillingDayCards.length > 0 ||
+            missingBillingDayBanks.length > 0 ||
             missingVariantCards.length > 0) && (
             <section className="wallet-reminders-panel">
               <button
@@ -364,9 +378,9 @@ export function WalletTab({
                   ) : ownedRegistrations.length > 0 ? (
                     <span className="reminder-badge-done">登錄已確認</span>
                   ) : null}
-                  {missingBillingDayCards.length > 0 && (
+                  {missingBillingDayBanks.length > 0 && (
                     <span className="reminder-badge-pending">
-                      {missingBillingDayCards.length} 張未設結帳日
+                      {missingBillingDayBanks.length} 家銀行未設結帳日
                     </span>
                   )}
                   {missingVariantCards.length > 0 && (
@@ -393,13 +407,37 @@ export function WalletTab({
                     </div>
                   )}
 
-                  {missingBillingDayCards.length > 0 && (
+                  {missingBillingDayBanks.length > 0 && (
                     <div className="billing-missing-alert">
                       <CalendarClock size={16} />
-                      <div>
-                        <strong>結帳日尚未設定：</strong>
-                        {missingBillingDayCards.map((c) => `${c.bank}${c.name}`).join('、')}{' '}
-                        是以每月結帳週期計算上限，點下方卡片可設定結帳日。
+                      <div className="billing-missing-content">
+                        <div>
+                          <strong>結帳日尚未設定（同銀行信用卡共用，設定一次即可）：</strong>
+                        </div>
+                        <div className="billing-missing-bank-list">
+                          {missingBillingDayBanks.map(({ bank, cards: bankCards }) => (
+                            <div key={bank} className="billing-missing-bank-row">
+                              <span className="billing-missing-bank-name">
+                                {bank}（{bankCards.map((c) => c.name).join('、')}）
+                              </span>
+                              <select
+                                className="billing-day-select"
+                                value=""
+                                onChange={(e) => {
+                                  const val = e.target.value;
+                                  onSetBankBillingDay(bank, val ? Number(val) : undefined);
+                                }}
+                              >
+                                <option value="">請選擇結帳日</option>
+                                {BILLING_DAY_OPTIONS.map((d) => (
+                                  <option key={d} value={d}>
+                                    每月 {d} 日
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   )}
@@ -491,7 +529,7 @@ export function WalletTab({
                 const isConfirmed = card.status2027 === 'confirmed_2027';
                 const domesticBase = getBaseRateInfo(card.baseRates?.domestic);
                 const userSetting = cardSettings[card.id];
-                const userBillingDay = userSetting?.billingDay;
+                const userBillingDay = getEffectiveBillingDay(card, bankBillingDays, userSetting);
                 const cycleDesc = getCycleDescriptor(card.cycleType, userBillingDay);
                 const cardRegItems = getEligibleRegistrations(card, userSetting);
                 const networks = getCardNetworks(card);
@@ -584,11 +622,12 @@ export function WalletTab({
                           方案：{userSetting.selectedPlan}
                         </span>
                       )}
-                      {typeof userBillingDay === 'number' && (
-                        <span className="variant-fixed-pill">
-                          {userBillingDay} 日結帳
-                        </span>
-                      )}
+                      {card.cycleType === 'billing_cycle' &&
+                        typeof userBillingDay === 'number' && (
+                          <span className="variant-fixed-pill">
+                            {userBillingDay} 日結帳
+                          </span>
+                        )}
                       {cardCycleSpent > 0 && (
                         <span className="variant-fixed-pill spent">
                           已記 NT${cardCycleSpent.toLocaleString()}
@@ -725,17 +764,16 @@ export function WalletTab({
                             {cycleDesc.cycleLabel}
                           </span>
 
-                          {(card.cycleType === 'billing_cycle' ||
-                            typeof userBillingDay === 'number') && (
+                          {card.cycleType === 'billing_cycle' && (
                             <label className="billing-day-label">
-                              <span>結帳日：</span>
+                              <span>{card.bank}結帳日（同銀行共用）：</span>
                               <select
                                 className="billing-day-select"
                                 value={userBillingDay ?? ''}
                                 onChange={(e) => {
                                   const val = e.target.value;
-                                  onSetBillingDay(
-                                    card.id,
+                                  onSetBankBillingDay(
+                                    card.bank,
                                     val ? Number(val) : undefined,
                                   );
                                 }}

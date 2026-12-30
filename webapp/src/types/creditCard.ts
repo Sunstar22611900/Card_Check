@@ -114,6 +114,8 @@ export interface UserCardSetting {
 
 export type UserCardSettings = Record<string, UserCardSetting>;
 
+export type BankBillingDays = Record<string, number>;
+
 export type RegistrationCheckMap = Record<string, boolean>;
 
 export interface SpendLedgerEntry {

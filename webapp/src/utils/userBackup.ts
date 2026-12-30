@@ -1,5 +1,6 @@
 import {
   STANDARD_PAYMENTS,
+  type BankBillingDays,
   type Merchant,
   type PaymentMethod,
   type RegistrationCheckMap,
@@ -12,6 +13,7 @@ export interface UserBackupPayload {
   exportedAt: string;
   myCardIds: string[];
   cardSettings: UserCardSettings;
+  bankBillingDays?: BankBillingDays;
   regChecks: RegistrationCheckMap;
   spendLedger: SpendLedgerEntry[];
   customMerchants: Merchant[];
@@ -104,9 +106,25 @@ export function validateBackupPayload(raw: unknown): BackupParseResult {
       )
     : undefined;
 
+  let bankBillingDays: BankBillingDays | undefined;
+  if (
+    obj.bankBillingDays &&
+    typeof obj.bankBillingDays === 'object' &&
+    !Array.isArray(obj.bankBillingDays)
+  ) {
+    const parsedBankDays: BankBillingDays = {};
+    for (const [bank, val] of Object.entries(obj.bankBillingDays)) {
+      if (typeof val === 'number' && Number.isFinite(val) && val >= 1 && val <= 31) {
+        parsedBankDays[bank] = Math.round(val);
+      }
+    }
+    bankBillingDays = parsedBankDays;
+  }
+
   if (
     myCardIds.length === 0 &&
     Object.keys(cardSettings).length === 0 &&
+    (!bankBillingDays || Object.keys(bankBillingDays).length === 0) &&
     Object.keys(regChecks).length === 0 &&
     spendLedger.length === 0 &&
     customMerchants.length === 0 &&
@@ -128,6 +146,7 @@ export function validateBackupPayload(raw: unknown): BackupParseResult {
           : new Date().toISOString(),
       myCardIds,
       cardSettings,
+      ...(bankBillingDays ? { bankBillingDays } : {}),
       regChecks,
       spendLedger,
       customMerchants,
@@ -258,11 +277,17 @@ export function mergeUserBackups(
         )
       : incoming.preferredPayments ?? current.preferredPayments;
 
+  const mergedBankBillingDays =
+    current.bankBillingDays || incoming.bankBillingDays
+      ? { ...(current.bankBillingDays || {}), ...(incoming.bankBillingDays || {}) }
+      : undefined;
+
   return {
     version: 1,
     exportedAt: new Date().toISOString(),
     myCardIds: mergedCardIds,
     cardSettings: mergedCardSettings,
+    ...(mergedBankBillingDays ? { bankBillingDays: mergedBankBillingDays } : {}),
     regChecks: mergedRegChecks,
     spendLedger: mergedLedger,
     customMerchants: Array.from(merchantMap.values()),

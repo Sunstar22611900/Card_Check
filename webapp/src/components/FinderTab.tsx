@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import {
   STANDARD_PAYMENTS,
+  type BankBillingDays,
   type CardDetail,
   type CardRecommendation,
   type CategoryName,
@@ -59,6 +60,7 @@ import {
   getCardPlanOptions,
   getCardTierOptions,
   getCardTransitOptions,
+  getEffectiveBillingDay,
   getEffectiveNetwork,
   getEffectiveTier,
   getEffectiveTransitCard,
@@ -74,6 +76,7 @@ interface FinderTabProps {
   myCardIds: string[];
   expiredCount: number;
   cardSettings: UserCardSettings;
+  bankBillingDays: BankBillingDays;
   regChecks: RegistrationCheckMap;
   spendLedger: SpendLedgerEntry[];
   preferredPayments: PaymentMethod[];
@@ -85,7 +88,7 @@ interface FinderTabProps {
   onAddCustomMerchant: (merchant: Merchant) => void;
   onDeleteCustomMerchant: (merchantId: string) => void;
   onOpenDataSync: () => void;
-  onSetBillingDay: (cardId: string, billingDay: number | undefined) => void;
+  onSetBankBillingDay: (bank: string, billingDay: number | undefined) => void;
   onUpdateCardSetting: (cardId: string, patch: Partial<UserCardSetting>) => void;
   onToggleRegCheck: (periodKey: string) => void;
   onAddSpendEntry: (entry: Omit<SpendLedgerEntry, 'id'>) => void;
@@ -209,6 +212,7 @@ export function FinderTab({
   myCardIds,
   expiredCount,
   cardSettings,
+  bankBillingDays,
   regChecks,
   spendLedger,
   preferredPayments,
@@ -220,7 +224,7 @@ export function FinderTab({
   onAddCustomMerchant,
   onDeleteCustomMerchant,
   onOpenDataSync,
-  onSetBillingDay,
+  onSetBankBillingDay,
   onUpdateCardSetting,
   onToggleRegCheck,
   onAddSpendEntry,
@@ -481,7 +485,7 @@ export function FinderTab({
     const effectiveTier = getEffectiveTier(card, userSetting);
 
     // 計算持有卡上限／週期摘要（即使卡片收合也會顯示一行極簡額度條）
-    const userBillingDay = userSetting?.billingDay;
+    const userBillingDay = getEffectiveBillingDay(card, bankBillingDays, userSetting);
     const effectiveCycleType = bestRule?.cycleType ?? card.cycleType;
     const cycleDesc = getCycleDescriptor(effectiveCycleType, userBillingDay);
     const canSwitchNextCycle = Boolean(
@@ -897,13 +901,13 @@ export function FinderTab({
 
                         {effectiveCycleType === 'billing_cycle' && cycleDesc.needsBillingDay && (
                           <div className="tracker-inline-billing">
-                            <span>每月結帳日：</span>
+                            <span>{card.bank}每月結帳日（同銀行共用）：</span>
                             <select
                               className="billing-day-select"
                               value=""
                               onChange={(e) => {
                                 const val = e.target.value;
-                                onSetBillingDay(card.id, val ? Number(val) : undefined);
+                                onSetBankBillingDay(card.bank, val ? Number(val) : undefined);
                               }}
                             >
                               <option value="">請選擇（1～28 日）</option>

@@ -3773,8 +3773,8 @@
       "Google Pay",
       "運動健身"
     ],
-    "cycleType": "billing_cycle",
-    "cycleNote": "運動任務依日曆月統計（須當月達 10,000 大卡）；加碼點數按帳單／月上限 200 點（約刷 6,667 元）。",
+    "cycleType": "calendar_month",
+    "cycleNote": "運動任務與加碼回饋皆依日曆月（每月 1 日～月底）計算，月上限 200 點（約刷 6,667 元）。",
     "registrations": [
       {
         "id": "sport-dacard-sync",
@@ -10836,6 +10836,319 @@
     ],
     "availableTransitCards": [
       "無交通卡"
+    ]
+  },
+  {
+    "id": "ctbc-cht",
+    "rank": 53,
+    "bank": "中國信託",
+    "name": "中華電信聯名卡",
+    "cardNetwork": [
+      "Visa",
+      "Mastercard"
+    ],
+    "availableTransitCards": [
+      "悠遊卡",
+      "一卡通",
+      "無交通卡"
+    ],
+    "rewardType": "Hami Point",
+    "rewardTypeNote": "1 Hami Point = 1 元，可折抵中華電信帳單、中華／神腦門市消費，或於 Hami Point 商城兌換超商／全聯／家樂福電子票券與跨平台點數（須選擇「Hami Point 回饋計畫」）。",
+    "status2027": "pending_2027_using_2026h2",
+    "validPeriod": "2026/01/01 - 2026/12/31（2027 最新權益依中信與中華電信官網公告為準，暫列現行 Hami Point 回饋方案）",
+    "officialUrl": "https://www.ctbcbank.com/twrbo/zh_tw/cc_index/cc_product/cc_introduction_index/C_CHT.html",
+    "summary": "【暫列現行權益】中華電信用戶必備聯名卡！選擇 Hami Point 回饋計畫，代扣中華電信費享 2%（月上限 300 點）、中華／神腦門市與七大生活通路最高 3%（基本 1% 無上限＋加碼最高 2%，加碼合併月上限 300 點），國內一般 1%、海外 2% 無上限，並享國際漫遊 85 折起。",
+    "annualFee": "御璽／鈦金卡首年免年費，次年年費 1,800 元；申請電子／行動帳單或年消費達標可享免年費（鼎極卡依中信頂級卡門檻辦理）。",
+    "requirements": [
+      "須選擇「Hami Point 回饋計畫」方可享有 Hami Point 點數回饋",
+      "中華電信資費 2% 回饋須設定以本聯名卡定期自動代扣繳",
+      "定期代扣繳與指定／七大生活通路加碼合併計算，每戶每月上限 300 點"
+    ],
+    "pitfalls": [
+      "代扣繳電信費與指定／七大生活通路之加碼回饋合併計算，每戶每月上限 300 點",
+      "超商（7-11/全家/萊爾富/OK）、全聯、非中華電信之水電瓦斯公用事業、稅款與分期付款不提供點數回饋",
+      "Hami Point 點數具有使用期限，建議定期折抵電信帳單或兌換票券以免逾期歸零"
+    ],
+    "baseRates": {
+      "domestic": {
+        "rate": 1,
+        "maxRate": 1,
+        "cap": "無上限",
+        "condition": "須選擇「Hami Point 回饋計畫」",
+        "note": "國內一般消費基本 1% Hami Point 無上限"
+      },
+      "overseas": {
+        "rate": 2,
+        "maxRate": 2,
+        "cap": "無上限",
+        "condition": "須選擇「Hami Point 回饋計畫」",
+        "note": "國外消費最高 2%（基本 1% 無上限＋加碼 1%）"
+      }
+    },
+    "rules": [
+      {
+        "id": "ctbc_cht_telecom_2pct",
+        "title": "定期代扣繳中華電信資費 2%",
+        "rate": 2,
+        "maxRate": 2,
+        "cap": "與指定通路加碼合併計算，每戶每月上限 300 點",
+        "minSpend": "無低消",
+        "paymentMethods": [
+          "線上刷卡",
+          "實體刷卡"
+        ],
+        "categories": [
+          "繳費"
+        ],
+        "merchants": [
+          "水電瓦斯電信費"
+        ],
+        "exclusions": [
+          "非中華電信之水電瓦斯與其他電信帳單",
+          "7-ELEVEN",
+          "全家便利商店",
+          "萊爾富",
+          "OK超商",
+          "稅款"
+        ],
+        "condition": "須設定中華電信帳單定期代扣繳，並選擇 Hami Point 回饋計畫",
+        "note": "涵蓋中華電信行動電話、市話、寬頻與 MOD 定期代扣繳；加碼合併月上限 300 點",
+        "maxEligibleSpend": 15000,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "ctbc_cht_bonus"
+      },
+      {
+        "id": "ctbc_cht_life_3pct",
+        "title": "中華／神腦門市與七大生活通路最高 3%",
+        "rate": 2,
+        "maxRate": 3,
+        "cap": "基本 1% 無上限＋指定通路加碼（與電信代扣合併月上限 300 點）",
+        "minSpend": "無低消",
+        "paymentMethods": [
+          "實體刷卡",
+          "線上刷卡",
+          "Apple Pay",
+          "Google Pay"
+        ],
+        "categories": [
+          "網購",
+          "外送",
+          "影音訂閱",
+          "交通",
+          "藥妝"
+        ],
+        "merchants": [
+          "蝦皮購物",
+          "PChome 24h",
+          "Yahoo購物中心",
+          "寶雅",
+          "foodpanda",
+          "Uber Eats",
+          "Netflix",
+          "Disney+",
+          "Steam / PlayStation / Nintendo 遊戲平台",
+          "iRent / GoShare / WeMo",
+          "Klook / KKday"
+        ],
+        "exclusions": [
+          "7-ELEVEN",
+          "全家便利商店",
+          "萊爾富",
+          "OK超商",
+          "全聯福利中心",
+          "分期付款"
+        ],
+        "condition": "須選擇 Hami Point 回饋計畫；涵蓋中華／神腦門市、Hami Pay 掃碼及網購、影視、遊戲、外送、學習、行車、旅遊七大生活通路",
+        "note": "依卡別與指定／生活通路等級享 2%～3%（中華電信 VIP 不定期另有專屬加碼活動）",
+        "maxEligibleSpend": 15000,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "ctbc_cht_bonus"
+      }
+    ],
+    "tags": [
+      "中華電信",
+      "電信費代扣",
+      "Hami Point",
+      "七大生活通路",
+      "漫遊85折"
+    ],
+    "cycleType": "calendar_month",
+    "cycleNote": "指定通路與中華電信費加碼點數合併按日曆月每戶上限 300 點計算。",
+    "registrations": []
+  },
+  {
+    "id": "tcb-ienjoy",
+    "rank": 54,
+    "bank": "合作金庫",
+    "name": "i 享樂生活卡",
+    "cardNetwork": [
+      "Visa",
+      "Mastercard"
+    ],
+    "availableTransitCards": [
+      "悠遊卡"
+    ],
+    "rewardType": "現金回饋",
+    "rewardTypeNote": "次期帳單自動折抵消費款（免手動兌換）。",
+    "status2027": "pending_2027_using_2026h2",
+    "validPeriod": "2026/01/01 - 2026/12/31（2027 最新權益依合庫官網公告為準，暫列現行 4 大通路加碼權益）",
+    "officialUrl": "https://www.tcb-bank.com.tw/personal-banking/credit-card/intro/overview",
+    "summary": "【暫列現行權益】小資族行動支付與外送加油好卡！當期帳單一般消費滿 2,999 元，享 4 大指定通路（指定行動支付、外送、加油、健身娛樂售票）最高 5% 現金回饋（每類上限 100 元、每期合計上限 300 元）；國內一般 1%、海外 2% 無上限。",
+    "annualFee": "正卡年費 1,800 元，首年免年費；申請並使用電子帳單即享免年費。",
+    "requirements": [
+      "當期帳單新增一般消費須累積滿 NT$2,999（含）以上，當期方可享有 4 大指定通路最高 5% 回饋",
+      "4 大指定通路包含：指定行動支付、指定外送平台、加油站、指定健身娛樂與售票（World Gym／健身工廠／CURVES／年代售票／兩廳院售票）",
+      "每項通路每期回饋上限 100 元（約刷 2,000 元封頂），每卡每期加碼總上限 300 元"
+    ],
+    "pitfalls": [
+      "當期帳單新增一般消費未滿 2,999 元時，所有通路皆僅剩基本回饋 1%（海外 2%）",
+      "早期版本包含的「悠遊卡自動加值」與「電信費」已不在現行 4 大指定通路加碼名單內，勿誤以為仍有 5%",
+      "每類通路單期上限僅 100 元（約刷 2,000 元即達上限），且超商、全聯、繳費、稅款與分期付款不計入一般消費與 2,999 元門檻"
+    ],
+    "baseRates": {
+      "domestic": {
+        "rate": 1,
+        "maxRate": 1,
+        "cap": "無上限",
+        "note": "國內一般消費 1% 現金回饋無上限（不含超商、全聯、繳費、稅款、分期與悠遊卡自動加值）"
+      },
+      "overseas": {
+        "rate": 2,
+        "maxRate": 2,
+        "cap": "無上限",
+        "note": "國外一般消費 2% 現金回饋無上限"
+      }
+    },
+    "rules": [
+      {
+        "id": "tcb_ienjoy_pay_5pct",
+        "title": "當期滿 2,999 元｜指定行動支付（LINE Pay / 街口支付 / 悠遊付）最高 5%",
+        "rate": 5,
+        "maxRate": 5,
+        "cap": "該類每期回饋上限 100 元（約刷 2,000 元封頂）；全卡每期總上限 300 元",
+        "minSpend": "當期帳單新增一般消費滿 NT$2,999",
+        "paymentMethods": [
+          "LINE Pay",
+          "街口支付",
+          "悠遊付"
+        ],
+        "categories": [
+          "行動支付",
+          "餐飲",
+          "速食",
+          "咖啡",
+          "藥妝",
+          "網購",
+          "百貨"
+        ],
+        "merchants": [],
+        "exclusions": [
+          "7-ELEVEN",
+          "全家便利商店",
+          "萊爾富",
+          "OK超商",
+          "全聯福利中心",
+          "繳費",
+          "稅款",
+          "分期付款"
+        ],
+        "condition": "須當期帳單新增一般消費滿 NT$2,999；限綁定 LINE Pay、街口支付、橘子支付、悠遊付、歐付寶、Pi 拍錢包消費",
+        "note": "不含超商／全聯／繳費等非一般消費交易；單類上限 100 元",
+        "maxEligibleSpend": 2000,
+        "maxRewardAmount": 100,
+        "minSpendAmount": 2999,
+        "sharedCapGroup": "tcb_ienjoy_pay"
+      },
+      {
+        "id": "tcb_ienjoy_delivery_5pct",
+        "title": "當期滿 2,999 元｜指定外送平台（Uber Eats / foodpanda / Uber）最高 5%",
+        "rate": 5,
+        "maxRate": 5,
+        "cap": "該類每期回饋上限 100 元（約刷 2,000 元封頂）；全卡每期總上限 300 元",
+        "minSpend": "當期帳單新增一般消費滿 NT$2,999",
+        "paymentMethods": [
+          "線上刷卡",
+          "Apple Pay",
+          "Google Pay"
+        ],
+        "categories": [
+          "外送"
+        ],
+        "merchants": [
+          "Uber Eats",
+          "foodpanda",
+          "Uber"
+        ],
+        "exclusions": [
+          "分期付款"
+        ],
+        "condition": "須當期帳單新增一般消費滿 NT$2,999；適用於 Uber、Uber Eats、foodpanda",
+        "note": "外送單類每期上限 100 元，亦可搭配健身工廠／World Gym／CURVES／年代與兩廳院售票等第 4 類通路湊滿 300 元總上限",
+        "maxEligibleSpend": 2000,
+        "maxRewardAmount": 100,
+        "minSpendAmount": 2999,
+        "sharedCapGroup": "tcb_ienjoy_delivery"
+      },
+      {
+        "id": "tcb_ienjoy_gas_5pct",
+        "title": "當期滿 2,999 元｜加油站消費最高 5%",
+        "rate": 5,
+        "maxRate": 5,
+        "cap": "該類每期回饋上限 100 元（約刷 2,000 元封頂）；全卡每期總上限 300 元",
+        "minSpend": "當期帳單新增一般消費滿 NT$2,999",
+        "paymentMethods": [
+          "實體刷卡",
+          "Apple Pay",
+          "Google Pay"
+        ],
+        "categories": [
+          "加油"
+        ],
+        "merchants": [
+          "中油直營",
+          "台塑 / 全國加油站"
+        ],
+        "exclusions": [
+          "分期付款"
+        ],
+        "condition": "須當期帳單新增一般消費滿 NT$2,999；適用於台灣地區加油站（含中油直營等）",
+        "note": "加油單類每期回饋上限 100 元，須注意當期總一般消費達 2,999 元才享加碼",
+        "maxEligibleSpend": 2000,
+        "maxRewardAmount": 100,
+        "minSpendAmount": 2999,
+        "sharedCapGroup": "tcb_ienjoy_gas"
+      }
+    ],
+    "tags": [
+      "行動支付",
+      "外送",
+      "加油",
+      "健身娛樂",
+      "2999低消"
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "當期帳單一般消費滿 2,999 元門檻及 4 大通路加碼（每類上限 100 元、總上限 300 元）皆依「每期帳單週期」計算。",
+    "registrations": [],
+    "tierLabel": "當期帳單消費門檻",
+    "availableTiers": [
+      {
+        "name": "未滿 2,999 元",
+        "label": "當期一般消費未滿 2,999 元（國內 1% / 海外 2%）",
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "當期滿 2,999 元",
+            "rate": 1,
+            "maxRate": 1,
+            "maxEligibleSpend": null,
+            "maxRewardAmount": null
+          }
+        ]
+      },
+      {
+        "name": "滿 2,999 元（享 5%）",
+        "label": "當期一般消費滿 2,999 元（四大通路 5% / 每類上限 100）",
+        "isDefault": true
+      }
     ]
   }
 ]
