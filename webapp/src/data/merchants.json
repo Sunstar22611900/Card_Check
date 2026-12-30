@@ -16,6 +16,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -40,6 +41,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -65,6 +67,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -93,6 +96,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -121,6 +125,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -146,6 +151,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -172,6 +178,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -199,6 +206,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -228,6 +236,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -451,6 +460,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "OPEN錢包",
@@ -476,6 +486,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "FamiPay",
@@ -501,6 +512,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -527,6 +539,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -552,6 +565,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "PX Pay",
@@ -576,6 +590,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "PX Pay",
@@ -601,6 +616,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -645,6 +661,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -670,6 +687,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -907,6 +925,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -937,6 +956,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -984,6 +1004,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -1010,6 +1031,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -1038,6 +1060,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -1187,6 +1210,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -1212,6 +1236,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -1237,6 +1262,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -1264,6 +1290,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -1291,6 +1318,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -1318,6 +1346,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -1396,6 +1425,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -1421,6 +1451,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -1445,6 +1476,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "線上刷卡",
       "Apple Pay",
       "Google Pay",
@@ -1519,6 +1551,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",
@@ -1545,6 +1578,7 @@
     ],
     "supportedPayments": [
       "實體刷卡",
+      "悠遊卡",
       "Apple Pay",
       "Google Pay",
       "LINE Pay",

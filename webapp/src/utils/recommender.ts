@@ -281,7 +281,7 @@ export function applySpendContext(
       '網購',
     ]);
     const existingOnlinePayments = merchant.supportedPayments.filter(
-      (p) => p !== '實體刷卡' && p !== 'QUICPay',
+      (p) => p !== '實體刷卡' && p !== '悠遊卡' && p !== 'QUICPay',
     );
     const supportedPayments = uniqueStrings<PaymentMethod>([
       ...existingOnlinePayments,
@@ -432,6 +432,13 @@ function evaluateRule(rule: CardRule, merchant: Merchant): MatchedRuleOption | n
 
   if (directMatch) {
     matchType = 'merchant';
+  } else if (
+    ruleCats.length === 0 &&
+    (!Array.isArray(rule.merchants) || rule.merchants.length === 0) &&
+    paymentIntersection.includes('悠遊卡')
+  ) {
+    matchType = 'category';
+    effectivePayments = ['悠遊卡'];
   } else {
     const nonGeneralCatHit = ruleCats.some((cat) => {
       if (cat === '一般消費' || cat === '行動支付') return false;
@@ -490,6 +497,11 @@ function evaluateRule(rule: CardRule, merchant: Merchant): MatchedRuleOption | n
       Array.isArray(rule.exclusions) && rule.exclusions.length > 0
         ? rule.exclusions
         : undefined,
+    cycleType: rule.cycleType,
+    maxEligibleSpend: rule.maxEligibleSpend ?? null,
+    maxRewardAmount: rule.maxRewardAmount ?? null,
+    minSpendAmount: rule.minSpendAmount ?? null,
+    sharedCapGroup: rule.sharedCapGroup,
   };
 }
 

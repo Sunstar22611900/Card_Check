@@ -1,5 +1,6 @@
 export const STANDARD_PAYMENTS = [
   '實體刷卡',
+  '悠遊卡',
   '線上刷卡',
   'Apple Pay',
   'Google Pay',
@@ -45,6 +46,48 @@ export type CategoryName = (typeof STANDARD_CATEGORIES)[number];
 export type SpendContextMode = 'auto' | 'domestic_physical' | 'online' | 'overseas';
 
 export type CardStatus2027 = 'confirmed_2027' | 'pending_2027_using_2026h2';
+
+export type CycleType =
+  | 'billing_cycle'
+  | 'calendar_month'
+  | 'campaign'
+  | 'daily'
+  | 'unlimited';
+
+export type RegistrationFrequency =
+  | 'once'
+  | 'monthly'
+  | 'quarterly'
+  | 'daily_switch'
+  | 'campaign';
+
+export interface CardRegistrationItem {
+  id: string;
+  title: string;
+  frequency: RegistrationFrequency;
+  timingNote: string;
+  requiredFor?: string;
+  url?: string;
+}
+
+export interface UserCardSetting {
+  billingDay?: number;
+}
+
+export type UserCardSettings = Record<string, UserCardSetting>;
+
+export type RegistrationCheckMap = Record<string, boolean>;
+
+export interface SpendLedgerEntry {
+  id: string;
+  cardId: string;
+  capGroupKey: string;
+  cycleKey: string;
+  amount: number;
+  merchantName: string;
+  dateISO: string;
+  note?: string;
+}
 
 export type Top50Source =
   | string
@@ -92,6 +135,11 @@ export interface CardRule {
   condition?: string;
   conditions?: string[];
   note?: string;
+  cycleType?: CycleType;
+  maxEligibleSpend?: number | null;
+  maxRewardAmount?: number | null;
+  minSpendAmount?: number | null;
+  sharedCapGroup?: string;
 }
 
 export type AnnualFeeInfo =
@@ -124,6 +172,9 @@ export interface CardDetail {
   };
   rules: CardRule[];
   tags: string[];
+  cycleType?: CycleType;
+  cycleNote?: string;
+  registrations?: CardRegistrationItem[];
 }
 
 export interface Merchant {
@@ -158,6 +209,11 @@ export interface MatchedRuleOption {
   planName?: string;
   cautionNote?: string;
   exclusions?: string[];
+  cycleType?: CycleType;
+  maxEligibleSpend?: number | null;
+  maxRewardAmount?: number | null;
+  minSpendAmount?: number | null;
+  sharedCapGroup?: string;
 }
 
 export interface CardRecommendation {

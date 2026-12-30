@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  BellRing,
+  Calculator,
+  CalendarClock,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -11,6 +14,7 @@ import {
   Info,
   MapPin,
   Plus,
+  ReceiptText,
   Search,
   ShoppingBag,
   Sparkles,
@@ -23,7 +27,10 @@ import type {
   CardDetail,
   CardRecommendation,
   Merchant,
+  RegistrationCheckMap,
   SpendContextMode,
+  SpendLedgerEntry,
+  UserCardSettings,
 } from '../types/creditCard';
 import {
   recommendForMerchant,
@@ -31,6 +38,14 @@ import {
   searchMerchants,
 } from '../utils/recommender';
 import { getCardExpiryStatus } from '../utils/expiry';
+import {
+  formatDateISO,
+  formatFrequencyLabel,
+  formatMonthDay,
+  getCycleDescriptor,
+  getRegistrationPeriodKey,
+} from '../utils/billingCycle';
+import { sumCycleSpend } from '../utils/userTracking';
 import { AddMerchantModal } from './AddMerchantModal';
 
 interface FinderTabProps {
@@ -39,6 +54,9 @@ interface FinderTabProps {
   cards: CardDetail[];
   myCardIds: string[];
   expiredCount: number;
+  cardSettings: UserCardSettings;
+  regChecks: RegistrationCheckMap;
+  spendLedger: SpendLedgerEntry[];
   onToggleOwned: (cardId: string) => void;
   onSelectCardDetail: (card: CardDetail) => void;
   onGoToWallet: () => void;
@@ -46,6 +64,9 @@ interface FinderTabProps {
   onAddCustomMerchant: (merchant: Merchant) => void;
   onDeleteCustomMerchant: (merchantId: string) => void;
   onOpenDataSync: () => void;
+  onSetBillingDay: (cardId: string, billingDay: number | undefined) => void;
+  onToggleRegCheck: (periodKey: string) => void;
+  onAddSpendEntry: (entry: Omit<SpendLedgerEntry, 'id'>) => void;
 }
 
 interface QuickChip {
@@ -77,12 +98,18 @@ const CONTEXT_OPTIONS: Array<{
   { id: 'overseas', label: '國外消費', hint: '自動納入海外一般與外幣保底' },
 ];
 
+const QUICK_AMOUNTS = [150, 500, 1500, 3000, 10000];
+const BILLING_DAY_OPTIONS = Array.from({ length: 28 }, (_, idx) => idx + 1);
+
 export function FinderTab({
   merchants,
   customMerchants,
   cards,
   myCardIds,
   expiredCount,
+  cardSettings,
+  regChecks,
+  spendLedger,
   onToggleOwned,
   onSelectCardDetail,
   onGoToWallet,
@@ -90,6 +117,9 @@ export function FinderTab({
   onAddCustomMerchant,
   onDeleteCustomMerchant,
   onOpenDataSync,
+  onSetBillingDay,
+  onToggleRegCheck,
+  onAddSpendEntry,
 }: FinderTabProps) {
   const defaultMerchant = useMemo(
     () => merchants.find((m) => m.id === 'mcdonalds') ?? merchants[0],
@@ -106,8 +136,17 @@ export function FinderTab({
   const [showAllOtherCards, setShowAllOtherCards] = useState<boolean>(false);
   const [expandedCardIds, setExpandedCardIds] = useState<Record<string, boolean>>({});
   const [addModalOpen, setAddModalOpen] = useState<boolean>(false);
+  const [plannedAmountText, setPlannedAmountText] = useState<string>('');
+  const [useNextCycleMap, setUseNextCycleMap] = useState<Record<string, boolean>>({});
+  const [loggedToastMap, setLoggedToastMap] = useState<Record<string, string>>({});
 
   const searchContainerRef = useRef<HTMLDivElement | null>(null);
+  const toastTimersRef = useRef<Record<string, number>>({});
+
+  const plannedAmount = useMemo(() => {
+    const num = Number(plannedAmountText);
+    return Number.isFinite(num) && num > 0 ? Math.round(num) : 0;
+  }, [plannedAmountText]);
 
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
@@ -120,6 +159,13 @@ export function FinderTab({
     };
     document.addEventListener('mousedown', handleOutsideClick);
     return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
+
+  useEffect(() => {
+    const timers = toastTimersRef.current;
+    return () => {
+      Object.values(timers).forEach((timerId) => window.clearTimeout(timerId));
+    };
   }, []);
 
   const activeMerchant = useMemo(() => {
@@ -221,15 +267,302 @@ export function FinderTab({
     }));
   };
 
+  const triggerLoggedToast = (cardId: string, label: string) => {
+    if (toastTimersRef.current[cardId]) {
+      window.clearTimeout(toastTimersRef.current[cardId]);
+    }
+    setLoggedToastMap((prev) => ({ ...prev, [cardId]: label }));
+    toastTimersRef.current[cardId] = window.setTimeout(() => {
+      setLoggedToastMap((prev) => {
+        const next = { ...prev };
+        delete next[cardId];
+        return next;
+      });
+    }, 2600);
+  };
+
   const visibleOtherCards = useMemo(() => {
     if (!recommendation) return [];
     const list = recommendation.otherCardsResults;
     return showAllOtherCards ? list : list.slice(0, 6);
   }, [recommendation, showAllOtherCards]);
 
+  const renderOwnedTracker = (item: CardRecommendation) => {
+    const { card, bestRule, effectiveRate } = item;
+    if (!bestRule) return null;
+
+    const userBillingDay = cardSettings[card.id]?.billingDay;
+    const effectiveCycleType = bestRule.cycleType ?? card.cycleType;
+    const cycleDesc = getCycleDescriptor(effectiveCycleType, userBillingDay);
+
+    const canSwitchNextCycle = Boolean(
+      cycleDesc.billingWindow?.isInPostingBufferZone && cycleDesc.nextCycleKey,
+    );
+    const usingNextCycle = Boolean(canSwitchNextCycle && useNextCycleMap[card.id]);
+    const activeCycleKey =
+      usingNextCycle && cycleDesc.nextCycleKey
+        ? cycleDesc.nextCycleKey
+        : cycleDesc.cycleKey;
+    const activePeriodLabel =
+      usingNextCycle && cycleDesc.billingWindow
+        ? `下期 ${cycleDesc.billingWindow.nextPeriodLabel}`
+        : cycleDesc.billingWindow
+          ? `本期 ${cycleDesc.billingWindow.periodLabel}`
+          : cycleDesc.periodText;
+
+    const capGroupKey = bestRule.sharedCapGroup || bestRule.ruleTitle;
+    const spentSoFar = sumCycleSpend(spendLedger, card.id, capGroupKey, activeCycleKey);
+    const maxEligible = bestRule.maxEligibleSpend ?? null;
+    const minSpend = bestRule.minSpendAmount ?? null;
+
+    const hasCap = typeof maxEligible === 'number' && maxEligible > 0;
+    const remainingCap = hasCap ? Math.max(0, maxEligible - spentSoFar) : 0;
+    const usedPct = hasCap ? Math.min(100, Math.round((spentSoFar / maxEligible) * 100)) : 0;
+    const totalAfterSpend = spentSoFar + plannedAmount;
+    const isOverCap = hasCap && plannedAmount > 0 && totalAfterSpend > maxEligible;
+    const previewPct =
+      hasCap && plannedAmount > 0
+        ? Math.min(100 - usedPct, Math.max(0, Math.round((plannedAmount / maxEligible) * 100)))
+        : 0;
+    const overAmount = isOverCap && hasCap ? totalAfterSpend - maxEligible : 0;
+    const eligiblePart = hasCap ? Math.max(0, maxEligible - spentSoFar) : 0;
+    const estimatedReward =
+      plannedAmount > 0
+        ? Math.round(
+            (hasCap ? Math.min(plannedAmount, eligiblePart) : plannedAmount) *
+              (bestRule.rate / 100) *
+              10,
+          ) / 10
+        : 0;
+
+    const minCombined = spentSoFar + plannedAmount;
+    const minRemaining =
+      typeof minSpend === 'number' && minSpend > 0
+        ? Math.max(0, minSpend - minCombined)
+        : 0;
+
+    const regItems = card.registrations ?? [];
+    const regEntries = regItems.map((reg) => {
+      const periodKey = getRegistrationPeriodKey(card.id, reg);
+      return {
+        reg,
+        periodKey,
+        checked: Boolean(regChecks[periodKey]),
+      };
+    });
+    const uncheckedRegs = regEntries.filter((entry) => !entry.checked);
+    const toastMsg = loggedToastMap[card.id];
+
+    return (
+      <div className="tracker-box">
+        <div className="tracker-header-row">
+          <div className="tracker-period-badge">
+            <CalendarClock size={13} />
+            <span>{cycleDesc.cycleLabel}</span>
+            <span className="tracker-period-sep">•</span>
+            <strong>{activePeriodLabel}</strong>
+          </div>
+
+          {regEntries.length > 0 && uncheckedRegs.length === 0 && (
+            <span className="tracker-reg-ok-pill">
+              <CheckCircle2 size={12} />
+              登錄／切換已確認
+            </span>
+          )}
+        </div>
+
+        {effectiveCycleType === 'billing_cycle' && cycleDesc.needsBillingDay && (
+          <div className="tracker-inline-billing">
+            <span>⚠️ 尚未設定結帳日，目前暫以當月累計：</span>
+            <select
+              className="billing-day-select"
+              value=""
+              onChange={(e) => {
+                const val = e.target.value;
+                onSetBillingDay(card.id, val ? Number(val) : undefined);
+              }}
+              aria-label={`設定 ${card.name} 每月結帳日`}
+            >
+              <option value="">選擇每月結帳日（1～28 日）</option>
+              {BILLING_DAY_OPTIONS.map((d) => (
+                <option key={d} value={d}>
+                  每月 {d} 日結帳
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {canSwitchNextCycle && cycleDesc.billingWindow && (
+          <div className="tracker-buffer-warn">
+            <div className="tracker-buffer-msg">
+              <AlertTriangle size={14} />
+              <span>
+                接近結帳日／假日提前（安全刷卡日{' '}
+                {formatMonthDay(cycleDesc.billingWindow.safeLastSpendDate)} 前），今日刷卡入帳恐延至下期！
+              </span>
+            </div>
+            <label className="tracker-next-cycle-toggle">
+              <input
+                type="checkbox"
+                checked={usingNextCycle}
+                onChange={() =>
+                  setUseNextCycleMap((prev) => ({
+                    ...prev,
+                    [card.id]: !prev[card.id],
+                  }))
+                }
+              />
+              <span>
+                改記在下一期帳單（{cycleDesc.billingWindow.nextPeriodLabel}）
+              </span>
+            </label>
+          </div>
+        )}
+
+        {hasCap && (
+          <div className="cap-progress-block">
+            <div className="cap-progress-meta">
+              <span>
+                本週期已花 <strong>NT$ {spentSoFar.toLocaleString()}</strong> / 上限{' '}
+                <strong>NT$ {maxEligible.toLocaleString()}</strong>（剩餘{' '}
+                <strong>NT$ {remainingCap.toLocaleString()}</strong>）
+              </span>
+              {bestRule.sharedCapGroup && (
+                <span className="shared-cap-tag">
+                  共用群組：{bestRule.sharedCapGroup}
+                </span>
+              )}
+            </div>
+
+            <div className="cap-progress-track" aria-hidden="true">
+              <div
+                className={`cap-progress-fill ${spentSoFar >= maxEligible ? 'is-over' : ''}`}
+                style={{ width: `${usedPct}%` }}
+              />
+              {previewPct > 0 && (
+                <div
+                  className={`cap-progress-preview ${isOverCap ? 'is-over' : ''}`}
+                  style={{ width: `${previewPct}%` }}
+                />
+              )}
+            </div>
+
+            {plannedAmount > 0 &&
+              (isOverCap ? (
+                <div className="sim-feedback-warn">
+                  ⚠️ 會超出本期上限 NT$ {overAmount.toLocaleString()}！本次僅 NT${' '}
+                  {eligiblePart.toLocaleString()} 享加碼高回饋（超出部分退回基本回饋）
+                </div>
+              ) : (
+                <div className="sim-feedback-ok">
+                  ✅ 在上限內（預估回饋約 NT$ {estimatedReward.toLocaleString()}）
+                </div>
+              ))}
+          </div>
+        )}
+
+        {!hasCap && plannedAmount > 0 && effectiveRate > 0 && (
+          <div className="sim-feedback-ok">
+            ✅ 在上限內／無可刷金額上限（預估回饋約 NT${' '}
+            {estimatedReward.toLocaleString()}
+            {spentSoFar > 0
+              ? `；本週期已速記 NT$ ${spentSoFar.toLocaleString()}`
+              : ''}
+            ）
+          </div>
+        )}
+
+        {!hasCap && plannedAmount === 0 && spentSoFar > 0 && (
+          <div className="tracker-spent-note">
+            本週期已速記「{capGroupKey}」累計 NT$ {spentSoFar.toLocaleString()}
+          </div>
+        )}
+
+        {typeof minSpend === 'number' && minSpend > 0 && (
+          <div className="min-spend-line">
+            <span>
+              低消進度：累計 NT$ {spentSoFar.toLocaleString()}
+              {plannedAmount > 0
+                ? ` + 本次 NT$ ${plannedAmount.toLocaleString()} = NT$ ${minCombined.toLocaleString()}`
+                : ''}{' '}
+              / NT$ {minSpend.toLocaleString()}
+            </span>
+            <strong className={minRemaining === 0 ? 'text-emerald' : 'text-amber'}>
+              {minRemaining === 0
+                ? '已達標 ✅'
+                : `尚差 NT$ ${minRemaining.toLocaleString()}`}
+            </strong>
+          </div>
+        )}
+
+        {uncheckedRegs.length > 0 && (
+          <div className="finder-reg-alert">
+            <div className="finder-reg-alert-title">
+              <BellRing size={14} />
+              <span>
+                尚有 {uncheckedRegs.length} 項登錄／切換尚未確認（點擊可直接勾選）：
+              </span>
+            </div>
+            <div className="finder-reg-list">
+              {regEntries.map(({ reg, periodKey, checked }) => (
+                <label
+                  key={periodKey}
+                  className={`finder-reg-item ${checked ? 'checked' : ''}`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => onToggleRegCheck(periodKey)}
+                  />
+                  <div>
+                    <span className="finder-reg-name">
+                      [{formatFrequencyLabel(reg.frequency)}] {reg.title}
+                    </span>
+                    <span className="finder-reg-timing"> — {reg.timingNote}</span>
+                  </div>
+                </label>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="quick-log-row">
+          <button
+            type="button"
+            className="quick-log-btn"
+            disabled={plannedAmount <= 0}
+            onClick={() => {
+              onAddSpendEntry({
+                cardId: card.id,
+                capGroupKey,
+                cycleKey: activeCycleKey,
+                amount: plannedAmount,
+                merchantName:
+                  recommendation?.merchant.name ?? activeMerchant?.name ?? '一般消費',
+                dateISO: formatDateISO(new Date()),
+              });
+              triggerLoggedToast(
+                card.id,
+                `已速記 NT$ ${plannedAmount.toLocaleString()} 至${usingNextCycle ? '下期' : '本期'}！`,
+              );
+            }}
+          >
+            <ReceiptText size={14} />
+            {plannedAmount > 0
+              ? `＋ 速記這筆消費（NT$ ${plannedAmount.toLocaleString()}）`
+              : '輸入上方消費金額即可速記'}
+          </button>
+
+          {toastMsg && <span className="quick-log-toast">✅ {toastMsg}</span>}
+        </div>
+      </div>
+    );
+  };
+
   const renderCardResult = (
     item: CardRecommendation,
-    options: { isTopPick?: boolean; showAddButton?: boolean },
+    options: { isTopPick?: boolean; showAddButton?: boolean; isOwnedSection?: boolean },
   ) => {
     const { card, bestRule, alternativeRules, effectiveRate, effectiveMaxRate } = item;
     const isExpanded = Boolean(expandedCardIds[card.id]);
@@ -298,7 +631,12 @@ export function FinderTab({
                 <div className="rec-payment-row">
                   <span className="rec-payment-label">建議支付方式：</span>
                   {bestRule.recommendedPayments.map((pm) => (
-                    <span key={pm} className="payment-recommend-badge">
+                    <span
+                      key={pm}
+                      className={`payment-recommend-badge ${
+                        pm === '悠遊卡' ? 'payment-easycard' : ''
+                      }`}
+                    >
                       {pm}
                     </span>
                   ))}
@@ -332,6 +670,8 @@ export function FinderTab({
                 此卡在「{recommendation?.merchant.name ?? activeMerchant?.name}」無專屬加碼，且該通路不計入一般消費基本回饋（預期 0%）。
               </div>
             )}
+
+            {options.isOwnedSection && bestRule && renderOwnedTracker(item)}
 
             {alternativeRules.length > 0 && (
               <div className="alt-rules-block">
@@ -755,6 +1095,52 @@ export function FinderTab({
               </div>
             </div>
 
+            {myCardIds.length > 0 && (
+              <div className="amount-calc-bar">
+                <div className="amount-calc-header">
+                  <Calculator size={16} />
+                  <span>此次消費金額（NT$）試算與速記</span>
+                </div>
+                <div className="amount-calc-controls">
+                  <div className="amount-calc-input-group">
+                    <span className="amount-currency-prefix">NT$</span>
+                    <input
+                      type="number"
+                      min={0}
+                      step={1}
+                      className="amount-calc-input"
+                      value={plannedAmountText}
+                      onChange={(e) => setPlannedAmountText(e.target.value)}
+                      placeholder="輸入金額，例如 850"
+                      aria-label="此次消費金額（新台幣）"
+                    />
+                  </div>
+                  <div className="amount-quick-pills">
+                    {QUICK_AMOUNTS.map((amt) => (
+                      <button
+                        key={amt}
+                        type="button"
+                        className={`amount-quick-pill ${
+                          plannedAmount === amt ? 'active' : ''
+                        }`}
+                        onClick={() => setPlannedAmountText(String(amt))}
+                      >
+                        {amt.toLocaleString()}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      className="amount-quick-pill clear"
+                      onClick={() => setPlannedAmountText('')}
+                      disabled={!plannedAmountText}
+                    >
+                      清除
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {myCardIds.length === 0 ? (
               <div className="empty-wallet-cta">
                 <div className="empty-wallet-text">
@@ -787,6 +1173,7 @@ export function FinderTab({
                   renderCardResult(item, {
                     isTopPick: idx === 0,
                     showAddButton: false,
+                    isOwnedSection: true,
                   }),
                 )}
               </div>
@@ -813,6 +1200,7 @@ export function FinderTab({
                 renderCardResult(item, {
                   isTopPick: false,
                   showAddButton: true,
+                  isOwnedSection: false,
                 }),
               )}
             </div>

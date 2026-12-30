@@ -293,6 +293,45 @@
         ],
         "condition": "消費當日須切至「台塑家」方案；不分 Level 固定 2%",
         "note": "2027/1/1 起 7-ELEVEN 實體門市消費須切換至「台塑家」方案方享 2% 回饋"
+      },
+      {
+        "id": "jcb_easycard_10pct",
+        "title": "JCB 悠遊聯名卡自動加值 10%（需每月 1/11/21 日搶登）",
+        "rate": 10,
+        "maxRate": 10,
+        "cap": "每卡每月上限 50 元（自動加值 500 元封頂）；2027 全年每卡限登錄成功 3 次",
+        "minSpend": "需觸發悠遊卡自動加值 NT",
+        "paymentMethods": [
+          "悠遊卡"
+        ],
+        "categories": [
+          "交通",
+          "超商",
+          "速食",
+          "餐飲",
+          "咖啡",
+          "超市量販",
+          "藥妝"
+        ],
+        "merchants": [
+          "台北捷運 / 悠遊卡自動加值",
+          "7-ELEVEN",
+          "全家便利商店",
+          "萊爾富",
+          "OK超商",
+          "麥當勞",
+          "全聯福利中心"
+        ],
+        "exclusions": [
+          "限 JCB 晶緻／極緻悠遊聯名卡，未搶登成功無 10%"
+        ],
+        "condition": "須於每月 1、11、21 日 09:00 至 JCB 活動頁搶登成功（月限 1 次、年限 3 次），並以悠遊卡扣款觸發自動加值 500 元",
+        "note": "僅限申辦時選擇「JCB 悠遊卡」版本（icash 2.0／無電子票證／Visa／Mastercard 版不適用）。",
+        "cycleType": "calendar_month",
+        "maxEligibleSpend": 500,
+        "maxRewardAmount": 50,
+        "minSpendAmount": 500,
+        "sharedCapGroup": "jcb_easycard_10pct"
       }
     ],
     "tags": [
@@ -302,6 +341,26 @@
       "餐飲",
       "全支付",
       "超商"
+    ],
+    "cycleType": "calendar_month",
+    "cycleNote": "以每月「消費日」累積指定消費計算（上限依消費當日信用額度而定）。",
+    "registrations": [
+      {
+        "id": "daily-switch",
+        "title": "消費當日 23:59 前於 CUBE App 切換對應權益方案",
+        "frequency": "daily_switch",
+        "timingNote": "每天僅能變更 1 次，必須在刷卡消費當天 23:59 前完成切換，隔天切無效。",
+        "requiredFor": "樂饗購 / 玩數位 / 趣旅行 3%～3.3%、集精選 / 全支付 / 台塑家 2%",
+        "url": "https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube/"
+      },
+      {
+        "id": "jcb-easycard-10pct",
+        "title": "JCB 晶緻/極緻悠遊聯名卡自動加值 10% 登錄（每月 1/11/21 日 09:00 搶登）",
+        "frequency": "monthly",
+        "timingNote": "2027 全年每月分三梯次（1日/11日/21日 09:00～5/15/25日 18:00）限量登錄，每卡每月限 1 次（回饋上限 50 元），全年最多登錄成功 3 次。",
+        "requiredFor": "悠遊卡自動加值 NT 享 10% 現金回饋（需備妥卡號前6後4碼與悠遊卡 PID）",
+        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/"
+      }
     ]
   },
   {
@@ -387,7 +446,8 @@
           "分期付款"
         ],
         "condition": "須達 Level 2 並於當日切換至「Chill刷」（Level 1 僅 1.3%）",
-        "note": "2027/1/1～3/31 限時活動；10% 含路易莎、CAFE!N、50嵐、得正、五桐號、一沐日、可不可、壽司郎、藏壽司、屋馬、茶六、海底撈、貳樓等"
+        "note": "2027/1/1～3/31 限時活動；10% 含路易莎、CAFE!N、50嵐、得正、五桐號、一沐日、可不可、壽司郎、藏壽司、屋馬、茶六、海底撈、貳樓等",
+        "cycleType": "campaign"
       },
       {
         "id": "richart_chill_5",
@@ -417,7 +477,8 @@
           "分期付款"
         ],
         "condition": "須達 Level 2 並於當日切換至「Chill刷」",
-        "note": "2027/1/1～3/31 限時活動，含 Netflix、Disney+、巴哈姆特、樂天 KOBO 及指定寵物／營養品牌"
+        "note": "2027/1/1～3/31 限時活動，含 Netflix、Disney+、巴哈姆特、樂天 KOBO 及指定寵物／營養品牌",
+        "cycleType": "campaign"
       },
       {
         "id": "richart_pay",
@@ -441,7 +502,11 @@
           "分期付款"
         ],
         "condition": "須達 Level 2 並於當日切換至「Pay著刷」；台新 Pay 另享 3.8%",
-        "note": "2027 年 LINE Pay 基礎 2.3%，可於 Richart Life App 搶領加碼券疊加至 3%；台新 Pay 實體感應／掃碼則享 3.8%"
+        "note": "2027 年 LINE Pay 基礎 2.3%，可於 Richart Life App 搶領加碼券疊加至 3%；台新 Pay 實體感應／掃碼則享 3.8%",
+        "cycleType": "calendar_month",
+        "maxEligibleSpend": 42857,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "richart_pay_coupon"
       },
       {
         "id": "richart_daily",
@@ -679,6 +744,46 @@
         ],
         "condition": "國定例假日切換「假日刷」（Level 2）享一般消費／保費 2%；平日免切換保費一次付清享 1.3%",
         "note": "假日刷限週六日與國定假日，支援 LINE Pay 綁定但排除街口支付；保費需一次付清（分期無回饋）"
+      },
+      {
+        "id": "jcb_easycard_10pct",
+        "title": "JCB 悠遊聯名卡自動加值 10%（需每月 1/11/21 日搶登）",
+        "rate": 10,
+        "maxRate": 10,
+        "cap": "每卡每月上限 50 元（自動加值 500 元封頂）；2027 全年每卡限登錄成功 3 次",
+        "minSpend": "需觸發悠遊卡自動加值 NT",
+        "paymentMethods": [
+          "悠遊卡"
+        ],
+        "categories": [
+          "交通",
+          "超商",
+          "速食",
+          "餐飲",
+          "咖啡",
+          "超市量販",
+          "藥妝"
+        ],
+        "merchants": [
+          "台北捷運 / 悠遊卡自動加值",
+          "7-ELEVEN",
+          "全家便利商店",
+          "萊爾富",
+          "OK超商",
+          "麥當勞",
+          "全聯福利中心"
+        ],
+        "exclusions": [
+          "限 JCB 晶緻／極緻悠遊聯名卡，未搶登成功無 10%",
+          "新辦無附加悠遊卡功能之 Richart 卡不適用"
+        ],
+        "condition": "須於每月 1、11、21 日 09:00 至 JCB 活動頁搶登成功（月限 1 次、年限 3 次），並以悠遊卡扣款觸發自動加值 500 元",
+        "note": "僅限舊卡（如原太陽 JCB 悠遊卡）整合續發且仍保留悠遊卡功能之 Richart JCB 晶緻／極緻悠遊卡；新申辦多數純卡面未附加悠遊卡者不適用。",
+        "cycleType": "calendar_month",
+        "maxEligibleSpend": 500,
+        "maxRewardAmount": 50,
+        "minSpendAmount": 500,
+        "sharedCapGroup": "jcb_easycard_10pct"
       }
     ],
     "tags": [
@@ -688,6 +793,33 @@
       "海外旅遊",
       "手搖餐飲",
       "保費"
+    ],
+    "cycleType": "calendar_month",
+    "cycleNote": "權益切換依消費當日認定；Pay著刷領券加碼部分按日曆月計算上限。",
+    "registrations": [
+      {
+        "id": "daily-switch",
+        "title": "消費當日 23:59 前於 Richart Life App 切換對應權益方案",
+        "frequency": "daily_switch",
+        "timingNote": "每日限切換 1 次，須於消費當日完成切換（新核卡預設為天天刷）。",
+        "requiredFor": "Chill刷 / Pay著刷 / 天天刷 / 大筆刷 / 好饗刷 / 數趣刷 / 玩旅刷",
+        "url": "https://www.taishinbank.com.tw/"
+      },
+      {
+        "id": "pay-coupon",
+        "title": "Richart Life App 領取 Pay 著刷 LINE Pay 加碼券（升至 3%）",
+        "frequency": "monthly",
+        "timingNote": "每月於 App 專區領取或確認券別有效性，未領券 LINE Pay 僅享 2.3%。",
+        "requiredFor": "Pay 著刷 LINE Pay 加碼至 3%（加碼月上限 300 點）"
+      },
+      {
+        "id": "jcb-easycard-10pct",
+        "title": "JCB 晶緻/極緻悠遊聯名卡自動加值 10% 登錄（每月 1/11/21 日 09:00 搶登）",
+        "frequency": "monthly",
+        "timingNote": "2027 全年每月分三梯次（1日/11日/21日 09:00～5/15/25日 18:00）限量登錄，每卡每月限 1 次（回饋上限 50 元），全年最多登錄成功 3 次。",
+        "requiredFor": "悠遊卡自動加值 NT 享 10% 現金回饋（需備妥卡號前6後4碼與悠遊卡 PID）",
+        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/"
+      }
     ]
   },
   {
@@ -757,7 +889,10 @@
           "保費"
         ],
         "condition": "簡單選 3%／任意選（需選入特店）3.5%／UP選 4.5%；須完成帳單 e 化＋玉山自扣",
-        "note": "2027/1/1 起已移除街口支付，保留 LINE Pay、全支付、悠遊付、icash Pay、全盈+PAY 與 iPASS MONEY"
+        "note": "2027/1/1 起已移除街口支付，保留 LINE Pay、全支付、悠遊付、icash Pay、全盈+PAY 與 iPASS MONEY",
+        "maxEligibleSpend": 40000,
+        "maxRewardAmount": 1000,
+        "sharedCapGroup": "unicard_top100"
       },
       {
         "id": "unicard_ec_delivery",
@@ -797,7 +932,10 @@
           "Steam / PlayStation / Nintendo 遊戲平台"
         ],
         "condition": "簡單選 3%／任意選（須入選）3.5%／UP選 4.5%",
-        "note": "百大電商涵蓋 momo、蝦皮、淘寶、酷澎；餐飲外送涵蓋 Uber Eats、foodpanda 與王品瘋Pay"
+        "note": "百大電商涵蓋 momo、蝦皮、淘寶、酷澎；餐飲外送涵蓋 Uber Eats、foodpanda 與王品瘋Pay",
+        "maxEligibleSpend": 40000,
+        "maxRewardAmount": 1000,
+        "sharedCapGroup": "unicard_top100"
       },
       {
         "id": "unicard_retail_life",
@@ -852,7 +990,10 @@
           "PChome / 3C"
         ],
         "condition": "簡單選 3%／任意選（須入選）3.5%／UP選 4.5%",
-        "note": "2027/1/1 起新增美廉社、秀泰影城、好樂迪，移除屈臣氏與昇恆昌；含 Apple 直營店、全國電子、燦坤"
+        "note": "2027/1/1 起新增美廉社、秀泰影城、好樂迪，移除屈臣氏與昇恆昌；含 Apple 直營店、全國電子、燦坤",
+        "maxEligibleSpend": 40000,
+        "maxRewardAmount": 1000,
+        "sharedCapGroup": "unicard_top100"
       },
       {
         "id": "unicard_traffic_travel",
@@ -900,7 +1041,10 @@
           "Steam / PlayStation / Nintendo 遊戲平台"
         ],
         "condition": "簡單選 3%／任意選（須入選）3.5%／UP選 4.5%",
-        "note": "涵蓋中油直營、台塑石油Pay、雙鐵、Uber、55688、指定航空訂房與日韓泰美英法德義澳等 18 國海外實體"
+        "note": "涵蓋中油直營、台塑石油Pay、雙鐵、Uber、55688、指定航空訂房與日韓泰美英法德義澳等 18 國海外實體",
+        "maxEligibleSpend": 40000,
+        "maxRewardAmount": 1000,
+        "sharedCapGroup": "unicard_top100"
       }
     ],
     "tags": [
@@ -910,6 +1054,18 @@
       "百大特店",
       "網購",
       "海外旅遊"
+    ],
+    "cycleType": "calendar_month",
+    "cycleNote": "每月 1 日～月底結算百大特店加碼，以「月底最後一日 23:59」所選方案為當月最終認定。",
+    "registrations": [
+      {
+        "id": "plan-confirm",
+        "title": "月底前於玉山 Wallet 確認方案（簡單選 / 任意選 8 家 / 訂閱 UP 選）",
+        "frequency": "monthly",
+        "timingNote": "簡單選與任意選每月共可切 30 次；若升級 UP 選當月即不可切回且次月自動扣 199 點續訂。",
+        "requiredFor": "任意選 3.5%（須將店家納入自選 8 家）或 UP 選 4.5%",
+        "url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard"
+      }
     ]
   },
   {
@@ -988,7 +1144,10 @@
           "水電瓦斯電信費"
         ],
         "condition": "需電子帳單＋DAWHO 帳戶自扣；大戶等級 3.5%、大戶 Plus 等級 5%、大大等級 1%",
-        "note": "免切方案，適合餐飲、百貨、網購、行動支付等一般消費，留意大戶 400 元加碼天花板較低"
+        "note": "免切方案，適合餐飲、百貨、網購、行動支付等一般消費，留意大戶 400 元加碼天花板較低",
+        "maxEligibleSpend": 16000,
+        "maxRewardAmount": 400,
+        "sharedCapGroup": "dawho_bonus"
       },
       {
         "id": "dawho_overseas",
@@ -1020,7 +1179,10 @@
         ],
         "exclusions": [],
         "condition": "需電子帳單＋DAWHO 帳戶自扣；大戶等級 4.5%、大戶 Plus 等級 6%、大大等級 2%",
-        "note": "永豐主力卡仍涵蓋歐盟 27 國實體商店消費"
+        "note": "永豐主力卡仍涵蓋歐盟 27 國實體商店消費",
+        "maxEligibleSpend": 16000,
+        "maxRewardAmount": 400,
+        "sharedCapGroup": "dawho_bonus"
       },
       {
         "id": "dawho_easycard",
@@ -1048,7 +1210,10 @@
           "航空機票 (長榮/華航/星宇/虎航)"
         ],
         "condition": "大戶等級享 3%、大戶 Plus 等級享 5%（須完成自扣與電子帳單）",
-        "note": "少數將悠遊卡自動加值納入 3%～5% 現金回饋的卡片"
+        "note": "少數將悠遊卡自動加值納入 3%～5% 現金回饋的卡片",
+        "maxEligibleSpend": 10000,
+        "maxRewardAmount": 500,
+        "sharedCapGroup": "dawho_easycard"
       }
     ],
     "tags": [
@@ -1057,7 +1222,10 @@
       "海外旅遊",
       "高資產",
       "悠遊卡加值"
-    ]
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "加碼上限依「每月帳單週期」結算（需於結帳日前完成入帳方計入當期）。",
+    "registrations": []
   },
   {
     "id": "ubot-jiho",
@@ -1173,7 +1341,10 @@
           "分期付款"
         ],
         "condition": "國內 2%（自扣登錄）＋ 日系名店加碼 4%",
-        "note": "適用 LOPIA、大創 DAISO、松本清、日藥本舖、Tomod's、UNIQLO、GU、niko and... 等逾 50 個日系品牌；另屋馬／涮乃葉／勝博殿／一風堂等平日實體刷卡最高現折 10%"
+        "note": "適用 LOPIA、大創 DAISO、松本清、日藥本舖、Tomod's、UNIQLO、GU、niko and... 等逾 50 個日系品牌；另屋馬／涮乃葉／勝博殿／一風堂等平日實體刷卡最高現折 10%",
+        "maxEligibleSpend": 12500,
+        "maxRewardAmount": 500,
+        "sharedCapGroup": "jiho_tw_jp_shop"
       },
       {
         "id": "jiho_japan_pay",
@@ -1196,7 +1367,10 @@
         ],
         "exclusions": [],
         "condition": "日幣消費 2.5%＋自扣登錄 1% = 3.5% 無上限；使用 Apple Pay / Google Pay 感應再加碼 2.5% 至 6%",
-        "note": "實體刷卡為 3.5% 無上限；使用 Apple Pay (QUICPay) / Google Pay 感應再疊加 2.5%"
+        "note": "實體刷卡為 3.5% 無上限；使用 Apple Pay (QUICPay) / Google Pay 感應再疊加 2.5%",
+        "maxEligibleSpend": 24000,
+        "maxRewardAmount": 600,
+        "sharedCapGroup": "jiho_jp_applepay"
       },
       {
         "id": "jiho_japan_11stores",
@@ -1222,7 +1396,50 @@
           "日本實體消費"
         ],
         "condition": "基本 3.5%＋11 大指定通路 3%（+ Apple/Google Pay 2.5% 達 9%，新戶最高 13%）",
-        "note": "11 大商店含日本 7-11、Lawson、FamilyMart、Bic Camera、東京迪士尼、大阪環球影城、AEON、三越、高島屋，以及 2027 新增吉伊卡哇樂園與哈利波特影城"
+        "note": "11 大商店含日本 7-11、Lawson、FamilyMart、Bic Camera、東京迪士尼、大阪環球影城、AEON、三越、高島屋，以及 2027 新增吉伊卡哇樂園與哈利波特影城",
+        "cycleType": "campaign",
+        "maxEligibleSpend": 20000,
+        "maxRewardAmount": 600,
+        "sharedCapGroup": "jiho_jp_11stores"
+      },
+      {
+        "id": "jcb_easycard_10pct",
+        "title": "JCB 悠遊聯名卡自動加值 10%（需每月 1/11/21 日搶登）",
+        "rate": 10,
+        "maxRate": 10,
+        "cap": "每卡每月上限 50 元（自動加值 500 元封頂）；2027 全年每卡限登錄成功 3 次",
+        "minSpend": "需觸發悠遊卡自動加值 NT",
+        "paymentMethods": [
+          "悠遊卡"
+        ],
+        "categories": [
+          "交通",
+          "超商",
+          "速食",
+          "餐飲",
+          "咖啡",
+          "超市量販",
+          "藥妝"
+        ],
+        "merchants": [
+          "台北捷運 / 悠遊卡自動加值",
+          "7-ELEVEN",
+          "全家便利商店",
+          "萊爾富",
+          "OK超商",
+          "麥當勞",
+          "全聯福利中心"
+        ],
+        "exclusions": [
+          "限 JCB 晶緻／極緻悠遊聯名卡，未搶登成功無 10%"
+        ],
+        "condition": "須於每月 1、11、21 日 09:00 至 JCB 活動頁搶登成功（月限 1 次、年限 3 次），並以悠遊卡扣款觸發自動加值 500 元",
+        "note": "僅限申辦「JCB 晶緻悠遊卡」版本（一卡通版本不適用）。",
+        "cycleType": "calendar_month",
+        "maxEligibleSpend": 500,
+        "maxRewardAmount": 50,
+        "minSpendAmount": 500,
+        "sharedCapGroup": "jcb_easycard_10pct"
       }
     ],
     "tags": [
@@ -1230,6 +1447,26 @@
       "無腦現金回饋",
       "日系通路",
       "QUICPay"
+    ],
+    "cycleType": "calendar_month",
+    "cycleNote": "自扣加碼與日系名店／Apple Pay 加碼多依每月（日曆月）帳單消費認列上限。",
+    "registrations": [
+      {
+        "id": "jiho-reg",
+        "title": "聯邦官網完成吉鶴卡國內/日本 1% 自扣加碼與指定日系活動登錄",
+        "frequency": "campaign",
+        "timingNote": "取得卡片與設定聯邦自扣後請至聯邦官網登錄活動（2027H1 期間需確認登錄狀態）。",
+        "requiredFor": "國內 2%、日本 3.5% 與日本指定商店加碼",
+        "url": "https://card.ubot.com.tw/"
+      },
+      {
+        "id": "jcb-easycard-10pct",
+        "title": "JCB 晶緻/極緻悠遊聯名卡自動加值 10% 登錄（每月 1/11/21 日 09:00 搶登）",
+        "frequency": "monthly",
+        "timingNote": "2027 全年每月分三梯次（1日/11日/21日 09:00～5/15/25日 18:00）限量登錄，每卡每月限 1 次（回饋上限 50 元），全年最多登錄成功 3 次。",
+        "requiredFor": "悠遊卡自動加值 NT 享 10% 現金回饋（需備妥卡號前6後4碼與悠遊卡 PID）",
+        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/"
+      }
     ]
   },
   {
@@ -1298,7 +1535,11 @@
           "分期付款"
         ],
         "condition": "須綁定聯邦自扣＋完成登錄，且單筆消費滿 100 元；未達門檻僅 1%",
-        "note": "不須切換方案即可享 LINE Pay 2% 回饋，新戶前 6 個月最高達 8%"
+        "note": "不須切換方案即可享 LINE Pay 2% 回饋，新戶前 6 個月最高達 8%",
+        "minSpendAmount": 100,
+        "maxEligibleSpend": 60000,
+        "maxRewardAmount": 600,
+        "sharedCapGroup": "laipoint_auto"
       },
       {
         "id": "laipoint_even_days",
@@ -1353,7 +1594,11 @@
           "分期付款"
         ],
         "condition": "限每月偶數日（2、4、6、8…日）於指定熱門品牌以 LINE Pay 結帳（基本 1%＋自扣 1%＋偶數日 5%；新戶再＋6%）",
-        "note": "涵蓋四大速食、王品、壽司郎、春水堂、星巴克、屈臣氏、寶雅、唐吉訶德、IKEA、小北百貨等，加碼上限 100 點/月適合日常小額採買"
+        "note": "涵蓋四大速食、王品、壽司郎、春水堂、星巴克、屈臣氏、寶雅、唐吉訶德、IKEA、小北百貨等，加碼上限 100 點/月適合日常小額採買",
+        "minSpendAmount": 100,
+        "maxEligibleSpend": 2000,
+        "maxRewardAmount": 100,
+        "sharedCapGroup": "laipoint_even_day"
       },
       {
         "id": "laipoint_overseas",
@@ -1405,7 +1650,8 @@
         ],
         "exclusions": [],
         "condition": "2027/1/1～3/31 於韓國指定餐廳、咖啡、超商、百貨、美妝等品牌綁定 LINE Pay 消費",
-        "note": "非指定品牌仍享海外基本 3% 無上限"
+        "note": "非指定品牌仍享海外基本 3% 無上限",
+        "cycleType": "campaign"
       }
     ],
     "tags": [
@@ -1414,6 +1660,18 @@
       "偶數日",
       "海外旅遊",
       "歐洲可刷"
+    ],
+    "cycleType": "calendar_month",
+    "cycleNote": "LINE Pay 自扣加碼、偶數日 +5%（每人每月 100 點）皆以日曆月為計算週期。",
+    "registrations": [
+      {
+        "id": "laipoint-reg",
+        "title": "聯邦官網登錄賴點卡綁定聯邦自扣加碼（國內 1%＋LINE Pay 活動）",
+        "frequency": "campaign",
+        "timingNote": "綁定聯邦自扣後至聯邦官網完成活動登錄；偶數日加碼限每月總預算 100 萬點，建議早日消費。",
+        "requiredFor": "國內 LINE Pay 2%（單筆需滿 100 元）及偶數日 7% 疊加",
+        "url": "https://card.ubot.com.tw/"
+      }
     ]
   },
   {
@@ -1480,7 +1738,10 @@
           "日本超商 (7-11/Lawson/FamilyMart)"
         ],
         "condition": "2027/1/1～3/31 須完成活動登錄 1 次（日本 2.5%＋指定 6%）",
-        "note": "含 Apple Pay 儲值 Suica／PASMO／ICOCA、Bic Camera、Yodobashi、松本清、唐吉訶德、UNIQLO、無印良品、JR、JAL、日本 PayPay（玉山Wallet）及 2027 新增 PARCO／LUMINE／寶可夢中心／吉卜力公園等"
+        "note": "含 Apple Pay 儲值 Suica／PASMO／ICOCA、Bic Camera、Yodobashi、松本清、唐吉訶德、UNIQLO、無印良品、JR、JAL、日本 PayPay（玉山Wallet）及 2027 新增 PARCO／LUMINE／寶可夢中心／吉卜力公園等",
+        "maxEligibleSpend": 6667,
+        "maxRewardAmount": 400,
+        "sharedCapGroup": "kumamoto_6pct"
       },
       {
         "id": "kumamoto_japan_base",
@@ -1527,7 +1788,11 @@
         ],
         "exclusions": [],
         "condition": "2027/1/1～3/31 須完成活動登錄",
-        "note": "2027 新增韓國指定商店：OLIVE YOUNG、現代百貨、樂天百貨／超市、新世界免稅店、T-money"
+        "note": "2027 新增韓國指定商店：OLIVE YOUNG、現代百貨、樂天百貨／超市、新世界免稅店、T-money",
+        "minSpendAmount": 6666,
+        "maxEligibleSpend": 6667,
+        "maxRewardAmount": 400,
+        "sharedCapGroup": "kumamoto_6pct"
       },
       {
         "id": "kumamoto_jkopay",
@@ -1554,7 +1819,50 @@
           "小額支付"
         ],
         "condition": "2027/1/1～3/31 須登錄＋完成帳單 e 化及玉山自扣（國內 0.5%＋街口 6%）",
-        "note": "2027 年新加入街口支付 6.5%，但不適用超商、全聯及繳費，且與赴日韓加碼共用 400 元上限"
+        "note": "2027 年新加入街口支付 6.5%，但不適用超商、全聯及繳費，且與赴日韓加碼共用 400 元上限",
+        "maxEligibleSpend": 6667,
+        "maxRewardAmount": 400,
+        "sharedCapGroup": "kumamoto_6pct"
+      },
+      {
+        "id": "jcb_easycard_10pct",
+        "title": "JCB 悠遊聯名卡自動加值 10%（需每月 1/11/21 日搶登）",
+        "rate": 10,
+        "maxRate": 10,
+        "cap": "每卡每月上限 50 元（自動加值 500 元封頂）；2027 全年每卡限登錄成功 3 次",
+        "minSpend": "需觸發悠遊卡自動加值 NT",
+        "paymentMethods": [
+          "悠遊卡"
+        ],
+        "categories": [
+          "交通",
+          "超商",
+          "速食",
+          "餐飲",
+          "咖啡",
+          "超市量販",
+          "藥妝"
+        ],
+        "merchants": [
+          "台北捷運 / 悠遊卡自動加值",
+          "7-ELEVEN",
+          "全家便利商店",
+          "萊爾富",
+          "OK超商",
+          "麥當勞",
+          "全聯福利中心"
+        ],
+        "exclusions": [
+          "限 JCB 晶緻／極緻悠遊聯名卡，未搶登成功無 10%",
+          "熊本熊雙幣卡「向左左」（icash 2.0 版）不適用"
+        ],
+        "condition": "須於每月 1、11、21 日 09:00 至 JCB 活動頁搶登成功（月限 1 次、年限 3 次），並以悠遊卡扣款觸發自動加值 500 元",
+        "note": "僅限悠遊卡版（一般悠遊版及日圓雙幣卡「很友好」款）；icash 2.0 版（雙幣卡「向左左」款）不適用。",
+        "cycleType": "calendar_month",
+        "maxEligibleSpend": 500,
+        "maxRewardAmount": 50,
+        "minSpendAmount": 500,
+        "sharedCapGroup": "jcb_easycard_10pct"
       }
     ],
     "tags": [
@@ -1563,6 +1871,26 @@
       "街口支付",
       "韓國旅遊",
       "雙幣卡"
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "日本／韓國／台灣街口支付 6% 加碼於「每期帳單週期」合併計算上限 400 元（約刷 6,667 元封頂）。",
+    "registrations": [
+      {
+        "id": "kumamoto-q1-reg",
+        "title": "玉山官網登錄「日本/韓國/台灣街口指定通路加碼 6%」活動",
+        "frequency": "quarterly",
+        "timingNote": "2027/01/01～2027/03/31 期間於玉山官網／玉山 Wallet 登錄 1 次即可享當期加碼。",
+        "requiredFor": "日本 8.5%、韓國 8.5%、台灣街口支付 6.5%",
+        "url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamoto-card"
+      },
+      {
+        "id": "jcb-easycard-10pct",
+        "title": "JCB 晶緻/極緻悠遊聯名卡自動加值 10% 登錄（每月 1/11/21 日 09:00 搶登）",
+        "frequency": "monthly",
+        "timingNote": "2027 全年每月分三梯次（1日/11日/21日 09:00～5/15/25日 18:00）限量登錄，每卡每月限 1 次（回饋上限 50 元），全年最多登錄成功 3 次。",
+        "requiredFor": "悠遊卡自動加值 NT 享 10% 現金回饋（需備妥卡號前6後4碼與悠遊卡 PID）",
+        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/"
+      }
     ]
   },
   {
@@ -1647,7 +1975,10 @@
           "夜市 / 街邊小吃行動支付"
         ],
         "condition": "基本 0.88%＋餐飲通路 3% = 3.88%；設滙豐自扣＋1% = 4.88%；日本／新加坡／馬來西亞／越南／菲律賓／印度／斯里蘭卡實體餐廳再＋1% = 5.88%",
-        "note": "依 MCC 5441/5449/5812/5813/5814 認定，強烈建議直接刷卡或 Apple Pay，勿經 LINE Pay／街口支付以免掉碼"
+        "note": "依 MCC 5441/5449/5812/5813/5814 認定，強烈建議直接刷卡或 Apple Pay，勿經 LINE Pay／街口支付以免掉碼",
+        "maxEligibleSpend": 29600,
+        "maxRewardAmount": 888,
+        "sharedCapGroup": "hsbc_live_3pct"
       },
       {
         "id": "liveplus_shopping_ent",
@@ -1699,7 +2030,10 @@
           "全聯福利中心"
         ],
         "condition": "基本 0.88%＋購物娛樂通路 3%（設滙豐自扣再＋1%）",
-        "note": "涵蓋國內外主要百貨公司、蝦皮購物（依請款關鍵字與 MCC 認定）及電影院／主題樂園"
+        "note": "涵蓋國內外主要百貨公司、蝦皮購物（依請款關鍵字與 MCC 認定）及電影院／主題樂園",
+        "maxEligibleSpend": 29600,
+        "maxRewardAmount": 888,
+        "sharedCapGroup": "hsbc_live_3pct"
       },
       {
         "id": "liveplus_insurance",
@@ -1722,7 +2056,10 @@
           "分期付款"
         ],
         "condition": "不限保險公司與險種，一次付清享 0.88% 無上限（設自扣享 1.88%）",
-        "note": "保費不適用 3.88% 通路加碼，但仍可享基本 0.88%～1.88%"
+        "note": "保費不適用 3.88% 通路加碼，但仍可享基本 0.88%～1.88%",
+        "maxEligibleSpend": 20000,
+        "maxRewardAmount": 200,
+        "sharedCapGroup": "hsbc_live_autopay"
       }
     ],
     "tags": [
@@ -1731,7 +2068,10 @@
       "海外餐飲",
       "現金積點",
       "轉哩程"
-    ]
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "通路加碼 3%（每期 888 點）與自扣 1%（每期 200 點）皆以「每期帳單週期」結算。",
+    "registrations": []
   },
   {
     "id": "ctbc-uniopen",
@@ -1841,7 +2181,11 @@
           "全支付"
         ],
         "condition": "基本 1%＋集團 2% = 3%；單筆滿 199 元踩 2~5 個集團品牌＋1%~4%＋綁 icash Pay＋4% 最高 11%",
-        "note": "適用 7-11、家樂福（含家樂福錢包專屬活動）、康是美、星巴克、統一時代／夢時代、博客來、統一精工速邁樂加油等；注意 7-11 買菸／代收不回饋"
+        "note": "適用 7-11、家樂福（含家樂福錢包專屬活動）、康是美、星巴克、統一時代／夢時代、博客來、統一精工速邁樂加油等；注意 7-11 買菸／代收不回饋",
+        "minSpendAmount": 199,
+        "maxEligibleSpend": 25000,
+        "maxRewardAmount": 500,
+        "sharedCapGroup": "uniopen_group"
       },
       {
         "id": "uniopen_overseas",
@@ -1875,7 +2219,10 @@
           "Klook / KKday"
         ],
         "condition": "限國外當地面對面實體刷卡或感應支付（不含線上網購與條碼支付），符合條件最高 11%",
-        "note": "國外基本 3% 無上限本身就非常強，每月前 6,250 元符合加碼條件可拿滿 500 點"
+        "note": "國外基本 3% 無上限本身就非常強，每月前 6,250 元符合加碼條件可拿滿 500 點",
+        "maxEligibleSpend": 6250,
+        "maxRewardAmount": 500,
+        "sharedCapGroup": "uniopen_overseas"
       }
     ],
     "tags": [
@@ -1884,6 +2231,18 @@
       "家樂福",
       "icash Pay",
       "海外實體"
+    ],
+    "cycleType": "calendar_month",
+    "cycleNote": "統一集團 2%（月上限 500）、跨品牌踩點（月上限 500）、icash Pay（月上限 150）皆按日曆月計算。",
+    "registrations": [
+      {
+        "id": "uniopen-bind",
+        "title": "於中信銀行 App 完成連結 uniopen 會員帳號",
+        "frequency": "once",
+        "timingNote": "核卡後務必先在中國信託銀行 App 完成會員綁定，否則無法累積 OPENPOINT。",
+        "requiredFor": "所有 OPENPOINT 點數與集團加碼回饋",
+        "url": "https://www.ctbcbank.com/"
+      }
     ]
   },
   {
@@ -1979,7 +2338,10 @@
           "台塑 / 全國加油站"
         ],
         "condition": "須完成帳單 e 化＋玉山自扣（基本 1%＋網購加碼 2%）；Apple Pay／Google Pay 於實體店刷卡無加碼",
-        "note": "線上刷卡或透過 LINE Pay / 街口 / 全支付（限一般消費，不含繳費）皆認列 3% 網購範圍"
+        "note": "線上刷卡或透過 LINE Pay / 街口 / 全支付（限一般消費，不含繳費）皆認列 3% 網購範圍",
+        "maxEligibleSpend": 7500,
+        "maxRewardAmount": 150,
+        "sharedCapGroup": "ubear_online"
       },
       {
         "id": "ubear_subscriptions",
@@ -2005,7 +2367,10 @@
           "YouTube Premium"
         ],
         "condition": "須直接在指定平台綁卡請款（涵蓋 Netflix、ChatGPT、Gemini、Steam、Nintendo、PlayStation、Google One/Google Services）",
-        "note": "建議於官網直接綁卡扣款（透過 App Store / Google Play 內購多僅計 3% 網購）；公告效期至 2027/2/28"
+        "note": "建議於官網直接綁卡扣款（透過 App Store / Google Play 內購多僅計 3% 網購）；公告效期至 2027/2/28",
+        "maxEligibleSpend": 1000,
+        "maxRewardAmount": 100,
+        "sharedCapGroup": "ubear_sub"
       }
     ],
     "tags": [
@@ -2014,7 +2379,10 @@
       "AI工具",
       "行動支付",
       "現金折抵"
-    ]
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "網購/行動支付加碼（每期 150 元）與影音訂閱 10%（每期 100 元）皆依「每期帳單」計算。",
+    "registrations": []
   },
   {
     "id": "sinopac-daway",
@@ -2081,7 +2449,10 @@
           "分期付款"
         ],
         "condition": "須綁定 LINE Pay 並達成 DAWAY GO 等級（永豐自扣＋電子帳單＋網銀會員＋投資問卷）",
-        "note": "小資族 LINE Pay 主力卡，注意小額支付、超商與全聯均不計回饋"
+        "note": "小資族 LINE Pay 主力卡，注意小額支付、超商與全聯均不計回饋",
+        "maxEligibleSpend": 20000,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "daway_lp_bonus"
       },
       {
         "id": "daway_overseas_linepay",
@@ -2104,7 +2475,10 @@
         ],
         "exclusions": [],
         "condition": "限於海外支援 LINE Pay 之商店（如韓國／泰國 LINE Pay 通路）並達 DAWAY GO（舊戶 4%、新戶最高 10%）",
-        "note": "注意本卡明確排除歐盟 27 國實體商店消費回饋"
+        "note": "注意本卡明確排除歐盟 27 國實體商店消費回饋",
+        "maxEligibleSpend": 20000,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "daway_lp_bonus"
       },
       {
         "id": "daway_overseas_base",
@@ -2139,7 +2513,10 @@
       "LINE POINTS",
       "新戶高回饋",
       "小資族"
-    ]
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "DAWAY GO 加碼 1.5%（月上限 300 點）與新戶加碼 6%（月上限 500 點）按帳單／月週期結算。",
+    "registrations": []
   },
   {
     "id": "fubon-j",
@@ -2207,7 +2584,11 @@
           "日本超商 (7-11/Lawson/FamilyMart)"
         ],
         "condition": "限日韓泰面對面實體商店消費，單筆滿新台幣 1,000 元且搶得 Fubon+ 限量登錄名額享 6%（未登錄或未滿千元為 3%）",
-        "note": "2026H2 暫列規則：日韓泰超商若單筆未滿千元僅享 3%；儲值交通卡不認列實體加碼"
+        "note": "2026H2 暫列規則：日韓泰超商若單筆未滿千元僅享 3%；儲值交通卡不認列實體加碼",
+        "minSpendAmount": 1000,
+        "maxEligibleSpend": 33333,
+        "maxRewardAmount": 1000,
+        "sharedCapGroup": "fubon_j_6pct"
       },
       {
         "id": "fubonj_jp_kr_th_base",
@@ -2234,6 +2615,45 @@
         "exclusions": [],
         "condition": "須完成富邦自扣或電子帳單；日本、韓國、泰國一般消費 3% 無上限",
         "note": "免登錄即可穩定領 3% 無上限"
+      },
+      {
+        "id": "jcb_easycard_10pct",
+        "title": "JCB 悠遊聯名卡自動加值 10%（需每月 1/11/21 日搶登）",
+        "rate": 10,
+        "maxRate": 10,
+        "cap": "每卡每月上限 50 元（自動加值 500 元封頂）；2027 全年每卡限登錄成功 3 次",
+        "minSpend": "需觸發悠遊卡自動加值 NT",
+        "paymentMethods": [
+          "悠遊卡"
+        ],
+        "categories": [
+          "交通",
+          "超商",
+          "速食",
+          "餐飲",
+          "咖啡",
+          "超市量販",
+          "藥妝"
+        ],
+        "merchants": [
+          "台北捷運 / 悠遊卡自動加值",
+          "7-ELEVEN",
+          "全家便利商店",
+          "萊爾富",
+          "OK超商",
+          "麥當勞",
+          "全聯福利中心"
+        ],
+        "exclusions": [
+          "限 JCB 晶緻／極緻悠遊聯名卡，未搶登成功無 10%"
+        ],
+        "condition": "須於每月 1、11、21 日 09:00 至 JCB 活動頁搶登成功（月限 1 次、年限 3 次），並以悠遊卡扣款觸發自動加值 500 元",
+        "note": "僅限申辦時選擇「JCB 晶緻悠遊卡」版本（一卡通／無票證版不適用）。",
+        "cycleType": "calendar_month",
+        "maxEligibleSpend": 500,
+        "maxRewardAmount": 50,
+        "minSpendAmount": 500,
+        "sharedCapGroup": "jcb_easycard_10pct"
       }
     ],
     "tags": [
@@ -2241,6 +2661,26 @@
       "韓國旅遊",
       "泰國旅遊",
       "無上限"
+    ],
+    "cycleType": "campaign",
+    "cycleNote": "日韓泰 6%（+3%）採每季累計上限 1,000 元，需於 Fubon+ App 完成搶登。",
+    "registrations": [
+      {
+        "id": "fubon-j-reg",
+        "title": "Fubon+ App 限量登錄「日韓泰實體單筆滿千加碼 3%（至 6%）」",
+        "frequency": "quarterly",
+        "timingNote": "每季／每月開放限量名額搶登，未登錄僅剩基本 3% 無上限；建議出發前即搶登。",
+        "requiredFor": "日韓泰實體消費加碼至 6%",
+        "url": "https://www.fubon.com/banking/personal/credit_card/all_card/omiyage/omiyage.htm"
+      },
+      {
+        "id": "jcb-easycard-10pct",
+        "title": "JCB 晶緻/極緻悠遊聯名卡自動加值 10% 登錄（每月 1/11/21 日 09:00 搶登）",
+        "frequency": "monthly",
+        "timingNote": "2027 全年每月分三梯次（1日/11日/21日 09:00～5/15/25日 18:00）限量登錄，每卡每月限 1 次（回饋上限 50 元），全年最多登錄成功 3 次。",
+        "requiredFor": "悠遊卡自動加值 NT 享 10% 現金回饋（需備妥卡號前6後4碼與悠遊卡 PID）",
+        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/"
+      }
     ]
   },
   {
@@ -2319,7 +2759,10 @@
           "分期付款"
         ],
         "condition": "國內請款通路享 4%（1%+3%）、外幣請款通路如淘寶／Netflix／Disney+／Spotify／Steam 等最高享 5.5%（2.5%+3%）",
-        "note": "完整名單含 momo、PChome、蝦皮、淘寶、酷澎；Netflix、Disney+、Spotify、CatchPlay、LINE TV、KKTV、KKBOX、愛爾達；Steam、PS、Nintendo、Blizzard、Garena、MyCard；拓元、KKTIX 售票"
+        "note": "完整名單含 momo、PChome、蝦皮、淘寶、酷澎；Netflix、Disney+、Spotify、CatchPlay、LINE TV、KKTV、KKBOX、愛爾達；Steam、PS、Nintendo、Blizzard、Garena、MyCard；拓元、KKTIX 售票",
+        "maxEligibleSpend": 10000,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "linebank_3pct"
       }
     ],
     "tags": [
@@ -2328,7 +2771,10 @@
       "遊戲",
       "無腦現金回饋",
       "LINE Bank"
-    ]
+    ],
+    "cycleType": "calendar_month",
+    "cycleNote": "指定網購／影音／遊戲 3% 加碼每月歸戶上限 300 元，按日曆月計算。",
+    "registrations": []
   },
   {
     "id": "fubon-costco",
@@ -2451,7 +2897,10 @@
           "台塑 / 全國加油站"
         ],
         "condition": "限好市多台灣各分店自助加油站",
-        "note": "加油站油價已較市價低，搭配刷卡再享 3% 好多金"
+        "note": "加油站油價已較市價低，搭配刷卡再享 3% 好多金",
+        "maxEligibleSpend": 20000,
+        "maxRewardAmount": 200,
+        "sharedCapGroup": "costco_gas"
       },
       {
         "id": "costco_insurance",
@@ -2480,7 +2929,10 @@
       "加油",
       "線上購物",
       "無上限"
-    ]
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "好市多自助加油加碼 1% 以「每期帳單」上限 200 元計算；賣場與線上購物無上限。",
+    "registrations": []
   },
   {
     "id": "ctbc-linepay",
@@ -2506,7 +2958,8 @@
     "pitfalls": [
       "四大超商（7-11／全家／萊爾富／OK）與全聯不論直接刷卡或綁 LINE Pay 皆通常排除在一般消費 1% 之外",
       "海外 2.8% 不含海外網購、條碼／第三方支付及部分歐盟限制區域（海外網購與歐盟部分僅剩基本 1% 或不計）",
-      "高倍率特店加碼（脆饗食／脆好購／脆自遊）多為期間限定＋限量登錄／優惠碼活動，常態一般消費僅 1%"
+      "高倍率特店加碼（脆饗食／脆好購／脆自遊）多為期間限定＋限量登錄／優惠碼活動，常態一般消費僅 1%",
+      "中信 LINE Pay 信用卡 JCB 版固定僅結合「一卡通」功能、完全無發行悠遊卡版本，故不適用「2027 JCB 悠遊卡自動加值 10%」活動。"
     ],
     "baseRates": {
       "domestic": {
@@ -2616,7 +3069,8 @@
           "航空機票 (長榮/華航/星宇/虎航)"
         ],
         "condition": "限一卡通功能感應搭乘捷運、輕軌、台鐵、公車客運、渡輪（不含高鐵與計程車）",
-        "note": "須為具備一卡通功能之 LINE Pay 信用卡，且當月交通扣款滿 100 元"
+        "note": "須為具備一卡通功能之 LINE Pay 信用卡，且當月交通扣款滿 100 元",
+        "minSpendAmount": 100
       }
     ],
     "tags": [
@@ -2624,6 +3078,17 @@
       "LINE POINTS",
       "免年費門檻低",
       "海外實體"
+    ],
+    "cycleType": "calendar_month",
+    "cycleNote": "常態 1% 與國外實體 2.8% 無上限；一卡通搭車滿百按月累計。",
+    "registrations": [
+      {
+        "id": "ctbc-lp-bind",
+        "title": "完成綁定台灣 LINE Pay 帳號（方可累積點數）",
+        "frequency": "once",
+        "timingNote": "首次使用前於 LINE Pay 錢包完成綁卡；若遇季末期間限定脆加碼需留意官方登錄時間。",
+        "requiredFor": "LINE POINTS 點數發放與年費減免"
+      }
     ]
   },
   {
@@ -2701,7 +3166,10 @@
           "分期付款"
         ],
         "condition": "舊卡友限定（2027/1/1 停發新辦）；須設電子帳單＋永豐自扣＋當月運動 10,000 大卡或 Apple Watch 畫圈 10 次",
-        "note": "涵蓋 Apple Pay／Google Pay／Samsung Pay／Garmin Pay 感應或線上支付，以及 World Gym、健身工廠、大樹藥局、屈臣氏、康是美、寶雅等"
+        "note": "涵蓋 Apple Pay／Google Pay／Samsung Pay／Garmin Pay 感應或線上支付，以及 World Gym、健身工廠、大樹藥局、屈臣氏、康是美、寶雅等",
+        "maxEligibleSpend": 6667,
+        "maxRewardAmount": 200,
+        "sharedCapGroup": "sport_5pct"
       }
     ],
     "tags": [
@@ -2710,6 +3178,18 @@
       "Apple Pay",
       "Google Pay",
       "運動健身"
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "運動任務依日曆月統計（須當月達 10,000 大卡）；加碼點數按帳單／月上限 200 點（約刷 6,667 元）。",
+    "registrations": [
+      {
+        "id": "sport-dacard-sync",
+        "title": "每月於大咖 DACARD App 同步運動數據（累計 10,000 大卡或畫圈 10 次）",
+        "frequency": "monthly",
+        "timingNote": "務必於每月月底前開啟大咖 App 確認數據同步達標，且於 App 開啟豐點自動折抵。",
+        "requiredFor": "Apple Pay / Google Pay 與運動通道 5% 回饋",
+        "url": "https://bank.sinopac.com/sinopac/ch/2/card/credit-card/introduce/other-card/sport-card.html"
+      }
     ]
   },
   {
@@ -2787,7 +3267,10 @@
           "分期付款"
         ],
         "condition": "限 momo 通路一次付清（含 Apple Pay/Google Pay）；分期交易無回饋；第三方支付結帳僅計 1%",
-        "note": "2026H2 暫列規則：2027/1 結帳帳單仍享上限 2,000 mo幣優惠，2027/2 起最新條款待北富銀公告"
+        "note": "2026H2 暫列規則：2027/1 結帳帳單仍享上限 2,000 mo幣優惠，2027/2 起最新條款待北富銀公告",
+        "maxEligibleSpend": 66667,
+        "maxRewardAmount": 2000,
+        "sharedCapGroup": "momo_3pct"
       },
       {
         "id": "momo_insurance",
@@ -2816,7 +3299,10 @@
       "momo購物",
       "電商聯名",
       "mo幣"
-    ]
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "momo 站內 3% mo幣上限依「每期結帳帳單」計算（2027/01 帳單上限 2,000 mo幣）。",
+    "registrations": []
   },
   {
     "id": "sinopac-currency",
@@ -2894,7 +3380,10 @@
           "分期付款"
         ],
         "condition": "須設永豐臺外幣帳戶自扣＋電子帳單＋前月資產達 10 萬（或大戶等級）享 6%；新申辦綁 Apple/Google Pay 最高 8%",
-        "note": "精選通路含海外實體消費、Suica／PASMO／ICOCA 儲值、指定國際網購（Amazon 等）、旅遊訂房平台（Agoda/Booking/Klook/KKday）及航空"
+        "note": "精選通路含海外實體消費、Suica／PASMO／ICOCA 儲值、指定國際網購（Amazon 等）、旅遊訂房平台（Agoda/Booking/Klook/KKday）及航空",
+        "maxEligibleSpend": 20000,
+        "maxRewardAmount": 800,
+        "sharedCapGroup": "currency_4pct"
       }
     ],
     "tags": [
@@ -2903,7 +3392,10 @@
       "日本交通卡",
       "國際網購",
       "換匯優惠"
-    ]
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "精選通路加碼 4% 以「每期帳單週期」上限 800 元（刷 20,000 元封頂）計算。",
+    "registrations": []
   },
   {
     "id": "dbs-eco",
@@ -2976,7 +3468,10 @@
           "航空機票 (長榮/華航/星宇/虎航)"
         ],
         "condition": "2026H2 暫列規則：限日本、韓國、泰國、新加坡、美洲、歐洲當地實體商店刷卡或感應（不含線上網購／訂房）",
-        "note": "僅標準版「eco 永續卡」納入歐洲實體 5%，持 eco 極簡卡／優選卡／世界商務卡者不適用歐洲實體回饋"
+        "note": "僅標準版「eco 永續卡」納入歐洲實體 5%，持 eco 極簡卡／優選卡／世界商務卡者不適用歐洲實體回饋",
+        "maxEligibleSpend": 15000,
+        "maxRewardAmount": 600,
+        "sharedCapGroup": "eco_overseas"
       },
       {
         "id": "eco_green_10",
@@ -3010,7 +3505,10 @@
           "稅款"
         ],
         "condition": "2026H2 暫列規則：涵蓋 Tesla 充電資費、Gogoro 電池資費與星展指定社會企業／中小企業",
-        "note": "充電與 Gogoro 資費常備神卡，2027 新一年度續期請留意星展官網公告"
+        "note": "充電與 Gogoro 資費常備神卡，2027 新一年度續期請留意星展官網公告",
+        "maxEligibleSpend": 5555,
+        "maxRewardAmount": 500,
+        "sharedCapGroup": "eco_green"
       },
       {
         "id": "eco_insurance",
@@ -3042,7 +3540,10 @@
       "電動車充電",
       "海外旅遊",
       "免自扣"
-    ]
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "海外實體（上限 600 點）與綠色消費（上限 500 點）皆按「每期帳單」計算（暫列 2026H2 規則）。",
+    "registrations": []
   },
   {
     "id": "dbs-aov",
@@ -3134,7 +3635,10 @@
           "分期付款"
         ],
         "condition": "必須設定星展帳戶自動轉帳扣繳（1% 基本＋9% 加碼）",
-        "note": "涵蓋蝦皮、淘寶、雙外送、麥當勞/肯德基/摩斯/拿坡里/必勝客、雙平台課金、主流影音與遊戲、三創／Logitech／拓元／KKTIX／Animate 等"
+        "note": "涵蓋蝦皮、淘寶、雙外送、麥當勞/肯德基/摩斯/拿坡里/必勝客、雙平台課金、主流影音與遊戲、三創／Logitech／拓元／KKTIX／Animate 等",
+        "maxEligibleSpend": 5555,
+        "maxRewardAmount": 500,
+        "sharedCapGroup": "aov_10pct"
       },
       {
         "id": "aov_overseas_5",
@@ -3168,7 +3672,10 @@
           "航空機票 (長榮/華航/星宇/虎航)"
         ],
         "condition": "必須設定星展帳戶自動轉帳扣繳；2027 條款明確排除歐洲地區實體消費",
-        "note": "2027/1/1～6/30 新期條款已將歐洲地區實體商店列為不適用排除項目，日韓泰新美實體適用"
+        "note": "2027/1/1～6/30 新期條款已將歐洲地區實體商店列為不適用排除項目，日韓泰新美實體適用",
+        "maxEligibleSpend": 12500,
+        "maxRewardAmount": 500,
+        "sharedCapGroup": "aov_5pct"
       }
     ],
     "tags": [
@@ -3177,7 +3684,10 @@
       "外送",
       "遊戲",
       "速食"
-    ]
+    ],
+    "cycleType": "calendar_month",
+    "cycleNote": "10% 生活玩家精選與 5% 海外加碼皆按「每月歸戶」各自計算 500 點上限。",
+    "registrations": []
   },
   {
     "id": "hsbc-cashback",
@@ -3310,7 +3820,10 @@
       "保費",
       "無上限",
       "轉哩程"
-    ]
+    ],
+    "cycleType": "unlimited",
+    "cycleNote": "國內 1.22%／海外 2.22%（不含歐盟英國）無上限、免登錄、免低消。",
+    "registrations": []
   },
   {
     "id": "hsbc-diamond",
@@ -3377,7 +3890,10 @@
           "稅款"
         ],
         "condition": "綁定街口支付即享 3%（達成 30 萬資產＋5,000 點翻倍變 6%）",
-        "note": "每月上限高達 2,000 點（可刷 6.66 萬元），極適合街口主力大戶；注意全聯不支援街口支付"
+        "note": "每月上限高達 2,000 點（可刷 6.66 萬元），極適合街口主力大戶；注意全聯不支援街口支付",
+        "maxEligibleSpend": 66667,
+        "maxRewardAmount": 2000,
+        "sharedCapGroup": "diamond_3pct"
       },
       {
         "id": "diamond_ec_ott_ota",
@@ -3420,7 +3936,10 @@
           "分期付款"
         ],
         "condition": "直接線上刷卡享 3%（翻倍變 6%）",
-        "note": "完整涵蓋 momo、Uber Eats、Amazon、Agoda、Booking.com、Disney+、Netflix、YouTube、Spotify、Nintendo、Gmarket、DOKODEMO 等"
+        "note": "完整涵蓋 momo、Uber Eats、Amazon、Agoda、Booking.com、Disney+、Netflix、YouTube、Spotify、Nintendo、Gmarket、DOKODEMO 等",
+        "maxEligibleSpend": 66667,
+        "maxRewardAmount": 2000,
+        "sharedCapGroup": "diamond_3pct"
       },
       {
         "id": "diamond_insurance",
@@ -3452,6 +3971,17 @@
       "網購",
       "影音訂閱",
       "高上限"
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "指定通路 3% 以「每期帳單」上限 2,000 點計算；滿 5,000 點＋30 萬資產可翻倍兌換。",
+    "registrations": [
+      {
+        "id": "diamond-mode",
+        "title": "於滙豐設定現金積點為「帳戶累積」（勿自動折抵帳單，才能 5,000 點翻倍）",
+        "frequency": "once",
+        "timingNote": "使用前先於滙豐網銀確認點數設定為累積制，2026/7/1～2027/6/30 年度限翻倍兌換 2 份。",
+        "requiredFor": "現金積點 5,000 點翻倍為 10,000 元（變相 6%）"
+      }
     ]
   },
   {
@@ -3526,7 +4056,10 @@
           "分期付款"
         ],
         "condition": "須綁定蝦皮帳號；大促檔期／超品日＋6% 及 2027H1 蝦皮直營＋1% 皆須完成登錄",
-        "note": "每月一般消費達 5 筆或 5,000 元，次月可獲蝦皮店到店 0 元免運券 1 張"
+        "note": "每月一般消費達 5 筆或 5,000 元，次月可獲蝦皮店到店 0 元免運券 1 張",
+        "maxEligibleSpend": 16667,
+        "maxRewardAmount": 1000,
+        "sharedCapGroup": "shopee_promo"
       },
       {
         "id": "shopee_travel_delivery",
@@ -3558,7 +4091,8 @@
           "航空機票 (長榮/華航/星宇/虎航)"
         ],
         "condition": "須於活動期間登錄指定外送／交通／旅遊／免稅店促刷活動（未登錄僅 0.5% 蝦幣）",
-        "note": "部分檔期提供指定外送、交通與旅遊登錄最高 7% 蝦幣加碼"
+        "note": "部分檔期提供指定外送、交通與旅遊登錄最高 7% 蝦幣加碼",
+        "cycleType": "campaign"
       }
     ],
     "tags": [
@@ -3566,6 +4100,18 @@
       "網購",
       "免運券",
       "免海外手續費"
+    ],
+    "cycleType": "calendar_month",
+    "cycleNote": "免運券門檻按月帳單計算；超品日加碼 6% 按月上限 1,000 蝦幣、大促按檔期計算。",
+    "registrations": [
+      {
+        "id": "shopee-promo-reg",
+        "title": "國泰世華活動網頁搶登「蝦皮超品日 / 大促檔期 +6% / 蝦皮直營 +1%」",
+        "frequency": "monthly",
+        "timingNote": "於大促（如雙11/月中/月慶）或超品日當週指定時間上網登錄，名額有限。",
+        "requiredFor": "蝦皮最高 10%～11% 與外送/交通/旅遊 7% 加碼",
+        "url": "https://www.cathaybk.com.tw/"
+      }
     ]
   },
   {
@@ -3647,7 +4193,10 @@
           "分期付款"
         ],
         "condition": "須成功申辦電子化帳單；2027 年一般 M 卡交通僅涵蓋台鐵、指定客運／計程車／租車，高鐵僅「M 世界卡」納入 6%",
-        "note": "訂房含 Agoda、Booking.com、Hotels.com、Expedia、Trip.com、Airbnb、ezTravel、國內飯店與旅行社"
+        "note": "訂房含 Agoda、Booking.com、Hotels.com、Expedia、Trip.com、Airbnb、ezTravel、國內飯店與旅行社",
+        "maxEligibleSpend": 5000,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "ubot_m_6pct"
       },
       {
         "id": "ubotm_overseas",
@@ -3708,7 +4257,10 @@
       "訂房網",
       "航空",
       "保費"
-    ]
+    ],
+    "cycleType": "calendar_month",
+    "cycleNote": "指定交通／旅遊 6% 加碼按月計算上限（一般 M 卡月上限 300 元，可刷 5,000 元）。",
+    "registrations": []
   },
   {
     "id": "taishin-jkopay",
@@ -3735,7 +4287,8 @@
       "街口幣具有效期限制，當年度獲得之街口幣將於次年 5 月 31 日統一到期歸零",
       "85度C、清心福全、三商巧福、鮮五丼、台灣聯通、USPACE 等小額支付／停車通路，若直接刷實體卡會被判定為小額支付無回饋，務必用「街口支付 App」付款",
       "街口 App 繳費基本僅 0.15%，滿千加碼 2% 券每月限量先搶先贏",
-      "特約商店分期付款與全聯福利中心不計入回饋"
+      "特約商店分期付款與全聯福利中心不計入回饋",
+      "台新街口聯名卡（含 JCB 版）無附加悠遊卡或一卡通等電子票證功能，故不適用「2027 JCB 悠遊卡自動加值 10%」活動。"
     ],
     "baseRates": {
       "domestic": {
@@ -3817,7 +4370,10 @@
           "分期付款"
         ],
         "condition": "基本 1%＋精選加碼 2.5% = 3.5%；注意 85度C／清心／三商餐飲／停車建議用街口支付以免掉小額支付",
-        "note": "月上限 10,000 街口幣幾乎視同無上限，涵蓋高鐵、Uber、新光三越、遠百、LaLaport、三井 Outlet、康是美、美廉社、外送與影城"
+        "note": "月上限 10,000 街口幣幾乎視同無上限，涵蓋高鐵、Uber、新光三越、遠百、LaLaport、三井 Outlet、康是美、美廉社、外送與影城",
+        "maxEligibleSpend": 400000,
+        "maxRewardAmount": 10000,
+        "sharedCapGroup": "jkopay_35"
       },
       {
         "id": "jkopay_japan_korea_35",
@@ -3845,7 +4401,10 @@
           "Google Pay"
         ],
         "condition": "日本 PayPay 限用「街口支付 App」掃碼付款方享 3.5%（實體刷卡為 1%）；韓國當地精選亦同享 3.5%",
-        "note": "日本 PayPay 用街口掃碼可同時免 1.5% 海外手續費"
+        "note": "日本 PayPay 用街口掃碼可同時免 1.5% 海外手續費",
+        "maxEligibleSpend": 400000,
+        "maxRewardAmount": 10000,
+        "sharedCapGroup": "jkopay_35"
       },
       {
         "id": "jkopay_konbini",
@@ -3898,7 +4457,8 @@
           "稅款"
         ],
         "condition": "透過街口 App 繳費專區繳費享 0.15%；當月滿千且搶到街口限量券再＋2%",
-        "note": "2% 加碼券每月名額有限採先搶先贏"
+        "note": "2% 加碼券每月名額有限採先搶先贏",
+        "minSpendAmount": 1000
       }
     ],
     "tags": [
@@ -3907,6 +4467,17 @@
       "生活百貨",
       "App繳費",
       "高上限"
+    ],
+    "cycleType": "calendar_month",
+    "cycleNote": "精選 3.5% 加碼與日本 PayPay 每月合併上限 10,000 元街口幣（約刷 40 萬元）。",
+    "registrations": [
+      {
+        "id": "jko-bill-coupon",
+        "title": "於街口支付 App 搶領「繳費滿千＋2% 限量加碼券」",
+        "frequency": "monthly",
+        "timingNote": "每月於街口 App 活動頁限量搶券，且當月須累積繳費滿 1,000 元才可折抵使用。",
+        "requiredFor": "街口 App 繳費由 0.15% 升至最高 2.15%"
+      }
     ]
   },
   {
@@ -4023,7 +4594,10 @@
       "機場接送",
       "機場貴賓室",
       "歐洲可刷"
-    ]
+    ],
+    "cycleType": "unlimited",
+    "cycleNote": "國內外消費累積旅遊積分無上限（無限卡 10/18 元/哩、御璽卡 15/18 元/哩）。",
+    "registrations": []
   },
   {
     "id": "rakuten-panda-j",
@@ -4048,7 +4622,8 @@
       "2027 年最新權益公告尚未更新至樂天信用卡官網，目前僅有樂天旅遊訂房券住宿期跨至 2027/6/30",
       "國內 3% 加碼上限僅 250 元／期（月刷 10,000 元封頂）；日韓泰實體 4% 加碼上限僅 300 元／期（月刷 12,000 元封頂）",
       "次年免年費條件較嚴：除電子帳單外還必須「年刷滿 12 次一般消費」，沒刷滿會被收 2,000 元年費",
-      "明確排除歐洲經濟區（EEA）實體商店交易、全聯／大全聯線上線下、小額支付平台（超商／連鎖速食／手搖）、分期與稅費"
+      "明確排除歐洲經濟區（EEA）實體商店交易、全聯／大全聯線上線下、小額支付平台（超商／連鎖速食／手搖）、分期與稅費",
+      "樂天 Panda J 卡雖為 JCB 晶緻卡，但本身未附加悠遊卡或一卡通等電子票證功能，故不適用「2027 JCB 悠遊卡自動加值 10%」活動。"
     ],
     "baseRates": {
       "domestic": {
@@ -4089,7 +4664,10 @@
           "線上刷卡"
         ],
         "condition": "2026H2 暫列規則：限日本、韓國、泰國當地實體交易（請款幣別為日幣／韓元／泰銖）",
-        "note": "超出 12,000 元後仍享 1.5% 無上限"
+        "note": "超出 12,000 元後仍享 1.5% 無上限",
+        "maxEligibleSpend": 12000,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "panda_overseas"
       },
       {
         "id": "pandaj_mobile_3",
@@ -4118,7 +4696,10 @@
           "繳費"
         ],
         "condition": "2026H2 暫列規則：限 LINE Pay／街口支付（帳單須顯示完整名稱且不含小額／超商／全聯）",
-        "note": "一般商店請綁定 LINE Pay 或街口支付"
+        "note": "一般商店請綁定 LINE Pay 或街口支付",
+        "maxEligibleSpend": 10000,
+        "maxRewardAmount": 250,
+        "sharedCapGroup": "panda_domestic"
       },
       {
         "id": "pandaj_air_gas_3",
@@ -4151,7 +4732,10 @@
           "分期付款"
         ],
         "condition": "2026H2 暫列規則：華航／長榮／星宇官網客服直購、中油／全國／台亞／福懋／速邁樂等 7 家加油站與 12 家旅行社",
-        "note": "購買國內三大航空或加油站直接刷卡享 3%"
+        "note": "購買國內三大航空或加油站直接刷卡享 3%",
+        "maxEligibleSpend": 10000,
+        "maxRewardAmount": 250,
+        "sharedCapGroup": "panda_domestic"
       }
     ],
     "tags": [
@@ -4160,6 +4744,18 @@
       "泰國旅遊",
       "行動支付",
       "加油"
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "每期帳單週期結算加碼上限：日韓泰 300 元（刷 12,000 元）、國內行動支付/交通旅行社共用 250 元（刷 10,000 元）。",
+    "registrations": [
+      {
+        "id": "panda-campaign-check",
+        "title": "確認樂天官網當期活動是否需登錄（以及 2027 新權益公告）",
+        "frequency": "campaign",
+        "timingNote": "樂天跨月加碼活動常須在活動期間內於官網會員專區點選登錄。",
+        "requiredFor": "特殊檔期額外加碼與 2027 續期確認",
+        "url": "https://www.card.rakuten.com.tw/"
+      }
     ]
   },
   {
@@ -4221,7 +4817,49 @@
         ],
         "exclusions": [],
         "condition": "壽險＋產險保費均適用；1.2% 現金回饋與分期 0 利率二選一；2027/1/1～6/30 新卡設電子帳單＋自扣＋登錄核卡 120 日內再＋3%",
-        "note": "若選擇保費分期（最高 12 期 0 利率），不再享 1.2%，但新卡仍可享＋3% 加碼（上限 300 元）"
+        "note": "若選擇保費分期（最高 12 期 0 利率），不再享 1.2%，但新卡仍可享＋3% 加碼（上限 300 元）",
+        "maxEligibleSpend": 10000,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "baobei_new_3pct"
+      },
+      {
+        "id": "jcb_easycard_10pct",
+        "title": "JCB 悠遊聯名卡自動加值 10%（需每月 1/11/21 日搶登）",
+        "rate": 10,
+        "maxRate": 10,
+        "cap": "每卡每月上限 50 元（自動加值 500 元封頂）；2027 全年每卡限登錄成功 3 次",
+        "minSpend": "需觸發悠遊卡自動加值 NT",
+        "paymentMethods": [
+          "悠遊卡"
+        ],
+        "categories": [
+          "交通",
+          "超商",
+          "速食",
+          "餐飲",
+          "咖啡",
+          "超市量販",
+          "藥妝"
+        ],
+        "merchants": [
+          "台北捷運 / 悠遊卡自動加值",
+          "7-ELEVEN",
+          "全家便利商店",
+          "萊爾富",
+          "OK超商",
+          "麥當勞",
+          "全聯福利中心"
+        ],
+        "exclusions": [
+          "限 JCB 晶緻／極緻悠遊聯名卡，未搶登成功無 10%"
+        ],
+        "condition": "須於每月 1、11、21 日 09:00 至 JCB 活動頁搶登成功（月限 1 次、年限 3 次），並以悠遊卡扣款觸發自動加值 500 元",
+        "note": "僅限「JCB 晶緻悠遊卡」版本；雖永豐銀行端不給一般悠遊卡自動加值回饋，但 JCB 國際組織端每月登錄成功享 10%（上限 50 元）仍適用。",
+        "cycleType": "calendar_month",
+        "maxEligibleSpend": 500,
+        "maxRewardAmount": 50,
+        "minSpendAmount": 500,
+        "sharedCapGroup": "jcb_easycard_10pct"
       }
     ],
     "tags": [
@@ -4229,6 +4867,26 @@
       "分期0利率",
       "大額繳費",
       "無上限"
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "基本保費 1.2% 無上限；2027H1 新卡＋3% 加碼上限 300 元（扣繳 10,000 元保費封頂）。",
+    "registrations": [
+      {
+        "id": "baobei-new-reg",
+        "title": "新卡完成「電子帳單＋自扣＋官網登錄保費 +3%（最高 300 元）」",
+        "frequency": "once",
+        "timingNote": "2027/01/01～06/30 核卡 120 日內扣繳保費適用，須先至永豐官網登錄；若要 12 期 0 利率也須提前申請或設定。",
+        "requiredFor": "新卡保費加碼至 4.2%（或分期 0 利率）",
+        "url": "https://bank.sinopac.com/"
+      },
+      {
+        "id": "jcb-easycard-10pct",
+        "title": "JCB 晶緻/極緻悠遊聯名卡自動加值 10% 登錄（每月 1/11/21 日 09:00 搶登）",
+        "frequency": "monthly",
+        "timingNote": "2027 全年每月分三梯次（1日/11日/21日 09:00～5/15/25日 18:00）限量登錄，每卡每月限 1 次（回饋上限 50 元），全年最多登錄成功 3 次。",
+        "requiredFor": "悠遊卡自動加值 NT 享 10% 現金回饋（需備妥卡號前6後4碼與悠遊卡 PID）",
+        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/"
+      }
     ]
   },
   {
@@ -4345,6 +5003,18 @@
       "長榮航空",
       "海外旅遊",
       "機場貴賓室"
+    ],
+    "cycleType": "unlimited",
+    "cycleNote": "國內外一般累積長榮哩程無上限；倍速禮遇須於官網啟動。",
+    "registrations": [
+      {
+        "id": "eva-boost-reg",
+        "title": "於國泰世華官網啟動或登錄「海外 / 指定通路倍速累哩」禮遇",
+        "frequency": "once",
+        "timingNote": "取得卡片與長榮會員綁定後，至官網確認已啟動當年度倍速累哩資格。",
+        "requiredFor": "海外／指定通路最優 NT$10 = 1 哩倍速累積",
+        "url": "https://www.cathaybk.com.tw/"
+      }
     ]
   },
   {
@@ -4408,7 +5078,10 @@
           "稅款"
         ],
         "condition": "須設電子帳單＋永豐帳戶自扣，並以悠遊付綁定 Green 卡消費",
-        "note": "悠遊付扣款享 5%（不含超商／全聯／非一般消費繳費項目），與充電及綠色通路共用每期 300 元上限"
+        "note": "悠遊付扣款享 5%（不含超商／全聯／非一般消費繳費項目），與充電及綠色通路共用每期 300 元上限",
+        "maxEligibleSpend": 7500,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "sinopac_green_5pct"
       },
       {
         "id": "green_ev_metro_life",
@@ -4456,7 +5129,10 @@
           "分期付款"
         ],
         "condition": "須設電子帳單＋永豐帳戶自扣",
-        "note": "涵蓋 Tesla 充電費、EVOASIS、特爾電力、EVALUE、五都捷運車資（注意悠遊卡自動加值僅新戶 4%、舊戶無回饋）、iRent、GoShare、WeMo、捷安特、全國電子、特力屋、威秀／國賓等；不含高鐵與台鐵"
+        "note": "涵蓋 Tesla 充電費、EVOASIS、特爾電力、EVALUE、五都捷運車資（注意悠遊卡自動加值僅新戶 4%、舊戶無回饋）、iRent、GoShare、WeMo、捷安特、全國電子、特力屋、威秀／國賓等；不含高鐵與台鐵",
+        "maxEligibleSpend": 7500,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "sinopac_green_5pct"
       }
     ],
     "tags": [
@@ -4464,6 +5140,384 @@
       "悠遊付",
       "綠色消費",
       "大眾運輸"
+    ],
+    "cycleType": "billing_cycle",
+    "cycleNote": "綠色通路與悠遊付 5%（加碼 4%）於「每期帳單週期」共用上限 300 元（刷 7,500 元封頂）。",
+    "registrations": []
+  },
+  {
+    "id": "chb-mybuy",
+    "rank": 31,
+    "bank": "彰化銀行",
+    "name": "My 購卡",
+    "cardNetwork": [
+      "Mastercard"
+    ],
+    "rewardType": "現金回饋（刷卡金直接折抵次期帳單）",
+    "rewardTypeNote": "無點數兌換門檻，現金回饋自動折抵次期帳單新增一般消費。",
+    "status2027": "pending_2027_using_2026h2",
+    "validPeriod": "2026/07/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益）",
+    "officialUrl": "https://www.bankchb.com/frontend/mashup.jsp?funcId=62aed72f16",
+    "summary": "【2027 尚未公告，暫列 2026H2 權益】免開數位帳戶、免自扣、免每月搶登的純網購卡！國內外一般消費 1% 無上限、一般網購 2%；週六日刷 momo／蝦皮／PChome／Yahoo 享 4%；天天刷酷澎、Amazon、Agoda／Klook／Trip.com、Steam／PS／Nintendo 及 Netflix／Disney+／Spotify／YT 享 6%（加碼合計月上限 300 元）。",
+    "annualFee": "正卡年費 2,000 元、附卡 1,000 元，首年免年費；次年起申請電子帳單、每卡平均年消費達 6 萬元或年刷 12 次（正附卡消費不合併計算）即免年費。",
+    "requirements": [
+      "網購及指定電商／影音／遊戲加碼免開立彰銀數位帳戶、免設定自動扣繳、亦免登錄（僅首刷禮才須電子帳單或自扣任務）",
+      "必須透過手機／電腦／平板於網站或 App 直接「線上刷卡」（輸入卡號）結帳，才能被系統認列為網購回饋"
+    ],
+    "pitfalls": [
+      "將 My 購卡綁定 LINE Pay、街口支付、Pi 拍錢包、悠遊付等第三方支付或於實體門市感應刷卡，**完全不計入**網購 2%／4%／6% 加碼",
+      "所有網購及指定通路加碼合併計算每月上限僅新台幣 300 元（天天 6% 通路加碼 5% 每月刷滿 6,000 元即封頂；週末 4% 加碼 3% 每月刷滿 10,000 元封頂）",
+      "旅遊平台（Agoda／Klook／Trip.com）限「線上預繳模式」，選擇到店付款不適用 6%；momo 站內「mo店+」亦不適用週末 4%",
+      "排除全支付綁卡、全聯／大全聯、icash Pay 超商、聯卡中心小額支付平台、保險費、電信費、水電瓦斯、稅款、停車費、分期付款、歐盟地區實體消費、Apple 官網分期及東森購物"
+    ],
+    "baseRates": {
+      "domestic": {
+        "rate": 1,
+        "cap": "無上限",
+        "note": "國內一般消費 1% 現金回饋無上限（排除超商、全聯、全支付、小額支付、保費、電信費與分期）"
+      },
+      "overseas": {
+        "rate": 1,
+        "cap": "無上限",
+        "note": "國外一般消費 1% 現金回饋無上限（明確排除歐盟地區國家實體商店交易）"
+      }
+    },
+    "cycleType": "calendar_month",
+    "cycleNote": "網購與指定通路加碼（+1%/+2%/+4%）合併按每月（日曆月）計算回饋上限 NT 元。",
+    "registrations": [],
+    "rules": [
+      {
+        "id": "mybuy_everyday_6pct",
+        "title": "天天指定平台 6%（酷澎 / Amazon / Agoda・Klook・Trip / 遊戲平台 / 影音串流）",
+        "rate": 6,
+        "maxRate": 6,
+        "cap": "基本 1% 無上限；加碼 5%（含網購 1%＋指定 4%）與其他網購加碼共用每月上限 300 元（約刷 6,000 元封頂）",
+        "minSpend": "無低消",
+        "paymentMethods": [
+          "線上刷卡"
+        ],
+        "categories": [
+          "網購",
+          "影音訂閱"
+        ],
+        "merchants": [
+          "Coupang 酷澎",
+          "Amazon",
+          "訂房網 (Agoda / Booking.com)",
+          "Klook / KKday",
+          "Netflix",
+          "Disney+",
+          "Spotify",
+          "YouTube Premium",
+          "Steam / PlayStation / Nintendo 遊戲平台"
+        ],
+        "exclusions": [
+          "momo購物網",
+          "蝦皮購物",
+          "PChome 24h",
+          "Yahoo購物中心",
+          "博客來",
+          "淘寶",
+          "Apple 官網 / 直營店",
+          "PChome / 3C",
+          "App Store / Google Play",
+          "LINE Pay",
+          "街口支付",
+          "全支付",
+          "悠遊付",
+          "分期付款"
+        ],
+        "condition": "2026H2 暫列規則：須直接於指定平台「線上刷卡」（綁定 LINE Pay／街口等第三方支付無加碼）；Agoda／Trip.com 限預繳模式，不含 Booking.com",
+        "note": "涵蓋酷澎、Amazon／iHerb／ASOS／Selfridges、Agoda／Klook／Trip.com、PlayStation／Nintendo／XBOX／Garena／Steam／Blizzard／MyCard 及 Netflix／Disney+／Spotify／YouTube Premium／Apple TV+／KKTV／KKBOX／Hami Video",
+        "cycleType": "calendar_month",
+        "maxEligibleSpend": 6000,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "chb_mybuy_bonus"
+      },
+      {
+        "id": "mybuy_weekend_4pct",
+        "title": "週六／週日指定國內電商 4%（momo / 蝦皮 / PChome / Yahoo）",
+        "rate": 4,
+        "maxRate": 4,
+        "cap": "基本 1% 無上限；加碼 3%（含網購 1%＋週末 2%）與其他網購加碼共用每月上限 300 元（約刷 10,000 元封頂）",
+        "minSpend": "無低消",
+        "paymentMethods": [
+          "線上刷卡"
+        ],
+        "categories": [
+          "網購"
+        ],
+        "merchants": [
+          "momo購物網",
+          "蝦皮購物",
+          "PChome 24h",
+          "Yahoo購物中心"
+        ],
+        "exclusions": [
+          "Coupang 酷澎",
+          "博客來",
+          "淘寶",
+          "Amazon",
+          "Apple 官網 / 直營店",
+          "PChome / 3C",
+          "訂房網 (Agoda / Booking.com)",
+          "Klook / KKday",
+          "App Store / Google Play",
+          "Steam / PlayStation / Nintendo 遊戲平台",
+          "LINE Pay",
+          "街口支付",
+          "全支付",
+          "悠遊付",
+          "分期付款"
+        ],
+        "condition": "2026H2 暫列規則：限週六、日直接「線上刷卡」（平日僅計一般網購 2%）；momo 站內「mo店+」與分期不適用",
+        "note": "限週六、週日網購下單刷卡；不可透過 LINE Pay／街口支付等第三方錢包結帳",
+        "cycleType": "calendar_month",
+        "maxEligibleSpend": 10000,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "chb_mybuy_bonus"
+      },
+      {
+        "id": "mybuy_online_2pct",
+        "title": "一般網路購物 2%（基本 1%＋網購加碼 1%）",
+        "rate": 2,
+        "maxRate": 2,
+        "cap": "基本 1% 無上限；加碼 1% 與週末／天天網購共用每月上限 300 元（刷 30,000 元封頂）",
+        "minSpend": "無低消",
+        "paymentMethods": [
+          "線上刷卡"
+        ],
+        "categories": [
+          "網購"
+        ],
+        "merchants": [
+          "博客來",
+          "淘寶",
+          "PChome / 3C"
+        ],
+        "exclusions": [
+          "Apple 官網 / 直營店",
+          "App Store / Google Play",
+          "LINE Pay",
+          "街口支付",
+          "全支付",
+          "悠遊付",
+          "全聯福利中心",
+          "分期付款"
+        ],
+        "condition": "2026H2 暫列規則：不限平台直接「線上刷卡」付款（排除 Apple 官網分期、東森購物及第三方支付）",
+        "note": "平日刷 momo／蝦皮／PChome／Yahoo 及其他一般網購皆適用 2%",
+        "cycleType": "calendar_month",
+        "maxEligibleSpend": 30000,
+        "maxRewardAmount": 300,
+        "sharedCapGroup": "chb_mybuy_bonus"
+      }
+    ],
+    "tags": [
+      "網購",
+      "影音訂閱",
+      "遊戲",
+      "週末電商",
+      "免登錄"
+    ]
+  },
+  {
+    "id": "chb-myle",
+    "rank": 32,
+    "bank": "彰化銀行",
+    "name": "My 樂現金回饋卡",
+    "cardNetwork": [
+      "Mastercard"
+    ],
+    "rewardType": "現金回饋（僅折抵次期帳單，未折抵完畢會歸零）",
+    "rewardTypeNote": "當期現金回饋僅限自動折抵「次期帳單新增一般消費」；若次期帳單沒有消費或消費小於回饋金，未折抵餘額將直接歸零失效。",
+    "status2027": "pending_2027_using_2026h2",
+    "validPeriod": "2026/07/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益）",
+    "officialUrl": "https://www.bankchb.com/frontend/mashup.jsp?funcId=cdf27f7215",
+    "summary": "【2027 尚未公告，暫列 2026H2 權益】行動支付與生活採買疊加卡！需滿足數位帳戶月均餘額 2 萬元＋電子帳單／彰銀自扣：六大通路（國外／超市／量販／餐廳／25 家百貨／5 大電信）最高 3%（國外 3.5% 無上限）；每月 1 日 08:00 官網搶登再享台灣 Pay、Google Pay、LINE Pay、街口、Pi、悠遊付額外 +3%（新卡前 3 個月 +9%，月上限 200 元），特定場景最高可疊加至 6%（新卡 12%）。",
+    "annualFee": "正卡年費 2,000 元、附卡 1,000 元，首年免年費；次年起申請電子帳單、每卡平均年消費達 6 萬元或年刷 12 次即免年費。",
+    "requirements": [
+      "每月 1 日 08:00～24:00 須至彰銀官網活動登錄專區搶登「行動支付刷 My 樂」，當月始享 6 大錢包 +3%（新卡 +9%）加碼",
+      "解鎖六大指定通路完整 3%（國內）／3.5%（國外）須同時符合：彰銀數位存款帳戶台幣月均餘額達 2 萬元（+0.5%）、電子帳單或彰銀帳戶自扣（+1.5%）、並綁定台灣 Pay 或 Google Pay（+0.5%）"
+    ],
+    "pitfalls": [
+      "最大地雷：當期現金回饋限折抵「次期帳單」一般消費，若下個月忘記刷卡或刷太少，未折抵完的回饋金會直接歸零",
+      "行動支付加碼（+3%／新卡 +9%）必須於「每月 1 日 08:00～24:00」準時搶登，名額有限且限當月生效，未搶到登錄無行動支付加碼",
+      "行動支付加碼每月上限僅 200 元（舊戶 +3% 刷 6,667 元封頂；新卡 +9% 刷 2,222 元封頂）；國內六大通路加碼每月上限 500 元（刷 20,000 元封頂）",
+      "明確排除全聯福利中心（含大全聯）、全支付、四大超商（含 icash Pay 超商）、水電瓦斯公用事業、停車費、稅款與分期；百貨美食街／專櫃若非指定 MCC 代碼亦不認列；國外 3.5% 限外幣交易，台幣請款之境外平台不計入"
+    ],
+    "baseRates": {
+      "domestic": {
+        "rate": 0.5,
+        "cap": "無上限",
+        "note": "國內一般消費基本 0.5% 無上限（排除超商、全聯、全支付、稅費、公用事業與分期；注意回饋限折抵次期帳單否則歸零）"
+      },
+      "overseas": {
+        "rate": 1,
+        "maxRate": 3.5,
+        "cap": "無上限",
+        "condition": "基本 1% 無上限；符合數位帳戶月均 2 萬＋電子帳單／自扣＋指定條件可享 3.5% 無上限",
+        "note": "國外消費（限外幣或非台灣地區請款；台幣請款之海外平台不計入）最高 3.5% 無上限"
+      }
+    },
+    "cycleType": "calendar_month",
+    "cycleNote": "行動支付登錄加碼按「每月 1 日起至月底」計算（月上限 200 元）；六大通路加碼按帳單月上限 500 元。",
+    "registrations": [
+      {
+        "id": "myle-monthly-mobile-reg",
+        "title": "每月 1 日 08:00～24:00 彰銀官網登錄「行動支付刷 My 樂」",
+        "frequency": "monthly",
+        "timingNote": "限每月 1 日 08:00 至 24:00 由正卡人至彰銀官網活動登錄專區完成登錄（名額有限、搶完為止），當月消費始計入加碼；已申請未核卡者可先登錄。",
+        "requiredFor": "台灣 Pay、Google Pay、LINE Pay、街口支付、Pi 拍錢包、悠遊付 享額外 +3%（新卡前 3 個月 +9%，月上限 200 元）",
+        "url": "https://www.bankchb.com/frontend/mashup.jsp?funcId=cdf27f7215"
+      }
+    ],
+    "rules": [
+      {
+        "id": "myle_mobile_pay",
+        "title": "六大行動支付登錄加碼（台灣 Pay / Google Pay / LINE Pay / 街口 / 悠遊付）3.5%～9.5%",
+        "rate": 3.5,
+        "maxRate": 9.5,
+        "cap": "基本 0.5% 無上限；行動支付登錄加碼（+3%／新卡 +9%）每歸戶每月上限 200 元（舊戶約刷 6,667 元、新卡約刷 2,222 元封頂）",
+        "minSpend": "無低消",
+        "paymentMethods": [
+          "台灣 Pay",
+          "Google Pay",
+          "LINE Pay",
+          "街口支付",
+          "悠遊付"
+        ],
+        "categories": [
+          "行動支付"
+        ],
+        "exclusions": [
+          "7-ELEVEN",
+          "全家便利商店",
+          "萊爾富",
+          "OK超商",
+          "全聯福利中心",
+          "大全聯 / 大潤發",
+          "全支付",
+          "超商",
+          "保費",
+          "繳費",
+          "分期付款"
+        ],
+        "condition": "2026H2 暫列規則：須於每月 1 日 08:00～24:00 官網登錄成功（基本 0.5%＋舊戶 3%＝3.5%；新卡友前 3 個月 +9%＝9.5%）；若同時為六大通路＋台灣 Pay／Google Pay 還可再疊加至 6%（新卡 12%）",
+        "note": "涵蓋台灣 Pay、Google Pay、LINE Pay、街口支付、Pi 拍錢包、悠遊付；排除全支付與超商，且帳單明細須顯示該錢包名稱",
+        "cycleType": "calendar_month",
+        "maxEligibleSpend": 6667,
+        "maxRewardAmount": 200,
+        "sharedCapGroup": "chb_myle_mobilepay"
+      },
+      {
+        "id": "myle_6cat_domestic",
+        "title": "國內六大通路（超市 / 量販 / 餐廳 / 指定 25 家百貨 / 五大電信）3%（疊加台灣 Pay / Google Pay 最高 6%）",
+        "rate": 3,
+        "maxRate": 6,
+        "cap": "國內六大通路加碼（+2.5%）每月上限 500 元（月刷 20,000 元封頂）；若疊加每月 1 日行動支付登錄 +3%（月上限 200 元）最高 6%（新卡 12%）",
+        "minSpend": "無低消",
+        "paymentMethods": [
+          "台灣 Pay",
+          "Google Pay",
+          "實體刷卡",
+          "線上刷卡"
+        ],
+        "categories": [
+          "超市量販",
+          "餐飲",
+          "速食",
+          "咖啡",
+          "百貨"
+        ],
+        "merchants": [
+          "家樂福",
+          "美廉社",
+          "麥當勞",
+          "肯德基",
+          "摩斯漢堡",
+          "星巴克",
+          "王品集團餐廳",
+          "瓦城",
+          "壽司郎",
+          "藏壽司",
+          "鼎泰豐",
+          "新光三越",
+          "遠東SOGO",
+          "遠東百貨",
+          "微風廣場",
+          "台北101",
+          "誠品生活"
+        ],
+        "exclusions": [
+          "全聯福利中心",
+          "大全聯 / 大潤發",
+          "好市多",
+          "小北百貨",
+          "IKEA",
+          "特力屋",
+          "唐吉訶德 (DON DON DONKI)",
+          "大創 DAISO",
+          "無印良品",
+          "UNIQLO",
+          "GU",
+          "LINE Pay",
+          "街口支付",
+          "全支付",
+          "7-ELEVEN",
+          "全家便利商店",
+          "萊爾富",
+          "OK超商",
+          "分期付款"
+        ],
+        "condition": "2026H2 暫列規則：須數位存款帳戶月均餘額達 2 萬（+0.5%）＋電子帳單／彰銀自扣（+1.5%）＋綁台灣 Pay／Google Pay（+0.5%）達 3%；再搶每月 1 日登錄可疊加至 6%",
+        "note": "依 MCC 5411（超市量販不含全聯）、5811/5812/5814（餐廳）、5311（指定 25 家百貨）認定；五大電信（中華／台哥大／遠傳）亦屬六大通路 3%（水電瓦斯不回饋）；注意百貨美食街或獨立專櫃若非指定 MCC 不算",
+        "cycleType": "calendar_month",
+        "maxEligibleSpend": 20000,
+        "maxRewardAmount": 500,
+        "sharedCapGroup": "chb_myle_6cat"
+      },
+      {
+        "id": "myle_overseas",
+        "title": "國外消費（限外幣交易）最高 3.5% 無上限",
+        "rate": 3.5,
+        "maxRate": 3.5,
+        "cap": "無上限",
+        "minSpend": "無低消",
+        "paymentMethods": [
+          "實體刷卡",
+          "線上刷卡",
+          "Google Pay"
+        ],
+        "categories": [
+          "海外一般",
+          "日本旅遊",
+          "韓國旅遊"
+        ],
+        "merchants": [
+          "日本實體消費",
+          "日本超商 (7-11/Lawson/FamilyMart)",
+          "日本藥妝/電器 (Bic Camera/松本清/唐吉訶德)",
+          "韓國實體消費",
+          "歐美 / 全球海外消費",
+          "Amazon",
+          "訂房網 (Agoda / Booking.com)",
+          "Klook / KKday"
+        ],
+        "exclusions": [
+          "分期付款"
+        ],
+        "condition": "2026H2 暫列規則：須數位帳戶月均 2 萬＋電子帳單／自扣等指定條件；限外幣或非台灣地區交易（台幣請款境外平台不適用）",
+        "note": "國外消費加碼無上限，適合一般海外刷卡或網購（若遇台幣請款之境外交易不適用 3.5%）",
+        "cycleType": "calendar_month"
+      }
+    ],
+    "tags": [
+      "行動支付",
+      "台灣 Pay",
+      "每月1日登錄",
+      "六大通路",
+      "數位帳戶"
     ]
   }
 ]

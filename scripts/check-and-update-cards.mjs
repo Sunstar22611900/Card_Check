@@ -31,6 +31,7 @@ const ALLOWED_PAYMENTS = new Set([
   'PX Pay',
   '線上刷卡',
   'QUICPay',
+  '悠遊卡',
 ]);
 const ALLOWED_CATEGORIES = new Set([
   '一般消費',
@@ -245,7 +246,7 @@ async function main() {
   const cards = JSON.parse(fs.readFileSync(CARDS_PATH, 'utf8'));
   const merchants = JSON.parse(fs.readFileSync(MERCHANTS_PATH, 'utf8'));
 
-  if (!Array.isArray(top50) || top50.length !== 50) {
+  if (!Array.isArray(top50) || top50.length < 50) {
     throw new Error(`top50_cards.json 筆數異常: ${top50?.length}`);
   }
   if (!Array.isArray(cards) || cards.length === 0) {

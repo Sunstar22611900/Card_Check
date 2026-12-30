@@ -3,8 +3,22 @@ import { BookOpen, CreditCard, RefreshCw, Search, Wallet } from 'lucide-react';
 import rawMerchants from './data/merchants.json';
 import rawCardsDetail from './data/cards_2027.json';
 import rawTop50 from './data/top50_cards.json';
-import type { CardDetail, Merchant } from './types/creditCard';
+import type {
+  CardDetail,
+  Merchant,
+  RegistrationCheckMap,
+  SpendLedgerEntry,
+  UserCardSettings,
+} from './types/creditCard';
 import { normalizeTop50Cards } from './utils/dataLoaders';
+import {
+  loadRegistrationChecks,
+  loadSpendLedger,
+  loadUserCardSettings,
+  saveRegistrationChecks,
+  saveSpendLedger,
+  saveUserCardSettings,
+} from './utils/userTracking';
 import { summarizeCardsExpiry } from './utils/expiry';
 import {
   DEFAULT_REMOTE_CARDS_URL,
@@ -92,6 +106,9 @@ export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('finder');
   const [myCardIds, setMyCardIds] = useState<string[]>(loadSavedWalletIds);
   const [customMerchants, setCustomMerchants] = useState<Merchant[]>(loadCustomMerchants);
+  const [cardSettings, setCardSettings] = useState<UserCardSettings>(loadUserCardSettings);
+  const [regChecks, setRegChecks] = useState<RegistrationCheckMap>(loadRegistrationChecks);
+  const [spendLedger, setSpendLedger] = useState<SpendLedgerEntry[]>(loadSpendLedger);
   const [selectedCardModal, setSelectedCardModal] = useState<CardDetail | null>(null);
 
   const initialData = useMemo(() => loadEffectiveCards(rawCardsDetail), []);
@@ -157,6 +174,55 @@ export function App() {
       // Ignore storage quota / private mode failures
     }
   }, [customMerchants]);
+
+  useEffect(() => {
+    saveUserCardSettings(cardSettings);
+  }, [cardSettings]);
+
+  useEffect(() => {
+    saveRegistrationChecks(regChecks);
+  }, [regChecks]);
+
+  useEffect(() => {
+    saveSpendLedger(spendLedger);
+  }, [spendLedger]);
+
+  const handleSetBillingDay = (cardId: string, billingDay: number | undefined) => {
+    setCardSettings((prev) => {
+      const next = { ...prev };
+      if (billingDay === undefined) {
+        delete next[cardId];
+      } else {
+        next[cardId] = { ...(prev[cardId] || {}), billingDay };
+      }
+      return next;
+    });
+  };
+
+  const handleToggleRegCheck = (periodKey: string) => {
+    setRegChecks((prev) => ({
+      ...prev,
+      [periodKey]: !prev[periodKey],
+    }));
+  };
+
+  const handleAddSpendEntry = (entry: Omit<SpendLedgerEntry, 'id'>) => {
+    const newEntry: SpendLedgerEntry = {
+      ...entry,
+      id: `sp_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    };
+    setSpendLedger((prev) => [newEntry, ...prev]);
+  };
+
+  const handleDeleteSpendEntry = (entryId: string) => {
+    setSpendLedger((prev) => prev.filter((item) => item.id !== entryId));
+  };
+
+  const handleClearCardCycleSpend = (cardId: string, cycleKey: string) => {
+    setSpendLedger((prev) =>
+      prev.filter((item) => !(item.cardId === cardId && item.cycleKey === cycleKey)),
+    );
+  };
 
   const handleToggleOwned = (cardId: string) => {
     setMyCardIds((prev) =>
@@ -333,6 +399,9 @@ export function App() {
             cards={cards}
             myCardIds={validMyCardIds}
             expiredCount={expirySummary.expiredCount}
+            cardSettings={cardSettings}
+            regChecks={regChecks}
+            spendLedger={spendLedger}
             onToggleOwned={handleToggleOwned}
             onSelectCardDetail={setSelectedCardModal}
             onGoToWallet={() => setActiveTab('wallet')}
@@ -343,6 +412,9 @@ export function App() {
               setSyncFeedback(null);
               setSyncModalOpen(true);
             }}
+            onSetBillingDay={handleSetBillingDay}
+            onToggleRegCheck={handleToggleRegCheck}
+            onAddSpendEntry={handleAddSpendEntry}
           />
         )}
 
@@ -350,10 +422,17 @@ export function App() {
           <WalletTab
             cards={cards}
             myCardIds={validMyCardIds}
+            cardSettings={cardSettings}
+            regChecks={regChecks}
+            spendLedger={spendLedger}
             onToggleOwned={handleToggleOwned}
             onClearAll={handleClearWallet}
             onApplyStarterPack={handleApplyStarterPack}
             onSelectCardDetail={setSelectedCardModal}
+            onSetBillingDay={handleSetBillingDay}
+            onToggleRegCheck={handleToggleRegCheck}
+            onDeleteSpendEntry={handleDeleteSpendEntry}
+            onClearCardCycleSpend={handleClearCardCycleSpend}
           />
         )}
 
