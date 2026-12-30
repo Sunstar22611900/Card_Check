@@ -1,0 +1,24 @@
+{
+  "name": "2027 台灣刷卡攻略｜消費地點找神卡",
+  "short_name": "刷卡攻略",
+  "description": "查詢 2027 台灣信用卡回饋、店家最適合刷哪張卡與卡包上限追蹤",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1e4a",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
