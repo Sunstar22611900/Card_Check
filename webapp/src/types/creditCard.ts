@@ -61,6 +61,8 @@ export type RegistrationFrequency =
   | 'daily_switch'
   | 'campaign';
 
+export type TransitCardType = '悠遊卡' | '一卡通' | 'icash 2.0' | '無交通卡';
+
 export interface CardRegistrationItem {
   id: string;
   title: string;
@@ -68,10 +70,14 @@ export interface CardRegistrationItem {
   timingNote: string;
   requiredFor?: string;
   url?: string;
+  requiredNetworks?: string[];
+  requiredTransitCards?: TransitCardType[];
 }
 
 export interface UserCardSetting {
   billingDay?: number;
+  selectedNetwork?: string;
+  selectedTransitCard?: TransitCardType;
 }
 
 export type UserCardSettings = Record<string, UserCardSetting>;
@@ -140,6 +146,8 @@ export interface CardRule {
   maxRewardAmount?: number | null;
   minSpendAmount?: number | null;
   sharedCapGroup?: string;
+  requiredNetworks?: string[];
+  requiredTransitCards?: TransitCardType[];
 }
 
 export type AnnualFeeInfo =
@@ -157,6 +165,7 @@ export interface CardDetail {
   bank: string;
   name: string;
   cardNetwork: string | string[];
+  availableTransitCards?: TransitCardType[];
   rewardType: string;
   rewardTypeNote: string;
   status2027: CardStatus2027;
@@ -214,6 +223,8 @@ export interface MatchedRuleOption {
   maxRewardAmount?: number | null;
   minSpendAmount?: number | null;
   sharedCapGroup?: string;
+  requiredNetworks?: string[];
+  requiredTransitCards?: TransitCardType[];
 }
 
 export interface CardRecommendation {

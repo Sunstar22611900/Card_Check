@@ -30,6 +30,8 @@ import type {
   RegistrationCheckMap,
   SpendContextMode,
   SpendLedgerEntry,
+  TransitCardType,
+  UserCardSetting,
   UserCardSettings,
 } from '../types/creditCard';
 import {
@@ -45,7 +47,14 @@ import {
   getCycleDescriptor,
   getRegistrationPeriodKey,
 } from '../utils/billingCycle';
-import { sumCycleSpend } from '../utils/userTracking';
+import {
+  getCardNetworks,
+  getCardTransitOptions,
+  getEffectiveNetwork,
+  getEffectiveTransitCard,
+  getEligibleRegistrations,
+  sumCycleSpend,
+} from '../utils/userTracking';
 import { AddMerchantModal } from './AddMerchantModal';
 
 interface FinderTabProps {
@@ -65,6 +74,7 @@ interface FinderTabProps {
   onDeleteCustomMerchant: (merchantId: string) => void;
   onOpenDataSync: () => void;
   onSetBillingDay: (cardId: string, billingDay: number | undefined) => void;
+  onUpdateCardSetting: (cardId: string, patch: Partial<UserCardSetting>) => void;
   onToggleRegCheck: (periodKey: string) => void;
   onAddSpendEntry: (entry: Omit<SpendLedgerEntry, 'id'>) => void;
 }
@@ -118,6 +128,7 @@ export function FinderTab({
   onDeleteCustomMerchant,
   onOpenDataSync,
   onSetBillingDay,
+  onUpdateCardSetting,
   onToggleRegCheck,
   onAddSpendEntry,
 }: FinderTabProps) {
@@ -135,6 +146,7 @@ export function FinderTab({
   const [dropdownOpen, setDropdownOpen] = useState<boolean>(false);
   const [showAllOtherCards, setShowAllOtherCards] = useState<boolean>(false);
   const [expandedCardIds, setExpandedCardIds] = useState<Record<string, boolean>>({});
+  const [merchantNotesOpen, setMerchantNotesOpen] = useState<boolean>(false);
   const [addModalOpen, setAddModalOpen] = useState<boolean>(false);
   const [plannedAmountText, setPlannedAmountText] = useState<string>('');
   const [useNextCycleMap, setUseNextCycleMap] = useState<Record<string, boolean>>({});
@@ -257,8 +269,9 @@ export function FinderTab({
       isVirtualMerchant: isVirtual,
       queryUsed: query || activeMerchant.name,
       spendContext,
+      cardSettings,
     });
-  }, [activeMerchant, cards, myCardIds, isVirtual, query, spendContext]);
+  }, [activeMerchant, cards, myCardIds, isVirtual, query, spendContext, cardSettings]);
 
   const toggleExpandRules = (cardId: string) => {
     setExpandedCardIds((prev) => ({
@@ -289,9 +302,69 @@ export function FinderTab({
 
   const renderOwnedTracker = (item: CardRecommendation) => {
     const { card, bestRule, effectiveRate } = item;
-    if (!bestRule) return null;
+    const userSetting = cardSettings[card.id];
+    const networks = getCardNetworks(card);
+    const transitOpts = getCardTransitOptions(card);
+    const effectiveNet = getEffectiveNetwork(card, userSetting);
+    const effectiveTransit = getEffectiveTransitCard(card, userSetting);
+    const hasUnsetVariant =
+      (networks.length > 1 && !effectiveNet) ||
+      (transitOpts.length > 1 && !effectiveTransit);
 
-    const userBillingDay = cardSettings[card.id]?.billingDay;
+    if (!bestRule) {
+      if (!hasUnsetVariant) return null;
+      return (
+        <div className="tracker-box">
+          <div className="variant-selectors-row">
+            {networks.length > 1 && (
+              <label className="variant-select-label">
+                <span>卡別：</span>
+                <select
+                  className="variant-select"
+                  value={userSetting?.selectedNetwork ?? ''}
+                  onChange={(e) =>
+                    onUpdateCardSetting(card.id, {
+                      selectedNetwork: e.target.value || undefined,
+                    })
+                  }
+                >
+                  <option value="">請選擇卡別</option>
+                  {networks.map((net) => (
+                    <option key={net} value={net}>
+                      {net}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {transitOpts.length > 1 && (
+              <label className="variant-select-label">
+                <span>交通卡：</span>
+                <select
+                  className="variant-select"
+                  value={userSetting?.selectedTransitCard ?? ''}
+                  onChange={(e) =>
+                    onUpdateCardSetting(card.id, {
+                      selectedTransitCard:
+                        (e.target.value as TransitCardType) || undefined,
+                    })
+                  }
+                >
+                  <option value="">請選擇票證</option>
+                  {transitOpts.map((tr) => (
+                    <option key={tr} value={tr}>
+                      {tr}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    const userBillingDay = userSetting?.billingDay;
     const effectiveCycleType = bestRule.cycleType ?? card.cycleType;
     const cycleDesc = getCycleDescriptor(effectiveCycleType, userBillingDay);
 
@@ -341,7 +414,7 @@ export function FinderTab({
         ? Math.max(0, minSpend - minCombined)
         : 0;
 
-    const regItems = card.registrations ?? [];
+    const regItems = getEligibleRegistrations(card, userSetting);
     const regEntries = regItems.map((reg) => {
       const periodKey = getRegistrationPeriodKey(card.id, reg);
       return {
@@ -355,6 +428,63 @@ export function FinderTab({
 
     return (
       <div className="tracker-box">
+        {(networks.length > 1 || transitOpts.length > 1 || effectiveNet || effectiveTransit) && (
+          <div className="finder-variant-bar">
+            <div className="variant-fixed-pills">
+              <span className="variant-fixed-pill">
+                {effectiveNet || `卡別未指定 (${networks.join('/')})`}
+              </span>
+              <span className="variant-fixed-pill">
+                {effectiveTransit || `交通卡未指定`}
+              </span>
+            </div>
+
+            {hasUnsetVariant && (
+              <div className="variant-selectors-row">
+                {networks.length > 1 && !effectiveNet && (
+                  <select
+                    className="variant-select"
+                    value=""
+                    onChange={(e) =>
+                      onUpdateCardSetting(card.id, {
+                        selectedNetwork: e.target.value || undefined,
+                      })
+                    }
+                    aria-label={`設定 ${card.name} 發卡組織`}
+                  >
+                    <option value="">選擇卡別 (Visa/JCB…)</option>
+                    {networks.map((net) => (
+                      <option key={net} value={net}>
+                        {net}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                {transitOpts.length > 1 && !effectiveTransit && (
+                  <select
+                    className="variant-select"
+                    value=""
+                    onChange={(e) =>
+                      onUpdateCardSetting(card.id, {
+                        selectedTransitCard:
+                          (e.target.value as TransitCardType) || undefined,
+                      })
+                    }
+                    aria-label={`設定 ${card.name} 交通卡`}
+                  >
+                    <option value="">選擇交通卡功能</option>
+                    {transitOpts.map((tr) => (
+                      <option key={tr} value={tr}>
+                        {tr}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="tracker-header-row">
           <div className="tracker-period-badge">
             <CalendarClock size={13} />
@@ -570,6 +700,15 @@ export function FinderTab({
     const hasReward = bestRule !== null && effectiveRate > 0;
     const expiry = getCardExpiryStatus(card.validPeriod);
 
+    const hasRuleDetails = Boolean(
+      bestRule &&
+        (bestRule.cap ||
+          bestRule.minSpend ||
+          bestRule.condition ||
+          bestRule.cautionNote ||
+          alternativeRules.length > 0),
+    );
+
     return (
       <article
         key={card.id}
@@ -579,57 +718,70 @@ export function FinderTab({
       >
         {options.isTopPick && hasReward && (
           <div className="winner-ribbon">
-            <Sparkles size={14} />
+            <Sparkles size={13} />
             你手上的第 1 名最佳刷法
           </div>
         )}
 
         <div className="rec-card-main">
           <div className="rec-card-left">
-            <div className="rec-card-meta-row">
-              <span className="bank-tag">{card.bank}</span>
-              <span
-                className={`status-pill-mini ${
-                  isConfirmed ? 'status-confirmed' : 'status-pending'
-                }`}
-              >
-                {isConfirmed ? (
-                  <>
-                    <CheckCircle2 size={12} />
-                    2027 已公告
-                  </>
-                ) : (
-                  <>
-                    <Clock size={12} />
-                    暫列 2026H2
-                  </>
-                )}
-              </span>
-              {bestRule?.planName && (
-                <span className="plan-pill-mini">須切換「{bestRule.planName}」</span>
-              )}
-              {expiry.status === 'expired' && (
-                <span className="expiry-badge-expired">{expiry.badgeText}</span>
-              )}
-              {expiry.status === 'expiring_soon' && (
-                <span className="expiry-badge-soon">{expiry.badgeText}</span>
-              )}
-            </div>
+            <div className="rec-head-split">
+              <div className="rec-head-info">
+                <div className="rec-card-meta-row">
+                  <span className="bank-tag">{card.bank}</span>
+                  <span
+                    className={`status-pill-mini ${
+                      isConfirmed ? 'status-confirmed' : 'status-pending'
+                    }`}
+                  >
+                    {isConfirmed ? (
+                      <>
+                        <CheckCircle2 size={11} />
+                        2027
+                      </>
+                    ) : (
+                      <>
+                        <Clock size={11} />
+                        2026H2
+                      </>
+                    )}
+                  </span>
+                  {bestRule?.planName && (
+                    <span className="plan-pill-mini">切「{bestRule.planName}」</span>
+                  )}
+                  {expiry.status === 'expired' && (
+                    <span className="expiry-badge-expired">已過期</span>
+                  )}
+                  {expiry.status === 'expiring_soon' && (
+                    <span className="expiry-badge-soon">{expiry.badgeText}</span>
+                  )}
+                </div>
 
-            <button
-              type="button"
-              className="rec-card-title-btn"
-              onClick={() => onSelectCardDetail(card)}
-            >
-              {card.name}
-              <ArrowRight size={15} className="title-arrow" />
-            </button>
+                <button
+                  type="button"
+                  className="rec-card-title-btn"
+                  onClick={() => onSelectCardDetail(card)}
+                >
+                  {card.name}
+                  <ArrowRight size={14} className="title-arrow" />
+                </button>
+              </div>
+
+              <div className="rec-mobile-rate">
+                <div className="rate-number">
+                  {hasReward ? `${effectiveRate}%` : '0%'}
+                </div>
+                {effectiveMaxRate > effectiveRate && (
+                  <div className="rate-max-note">最高 {effectiveMaxRate}%</div>
+                )}
+              </div>
+            </div>
 
             {bestRule ? (
               <div className="rec-rule-summary">
                 <div className="rec-rule-name">{bestRule.ruleTitle}</div>
                 <div className="rec-payment-row">
-                  <span className="rec-payment-label">建議支付方式：</span>
+                  <span className="rec-payment-label">用：</span>
                   {bestRule.recommendedPayments.map((pm) => (
                     <span
                       key={pm}
@@ -642,62 +794,108 @@ export function FinderTab({
                   ))}
                 </div>
 
-                <div className="rec-details-line">
-                  {bestRule.cap && <span>上限：{bestRule.cap}</span>}
-                  {bestRule.minSpend && <span>低消：{bestRule.minSpend}</span>}
-                </div>
-
-                {bestRule.condition && (
-                  <div className="rec-condition-text">條件：{bestRule.condition}</div>
-                )}
-
-                {bestRule.cautionNote && (
-                  <div className="rec-caution-inline">
-                    <AlertTriangle size={13} />
-                    <span>{bestRule.cautionNote}</span>
-                  </div>
-                )}
-
                 {bestRule.exclusions && bestRule.exclusions.length > 0 && (
                   <div className="rec-exclusions-inline">
                     <AlertTriangle size={13} />
-                    <span>排除／不適用：{bestRule.exclusions.join('、')}</span>
+                    <span>不適用：{bestRule.exclusions.join('、')}</span>
+                  </div>
+                )}
+
+                {hasRuleDetails && (
+                  <div className="alt-rules-block">
+                    <button
+                      type="button"
+                      className="alt-rules-toggle"
+                      onClick={() => toggleExpandRules(card.id)}
+                    >
+                      {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                      {isExpanded
+                        ? '收合條件與備選'
+                        : alternativeRules.length > 0
+                          ? `條件說明・另 ${alternativeRules.length} 個備選`
+                          : '查看條件與上限說明'}
+                    </button>
+
+                    {isExpanded && (
+                      <div className="rec-expanded-details">
+                        {bestRule.cap && (
+                          <div className="rec-detail-row">
+                            <strong>上限：</strong>
+                            {bestRule.cap}
+                          </div>
+                        )}
+                        {bestRule.minSpend && (
+                          <div className="rec-detail-row">
+                            <strong>低消：</strong>
+                            {bestRule.minSpend}
+                          </div>
+                        )}
+                        {bestRule.condition && (
+                          <div className="rec-detail-row">
+                            <strong>條件：</strong>
+                            {bestRule.condition}
+                          </div>
+                        )}
+                        {bestRule.cautionNote && (
+                          <div className="rec-caution-inline">
+                            <AlertTriangle size={13} />
+                            <span>{bestRule.cautionNote}</span>
+                          </div>
+                        )}
+                        {alternativeRules.length > 0 && (
+                          <ul className="alt-rules-list">
+                            {alternativeRules.map((alt, i) => (
+                              <li key={i} className="alt-rule-item">
+                                <span className="alt-rate">{alt.rate}%</span>
+                                <span className="alt-title">{alt.ruleTitle}</span>
+                                <span className="alt-pay">
+                                  （{alt.recommendedPayments.join(' / ')}）
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
             ) : (
               <div className="rec-no-reward-text">
-                此卡在「{recommendation?.merchant.name ?? activeMerchant?.name}」無專屬加碼，且該通路不計入一般消費基本回饋（預期 0%）。
+                無專屬加碼且此通路不計一般消費回饋（預期 0%）。
               </div>
             )}
 
-            {options.isOwnedSection && bestRule && renderOwnedTracker(item)}
+            {options.isOwnedSection && renderOwnedTracker(item)}
 
-            {alternativeRules.length > 0 && (
-              <div className="alt-rules-block">
+            <div className="rec-mobile-actions">
+              <button
+                type="button"
+                className="btn-link-detail"
+                onClick={() => onSelectCardDetail(card)}
+              >
+                看完整規則
+              </button>
+              {options.showAddButton && (
                 <button
                   type="button"
-                  className="alt-rules-toggle"
-                  onClick={() => toggleExpandRules(card.id)}
+                  className={`btn-mini-owned ${item.isOwned ? 'owned' : ''}`}
+                  onClick={() => onToggleOwned(card.id)}
                 >
-                  {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                  尚有 {alternativeRules.length} 個可用備選規則
+                  {item.isOwned ? (
+                    <>
+                      <Check size={13} />
+                      已持有
+                    </>
+                  ) : (
+                    <>
+                      <Plus size={13} />
+                      加入卡包
+                    </>
+                  )}
                 </button>
-                {isExpanded && (
-                  <ul className="alt-rules-list">
-                    {alternativeRules.map((alt, i) => (
-                      <li key={i} className="alt-rule-item">
-                        <span className="alt-rate">{alt.rate}%</span>
-                        <span className="alt-title">{alt.ruleTitle}</span>
-                        <span className="alt-pay">
-                          （{alt.recommendedPayments.join(' / ')}）
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
           <div className="rec-card-right">
@@ -766,8 +964,8 @@ export function FinderTab({
       <section className="hero-search-section">
         <div className="hero-top-row">
           <div className="hero-copy">
-            <h1>今天在哪裡刷卡？一秒查出最高回饋神卡</h1>
-            <p>
+            <h1>今天在哪裡刷卡？</h1>
+            <p className="hide-on-mobile">
               輸入商家名稱、別名（例如「麥當當」「小七」「全聯」）或自訂消費地點，並可切換實體、網購或國外刷卡情境即時試算。
             </p>
           </div>
@@ -776,8 +974,9 @@ export function FinderTab({
             className="add-merchant-hero-btn"
             onClick={() => setAddModalOpen(true)}
           >
-            <Plus size={17} />
-            新增消費地點
+            <Plus size={16} />
+            <span className="hero-add-label-full">新增消費地點</span>
+            <span className="hero-add-label-short">自訂地點</span>
           </button>
         </div>
 
@@ -927,28 +1126,24 @@ export function FinderTab({
         </div>
       </section>
 
-      <section className="custom-merchants-bar">
-        <div className="custom-merchants-header">
-          <div className="custom-merchants-title">
-            <MapPin size={16} />
-            <span>我新增的地點</span>
-            <span className="custom-count-pill">{customMerchants.length}</span>
+      {customMerchants.length > 0 && (
+        <section className="custom-merchants-bar">
+          <div className="custom-merchants-header">
+            <div className="custom-merchants-title">
+              <MapPin size={15} />
+              <span>我新增的地點</span>
+              <span className="custom-count-pill">{customMerchants.length}</span>
+            </div>
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => setAddModalOpen(true)}
+            >
+              <Plus size={14} />
+              新增
+            </button>
           </div>
-          <button
-            type="button"
-            className="btn btn-outline btn-sm"
-            onClick={() => setAddModalOpen(true)}
-          >
-            <Plus size={15} />
-            新增消費地點
-          </button>
-        </div>
 
-        {customMerchants.length === 0 ? (
-          <p className="custom-merchants-empty">
-            還沒有自訂消費地點。可隨時新增「公司樓下便當店」、「Steam 刷卡」或常逛的海外網站，永久保存在你的瀏覽器中一鍵查詢！
-          </p>
-        ) : (
           <div className="custom-merchants-list">
             {customMerchants.map((cm) => {
               const isSelected = !isVirtual && activeMerchant?.id === cm.id;
@@ -978,106 +1173,146 @@ export function FinderTab({
               );
             })}
           </div>
-        )}
-      </section>
+        </section>
+      )}
 
       {recommendation && (
         <>
           <section className="merchant-context-card">
             <div className="merchant-header-row">
-              <div>
-                <div className="merchant-title-line">
-                  <h2>{recommendation.merchant.name}</h2>
-                  {recommendation.merchant.isCustom && (
-                    <span className="custom-badge">自訂地點</span>
-                  )}
-                  {recommendation.isVirtualMerchant ? (
-                    <span className="virtual-badge">未收錄商家推估</span>
-                  ) : (
-                    recommendation.merchant.categories.map((cat) => (
-                      <span key={cat} className="merchant-cat-badge">
-                        {cat}
-                      </span>
-                    ))
-                  )}
-                  {recommendation.spendContext !== 'auto' && (
-                    <span className="context-active-badge">
-                      情境：{
-                        CONTEXT_OPTIONS.find((o) => o.id === recommendation.spendContext)
-                          ?.label
-                      }
+              <div className="merchant-title-line">
+                <h2>{recommendation.merchant.name}</h2>
+                {recommendation.merchant.isCustom && (
+                  <span className="custom-badge">自訂</span>
+                )}
+                {recommendation.isVirtualMerchant ? (
+                  <span className="virtual-badge">即時推估</span>
+                ) : (
+                  recommendation.merchant.categories.slice(0, 2).map((cat) => (
+                    <span key={cat} className="merchant-cat-badge">
+                      {cat}
                     </span>
-                  )}
-                </div>
+                  ))
+                )}
+                {recommendation.spendContext !== 'auto' && (
+                  <span className="context-active-badge">
+                    {
+                      CONTEXT_OPTIONS.find((o) => o.id === recommendation.spendContext)
+                        ?.label
+                    }
+                  </span>
+                )}
+              </div>
+
+              <div className="merchant-header-actions">
+                <button
+                  type="button"
+                  className="merchant-details-toggle"
+                  onClick={() => setMerchantNotesOpen((prev) => !prev)}
+                >
+                  {merchantNotesOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                  <span>
+                    {merchantNotesOpen ? '收合提醒與支付' : '提醒・支援支付'}
+                  </span>
+                </button>
+                {recommendation.merchant.isCustom && (
+                  <button
+                    type="button"
+                    className="btn btn-outline-danger btn-sm"
+                    onClick={() => handleDeleteCustom(recommendation.merchant.id)}
+                    aria-label="刪除此自訂地點"
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {(recommendation.isOverseasContext ||
+              recommendation.merchant.excludedFromGeneralSpend ||
+              recommendation.merchant.locationRestrictionNote) && (
+              <div className="merchant-compact-alerts">
+                {recommendation.merchant.excludedFromGeneralSpend && (
+                  <span className="compact-alert-pill warn">
+                    <AlertTriangle size={12} />
+                    多數卡排除一般消費
+                  </span>
+                )}
+                {recommendation.merchant.locationRestrictionNote && (
+                  <span className="compact-alert-pill loc">
+                    <Store size={12} />
+                    限街邊店／留意商場櫃位
+                  </span>
+                )}
+                {recommendation.isOverseasContext && (
+                  <span className="compact-alert-pill overseas">
+                    <Globe size={12} />
+                    海外 1.5% 手續費
+                  </span>
+                )}
+              </div>
+            )}
+
+            {merchantNotesOpen && (
+              <div className="merchant-expanded-notes">
                 <div className="supported-payments-line">
-                  <span className="payments-caption">納入比對之結帳方式：</span>
+                  <span className="payments-caption">納入比對結帳方式：</span>
                   {recommendation.merchant.supportedPayments.map((pm) => (
                     <span key={pm} className="supported-pm-chip">
                       {pm}
                     </span>
                   ))}
                 </div>
-              </div>
 
-              {recommendation.merchant.isCustom && (
-                <button
-                  type="button"
-                  className="btn btn-outline-danger btn-sm"
-                  onClick={() => handleDeleteCustom(recommendation.merchant.id)}
-                >
-                  <Trash2 size={14} />
-                  刪除此自訂地點
-                </button>
-              )}
-            </div>
+                {recommendation.isOverseasContext && (
+                  <div className="alert-banner alert-overseas">
+                    <Globe size={18} />
+                    <div>
+                      💡 國外消費通常有 1.5% 海外交易手續費，建議優先挑選回饋率 &gt; 1.5% 的卡片。
+                    </div>
+                  </div>
+                )}
 
-            {recommendation.isOverseasContext && (
-              <div className="alert-banner alert-overseas">
-                <Globe size={18} />
-                <div>
-                  💡 國外消費通常有 1.5% 海外交易手續費，建議優先挑選回饋率 &gt; 1.5% 的卡片。
-                </div>
-              </div>
-            )}
+                {recommendation.isVirtualMerchant && (
+                  <div className="alert-banner alert-info">
+                    <Info size={18} />
+                    <div>
+                      <strong>未收錄商家推估中：</strong>
+                      {recommendation.merchant.generalSpendNote}
+                    </div>
+                  </div>
+                )}
 
-            {recommendation.isVirtualMerchant && (
-              <div className="alert-banner alert-info">
-                <Info size={18} />
-                <div>
-                  <strong>未收錄商家推估中：</strong>
-                  {recommendation.merchant.generalSpendNote}
-                </div>
-              </div>
-            )}
+                {recommendation.merchant.excludedFromGeneralSpend && (
+                  <div className="alert-banner alert-warning">
+                    <AlertTriangle size={20} />
+                    <div>
+                      <strong>重要提醒（多數銀行排除一般消費回饋）：</strong>
+                      {recommendation.merchant.generalSpendNote}
+                    </div>
+                  </div>
+                )}
 
-            {recommendation.merchant.excludedFromGeneralSpend && (
-              <div className="alert-banner alert-warning">
-                <AlertTriangle size={20} />
-                <div>
-                  <strong>重要提醒（多數銀行排除一般消費回饋）：</strong>
-                  {recommendation.merchant.generalSpendNote}
-                </div>
-              </div>
-            )}
+                {recommendation.merchant.locationRestrictionNote && (
+                  <div className="alert-banner alert-location">
+                    <Store size={19} />
+                    <div>
+                      <strong>門市限制提醒（限定街邊店／不含賣場百貨門市）：</strong>
+                      {recommendation.merchant.locationRestrictionNote}
+                    </div>
+                  </div>
+                )}
 
-            {recommendation.merchant.locationRestrictionNote && (
-              <div className="alert-banner alert-location">
-                <Store size={19} />
-                <div>
-                  <strong>門市限制提醒（限定街邊店／不含賣場百貨門市）：</strong>
-                  {recommendation.merchant.locationRestrictionNote}
-                </div>
+                {!recommendation.isVirtualMerchant &&
+                  !recommendation.merchant.excludedFromGeneralSpend &&
+                  recommendation.merchant.generalSpendNote && (
+                    <div className="alert-banner alert-subtle">
+                      <Info size={17} />
+                      <div>{recommendation.merchant.generalSpendNote}</div>
+                    </div>
+                  )}
               </div>
             )}
-
-            {!recommendation.isVirtualMerchant &&
-              !recommendation.merchant.excludedFromGeneralSpend &&
-              recommendation.merchant.generalSpendNote && (
-                <div className="alert-banner alert-subtle">
-                  <Info size={17} />
-                  <div>{recommendation.merchant.generalSpendNote}</div>
-                </div>
-              )}
           </section>
 
           <section className="recommendations-section">

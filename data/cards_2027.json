@@ -331,7 +331,13 @@
         "maxEligibleSpend": 500,
         "maxRewardAmount": 50,
         "minSpendAmount": 500,
-        "sharedCapGroup": "jcb_easycard_10pct"
+        "sharedCapGroup": "jcb_easycard_10pct",
+        "requiredNetworks": [
+          "JCB"
+        ],
+        "requiredTransitCards": [
+          "悠遊卡"
+        ]
       }
     ],
     "tags": [
@@ -359,8 +365,19 @@
         "frequency": "monthly",
         "timingNote": "2027 全年每月分三梯次（1日/11日/21日 09:00～5/15/25日 18:00）限量登錄，每卡每月限 1 次（回饋上限 50 元），全年最多登錄成功 3 次。",
         "requiredFor": "悠遊卡自動加值 NT 享 10% 現金回饋（需備妥卡號前6後4碼與悠遊卡 PID）",
-        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/"
+        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/",
+        "requiredNetworks": [
+          "JCB"
+        ],
+        "requiredTransitCards": [
+          "悠遊卡"
+        ]
       }
+    ],
+    "availableTransitCards": [
+      "悠遊卡",
+      "icash 2.0",
+      "無交通卡"
     ]
   },
   {
@@ -783,7 +800,13 @@
         "maxEligibleSpend": 500,
         "maxRewardAmount": 50,
         "minSpendAmount": 500,
-        "sharedCapGroup": "jcb_easycard_10pct"
+        "sharedCapGroup": "jcb_easycard_10pct",
+        "requiredNetworks": [
+          "JCB"
+        ],
+        "requiredTransitCards": [
+          "悠遊卡"
+        ]
       }
     ],
     "tags": [
@@ -818,8 +841,18 @@
         "frequency": "monthly",
         "timingNote": "2027 全年每月分三梯次（1日/11日/21日 09:00～5/15/25日 18:00）限量登錄，每卡每月限 1 次（回饋上限 50 元），全年最多登錄成功 3 次。",
         "requiredFor": "悠遊卡自動加值 NT 享 10% 現金回饋（需備妥卡號前6後4碼與悠遊卡 PID）",
-        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/"
+        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/",
+        "requiredNetworks": [
+          "JCB"
+        ],
+        "requiredTransitCards": [
+          "悠遊卡"
+        ]
       }
+    ],
+    "availableTransitCards": [
+      "無交通卡",
+      "悠遊卡"
     ]
   },
   {
@@ -1066,6 +1099,11 @@
         "requiredFor": "任意選 3.5%（須將店家納入自選 8 家）或 UP 選 4.5%",
         "url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard"
       }
+    ],
+    "availableTransitCards": [
+      "悠遊卡",
+      "icash 2.0",
+      "無交通卡"
     ]
   },
   {
@@ -1192,6 +1230,7 @@
         "cap": "悠遊卡自動加值每月上限 500 元",
         "minSpend": "無低消",
         "paymentMethods": [
+          "悠遊卡",
           "實體刷卡"
         ],
         "categories": [
@@ -1213,7 +1252,10 @@
         "note": "少數將悠遊卡自動加值納入 3%～5% 現金回饋的卡片",
         "maxEligibleSpend": 10000,
         "maxRewardAmount": 500,
-        "sharedCapGroup": "dawho_easycard"
+        "sharedCapGroup": "dawho_easycard",
+        "requiredTransitCards": [
+          "悠遊卡"
+        ]
       }
     ],
     "tags": [
@@ -1225,7 +1267,11 @@
     ],
     "cycleType": "billing_cycle",
     "cycleNote": "加碼上限依「每月帳單週期」結算（需於結帳日前完成入帳方計入當期）。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "悠遊卡",
+      "無交通卡"
+    ]
   },
   {
     "id": "ubot-jiho",
@@ -1439,7 +1485,13 @@
         "maxEligibleSpend": 500,
         "maxRewardAmount": 50,
         "minSpendAmount": 500,
-        "sharedCapGroup": "jcb_easycard_10pct"
+        "sharedCapGroup": "jcb_easycard_10pct",
+        "requiredNetworks": [
+          "JCB"
+        ],
+        "requiredTransitCards": [
+          "悠遊卡"
+        ]
       }
     ],
     "tags": [
@@ -1465,8 +1517,19 @@
         "frequency": "monthly",
         "timingNote": "2027 全年每月分三梯次（1日/11日/21日 09:00～5/15/25日 18:00）限量登錄，每卡每月限 1 次（回饋上限 50 元），全年最多登錄成功 3 次。",
         "requiredFor": "悠遊卡自動加值 NT 享 10% 現金回饋（需備妥卡號前6後4碼與悠遊卡 PID）",
-        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/"
+        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/",
+        "requiredNetworks": [
+          "JCB"
+        ],
+        "requiredTransitCards": [
+          "悠遊卡"
+        ]
       }
+    ],
+    "availableTransitCards": [
+      "悠遊卡",
+      "一卡通",
+      "無交通卡"
     ]
   },
   {
@@ -1672,6 +1735,10 @@
         "requiredFor": "國內 LINE Pay 2%（單筆需滿 100 元）及偶數日 7% 疊加",
         "url": "https://card.ubot.com.tw/"
       }
+    ],
+    "availableTransitCards": [
+      "一卡通",
+      "無交通卡"
     ]
   },
   {
@@ -1862,7 +1929,13 @@
         "maxEligibleSpend": 500,
         "maxRewardAmount": 50,
         "minSpendAmount": 500,
-        "sharedCapGroup": "jcb_easycard_10pct"
+        "sharedCapGroup": "jcb_easycard_10pct",
+        "requiredNetworks": [
+          "JCB"
+        ],
+        "requiredTransitCards": [
+          "悠遊卡"
+        ]
       }
     ],
     "tags": [
@@ -1889,8 +1962,19 @@
         "frequency": "monthly",
         "timingNote": "2027 全年每月分三梯次（1日/11日/21日 09:00～5/15/25日 18:00）限量登錄，每卡每月限 1 次（回饋上限 50 元），全年最多登錄成功 3 次。",
         "requiredFor": "悠遊卡自動加值 NT 享 10% 現金回饋（需備妥卡號前6後4碼與悠遊卡 PID）",
-        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/"
+        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/",
+        "requiredNetworks": [
+          "JCB"
+        ],
+        "requiredTransitCards": [
+          "悠遊卡"
+        ]
       }
+    ],
+    "availableTransitCards": [
+      "悠遊卡",
+      "icash 2.0",
+      "無交通卡"
     ]
   },
   {
@@ -2071,7 +2155,10 @@
     ],
     "cycleType": "billing_cycle",
     "cycleNote": "通路加碼 3%（每期 888 點）與自扣 1%（每期 200 點）皆以「每期帳單週期」結算。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "無交通卡"
+    ]
   },
   {
     "id": "ctbc-uniopen",
@@ -2243,6 +2330,10 @@
         "requiredFor": "所有 OPENPOINT 點數與集團加碼回饋",
         "url": "https://www.ctbcbank.com/"
       }
+    ],
+    "availableTransitCards": [
+      "icash 2.0",
+      "無交通卡"
     ]
   },
   {
@@ -2382,7 +2473,12 @@
     ],
     "cycleType": "billing_cycle",
     "cycleNote": "網購/行動支付加碼（每期 150 元）與影音訂閱 10%（每期 100 元）皆依「每期帳單」計算。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "悠遊卡",
+      "icash 2.0",
+      "無交通卡"
+    ]
   },
   {
     "id": "sinopac-daway",
@@ -2516,7 +2612,11 @@
     ],
     "cycleType": "billing_cycle",
     "cycleNote": "DAWAY GO 加碼 1.5%（月上限 300 點）與新戶加碼 6%（月上限 500 點）按帳單／月週期結算。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "悠遊卡",
+      "無交通卡"
+    ]
   },
   {
     "id": "fubon-j",
@@ -2653,7 +2753,13 @@
         "maxEligibleSpend": 500,
         "maxRewardAmount": 50,
         "minSpendAmount": 500,
-        "sharedCapGroup": "jcb_easycard_10pct"
+        "sharedCapGroup": "jcb_easycard_10pct",
+        "requiredNetworks": [
+          "JCB"
+        ],
+        "requiredTransitCards": [
+          "悠遊卡"
+        ]
       }
     ],
     "tags": [
@@ -2679,8 +2785,19 @@
         "frequency": "monthly",
         "timingNote": "2027 全年每月分三梯次（1日/11日/21日 09:00～5/15/25日 18:00）限量登錄，每卡每月限 1 次（回饋上限 50 元），全年最多登錄成功 3 次。",
         "requiredFor": "悠遊卡自動加值 NT 享 10% 現金回饋（需備妥卡號前6後4碼與悠遊卡 PID）",
-        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/"
+        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/",
+        "requiredNetworks": [
+          "JCB"
+        ],
+        "requiredTransitCards": [
+          "悠遊卡"
+        ]
       }
+    ],
+    "availableTransitCards": [
+      "悠遊卡",
+      "一卡通",
+      "無交通卡"
     ]
   },
   {
@@ -2774,7 +2891,10 @@
     ],
     "cycleType": "calendar_month",
     "cycleNote": "指定網購／影音／遊戲 3% 加碼每月歸戶上限 300 元，按日曆月計算。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "無交通卡"
+    ]
   },
   {
     "id": "fubon-costco",
@@ -2932,7 +3052,11 @@
     ],
     "cycleType": "billing_cycle",
     "cycleNote": "好市多自助加油加碼 1% 以「每期帳單」上限 200 元計算；賣場與線上購物無上限。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "悠遊卡",
+      "無交通卡"
+    ]
   },
   {
     "id": "ctbc-linepay",
@@ -3070,7 +3194,10 @@
         ],
         "condition": "限一卡通功能感應搭乘捷運、輕軌、台鐵、公車客運、渡輪（不含高鐵與計程車）",
         "note": "須為具備一卡通功能之 LINE Pay 信用卡，且當月交通扣款滿 100 元",
-        "minSpendAmount": 100
+        "minSpendAmount": 100,
+        "requiredTransitCards": [
+          "一卡通"
+        ]
       }
     ],
     "tags": [
@@ -3089,6 +3216,10 @@
         "timingNote": "首次使用前於 LINE Pay 錢包完成綁卡；若遇季末期間限定脆加碼需留意官方登錄時間。",
         "requiredFor": "LINE POINTS 點數發放與年費減免"
       }
+    ],
+    "availableTransitCards": [
+      "一卡通",
+      "無交通卡"
     ]
   },
   {
@@ -3190,6 +3321,10 @@
         "requiredFor": "Apple Pay / Google Pay 與運動通道 5% 回饋",
         "url": "https://bank.sinopac.com/sinopac/ch/2/card/credit-card/introduce/other-card/sport-card.html"
       }
+    ],
+    "availableTransitCards": [
+      "悠遊卡",
+      "無交通卡"
     ]
   },
   {
@@ -3302,7 +3437,10 @@
     ],
     "cycleType": "billing_cycle",
     "cycleNote": "momo 站內 3% mo幣上限依「每期結帳帳單」計算（2027/01 帳單上限 2,000 mo幣）。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "無交通卡"
+    ]
   },
   {
     "id": "sinopac-currency",
@@ -3395,7 +3533,11 @@
     ],
     "cycleType": "billing_cycle",
     "cycleNote": "精選通路加碼 4% 以「每期帳單週期」上限 800 元（刷 20,000 元封頂）計算。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "悠遊卡",
+      "無交通卡"
+    ]
   },
   {
     "id": "dbs-eco",
@@ -3543,7 +3685,12 @@
     ],
     "cycleType": "billing_cycle",
     "cycleNote": "海外實體（上限 600 點）與綠色消費（上限 500 點）皆按「每期帳單」計算（暫列 2026H2 規則）。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "悠遊卡",
+      "一卡通",
+      "無交通卡"
+    ]
   },
   {
     "id": "dbs-aov",
@@ -3687,7 +3834,12 @@
     ],
     "cycleType": "calendar_month",
     "cycleNote": "10% 生活玩家精選與 5% 海外加碼皆按「每月歸戶」各自計算 500 點上限。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "悠遊卡",
+      "一卡通",
+      "無交通卡"
+    ]
   },
   {
     "id": "hsbc-cashback",
@@ -3823,7 +3975,10 @@
     ],
     "cycleType": "unlimited",
     "cycleNote": "國內 1.22%／海外 2.22%（不含歐盟英國）無上限、免登錄、免低消。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "無交通卡"
+    ]
   },
   {
     "id": "hsbc-diamond",
@@ -3982,6 +4137,9 @@
         "timingNote": "使用前先於滙豐網銀確認點數設定為累積制，2026/7/1～2027/6/30 年度限翻倍兌換 2 份。",
         "requiredFor": "現金積點 5,000 點翻倍為 10,000 元（變相 6%）"
       }
+    ],
+    "availableTransitCards": [
+      "無交通卡"
     ]
   },
   {
@@ -4112,6 +4270,10 @@
         "requiredFor": "蝦皮最高 10%～11% 與外送/交通/旅遊 7% 加碼",
         "url": "https://www.cathaybk.com.tw/"
       }
+    ],
+    "availableTransitCards": [
+      "悠遊卡",
+      "無交通卡"
     ]
   },
   {
@@ -4260,7 +4422,12 @@
     ],
     "cycleType": "calendar_month",
     "cycleNote": "指定交通／旅遊 6% 加碼按月計算上限（一般 M 卡月上限 300 元，可刷 5,000 元）。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "一卡通",
+      "悠遊卡",
+      "無交通卡"
+    ]
   },
   {
     "id": "taishin-jkopay",
@@ -4478,6 +4645,9 @@
         "timingNote": "每月於街口 App 活動頁限量搶券，且當月須累積繳費滿 1,000 元才可折抵使用。",
         "requiredFor": "街口 App 繳費由 0.15% 升至最高 2.15%"
       }
+    ],
+    "availableTransitCards": [
+      "無交通卡"
     ]
   },
   {
@@ -4597,7 +4767,10 @@
     ],
     "cycleType": "unlimited",
     "cycleNote": "國內外消費累積旅遊積分無上限（無限卡 10/18 元/哩、御璽卡 15/18 元/哩）。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "無交通卡"
+    ]
   },
   {
     "id": "rakuten-panda-j",
@@ -4756,6 +4929,9 @@
         "requiredFor": "特殊檔期額外加碼與 2027 續期確認",
         "url": "https://www.card.rakuten.com.tw/"
       }
+    ],
+    "availableTransitCards": [
+      "無交通卡"
     ]
   },
   {
@@ -4859,7 +5035,13 @@
         "maxEligibleSpend": 500,
         "maxRewardAmount": 50,
         "minSpendAmount": 500,
-        "sharedCapGroup": "jcb_easycard_10pct"
+        "sharedCapGroup": "jcb_easycard_10pct",
+        "requiredNetworks": [
+          "JCB"
+        ],
+        "requiredTransitCards": [
+          "悠遊卡"
+        ]
       }
     ],
     "tags": [
@@ -4885,8 +5067,18 @@
         "frequency": "monthly",
         "timingNote": "2027 全年每月分三梯次（1日/11日/21日 09:00～5/15/25日 18:00）限量登錄，每卡每月限 1 次（回饋上限 50 元），全年最多登錄成功 3 次。",
         "requiredFor": "悠遊卡自動加值 NT 享 10% 現金回饋（需備妥卡號前6後4碼與悠遊卡 PID）",
-        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/"
+        "url": "https://www.specialoffers.jcb/zh-tw/campaign/detail/easycard2027/",
+        "requiredNetworks": [
+          "JCB"
+        ],
+        "requiredTransitCards": [
+          "悠遊卡"
+        ]
       }
+    ],
+    "availableTransitCards": [
+      "悠遊卡",
+      "無交通卡"
     ]
   },
   {
@@ -5015,6 +5207,10 @@
         "requiredFor": "海外／指定通路最優 NT$10 = 1 哩倍速累積",
         "url": "https://www.cathaybk.com.tw/"
       }
+    ],
+    "availableTransitCards": [
+      "悠遊卡",
+      "無交通卡"
     ]
   },
   {
@@ -5143,7 +5339,11 @@
     ],
     "cycleType": "billing_cycle",
     "cycleNote": "綠色通路與悠遊付 5%（加碼 4%）於「每期帳單週期」共用上限 300 元（刷 7,500 元封頂）。",
-    "registrations": []
+    "registrations": [],
+    "availableTransitCards": [
+      "悠遊卡",
+      "無交通卡"
+    ]
   },
   {
     "id": "chb-mybuy",
@@ -5319,6 +5519,11 @@
       "遊戲",
       "週末電商",
       "免登錄"
+    ],
+    "availableTransitCards": [
+      "悠遊卡",
+      "一卡通",
+      "無交通卡"
     ]
   },
   {
@@ -5518,6 +5723,11 @@
       "每月1日登錄",
       "六大通路",
       "數位帳戶"
+    ],
+    "availableTransitCards": [
+      "悠遊卡",
+      "一卡通",
+      "無交通卡"
     ]
   }
 ]

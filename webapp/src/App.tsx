@@ -8,6 +8,7 @@ import type {
   Merchant,
   RegistrationCheckMap,
   SpendLedgerEntry,
+  UserCardSetting,
   UserCardSettings,
 } from './types/creditCard';
 import { normalizeTop50Cards } from './utils/dataLoaders';
@@ -190,10 +191,43 @@ export function App() {
   const handleSetBillingDay = (cardId: string, billingDay: number | undefined) => {
     setCardSettings((prev) => {
       const next = { ...prev };
+      const updated: UserCardSetting = { ...(prev[cardId] || {}) };
       if (billingDay === undefined) {
+        delete updated.billingDay;
+      } else {
+        updated.billingDay = billingDay;
+      }
+      if (
+        updated.billingDay === undefined &&
+        !updated.selectedNetwork &&
+        !updated.selectedTransitCard
+      ) {
         delete next[cardId];
       } else {
-        next[cardId] = { ...(prev[cardId] || {}), billingDay };
+        next[cardId] = updated;
+      }
+      return next;
+    });
+  };
+
+  const handleUpdateCardSetting = (
+    cardId: string,
+    patch: Partial<UserCardSetting>,
+  ) => {
+    setCardSettings((prev) => {
+      const next = { ...prev };
+      const merged: UserCardSetting = { ...(prev[cardId] || {}), ...patch };
+      if (merged.billingDay === undefined) delete merged.billingDay;
+      if (!merged.selectedNetwork) delete merged.selectedNetwork;
+      if (!merged.selectedTransitCard) delete merged.selectedTransitCard;
+      if (
+        merged.billingDay === undefined &&
+        !merged.selectedNetwork &&
+        !merged.selectedTransitCard
+      ) {
+        delete next[cardId];
+      } else {
+        next[cardId] = merged;
       }
       return next;
     });
@@ -336,7 +370,7 @@ export function App() {
             </div>
             <div>
               <div className="brand-title">2027 台灣刷卡攻略</div>
-              <div className="brand-subtitle">消費地點回饋試算・白話規則圖鑑</div>
+              <div className="brand-subtitle hide-on-mobile">消費地點回饋試算・白話規則圖鑑</div>
             </div>
           </div>
 
@@ -382,7 +416,7 @@ export function App() {
             >
               <span className={`sync-status-dot ${syncStatusDotClass}`} aria-hidden="true" />
               <RefreshCw size={15} className={isSyncing ? 'spin-icon' : ''} />
-              <span>資料更新</span>
+              <span className="sync-btn-label">資料更新</span>
               {expirySummary.expiredCount > 0 && (
                 <span className="sync-expired-pill">{expirySummary.expiredCount}</span>
               )}
@@ -413,6 +447,7 @@ export function App() {
               setSyncModalOpen(true);
             }}
             onSetBillingDay={handleSetBillingDay}
+            onUpdateCardSetting={handleUpdateCardSetting}
             onToggleRegCheck={handleToggleRegCheck}
             onAddSpendEntry={handleAddSpendEntry}
           />
@@ -430,6 +465,7 @@ export function App() {
             onApplyStarterPack={handleApplyStarterPack}
             onSelectCardDetail={setSelectedCardModal}
             onSetBillingDay={handleSetBillingDay}
+            onUpdateCardSetting={handleUpdateCardSetting}
             onToggleRegCheck={handleToggleRegCheck}
             onDeleteSpendEntry={handleDeleteSpendEntry}
             onClearCardCycleSpend={handleClearCardCycleSpend}
@@ -455,16 +491,47 @@ export function App() {
       <footer className="app-footer">
         <div className="footer-inner">
           <span>
-            2027 台灣刷卡攻略｜已收錄 {builtInMerchants.length} 筆精選消費地點
-            {customMerchants.length > 0 ? `＋ ${customMerchants.length} 筆自訂地點` : ''}
-            、{cards.length} 張詳細規則卡片
-            {top50Cards.length > 0 ? `（含 Top ${top50Cards.length} 排行）` : ''}
+            2027 台灣刷卡攻略｜{builtInMerchants.length} 地點
+            {customMerchants.length > 0 ? `＋${customMerchants.length} 自訂` : ''}
+            ・{cards.length} 張卡規則
           </span>
-          <span className="footer-note">
+          <span className="footer-note hide-on-mobile">
             回饋率、上限與排除項目以各發卡銀行 2027 最新官方公告為準；「暫列 2026H2」卡片將於銀行公告後更新。
           </span>
         </div>
       </footer>
+
+      <nav className="mobile-bottom-nav" aria-label="手機主要功能導覽">
+        <button
+          type="button"
+          className={`mobile-nav-btn ${activeTab === 'finder' ? 'active' : ''}`}
+          onClick={() => setActiveTab('finder')}
+        >
+          <Search size={19} />
+          <span>找神卡</span>
+        </button>
+
+        <button
+          type="button"
+          className={`mobile-nav-btn ${activeTab === 'wallet' ? 'active' : ''}`}
+          onClick={() => setActiveTab('wallet')}
+        >
+          <span className="mobile-nav-icon-wrap">
+            <Wallet size={19} />
+            <span className="mobile-nav-badge">{validMyCardIds.length}</span>
+          </span>
+          <span>我的卡包</span>
+        </button>
+
+        <button
+          type="button"
+          className={`mobile-nav-btn ${activeTab === 'directory' ? 'active' : ''}`}
+          onClick={() => setActiveTab('directory')}
+        >
+          <BookOpen size={19} />
+          <span>規則圖鑑</span>
+        </button>
+      </nav>
 
       <CardDetailModal
         card={selectedCardModal}

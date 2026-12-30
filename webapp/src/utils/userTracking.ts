@@ -1,6 +1,10 @@
 import type {
+  CardDetail,
+  CardRegistrationItem,
   RegistrationCheckMap,
   SpendLedgerEntry,
+  TransitCardType,
+  UserCardSetting,
   UserCardSettings,
 } from '../types/creditCard';
 
@@ -106,4 +110,79 @@ export function sumAllCycleSpendForCard(
     }
   }
   return total;
+}
+
+export function getCardNetworks(card: CardDetail): string[] {
+  if (Array.isArray(card.cardNetwork)) {
+    return card.cardNetwork.filter((n) => typeof n === 'string' && n.trim().length > 0);
+  }
+  if (typeof card.cardNetwork === 'string' && card.cardNetwork.trim()) {
+    return [card.cardNetwork.trim()];
+  }
+  return [];
+}
+
+export function getCardTransitOptions(card: CardDetail): TransitCardType[] {
+  if (Array.isArray(card.availableTransitCards) && card.availableTransitCards.length > 0) {
+    return card.availableTransitCards;
+  }
+  return ['無交通卡'];
+}
+
+export function getEffectiveNetwork(
+  card: CardDetail,
+  setting?: UserCardSetting,
+): string | undefined {
+  const nets = getCardNetworks(card);
+  if (setting?.selectedNetwork && nets.includes(setting.selectedNetwork)) {
+    return setting.selectedNetwork;
+  }
+  if (nets.length === 1) {
+    return nets[0];
+  }
+  return undefined;
+}
+
+export function getEffectiveTransitCard(
+  card: CardDetail,
+  setting?: UserCardSetting,
+): TransitCardType | undefined {
+  const opts = getCardTransitOptions(card);
+  if (setting?.selectedTransitCard && opts.includes(setting.selectedTransitCard)) {
+    return setting.selectedTransitCard;
+  }
+  if (opts.length === 1) {
+    return opts[0];
+  }
+  return undefined;
+}
+
+export function matchesCardVariant(
+  req: { requiredNetworks?: string[]; requiredTransitCards?: TransitCardType[] },
+  card: CardDetail,
+  setting?: UserCardSetting,
+): boolean {
+  if (Array.isArray(req.requiredNetworks) && req.requiredNetworks.length > 0) {
+    const net = getEffectiveNetwork(card, setting);
+    if (net && !req.requiredNetworks.includes(net)) {
+      return false;
+    }
+  }
+
+  if (Array.isArray(req.requiredTransitCards) && req.requiredTransitCards.length > 0) {
+    const transit = getEffectiveTransitCard(card, setting);
+    if (transit && !req.requiredTransitCards.includes(transit)) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+export function getEligibleRegistrations(
+  card: CardDetail,
+  setting?: UserCardSetting,
+): CardRegistrationItem[] {
+  const list = card.registrations ?? [];
+  return list.filter((item) => matchesCardVariant(item, card, setting));
 }

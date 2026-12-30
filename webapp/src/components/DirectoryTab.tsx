@@ -113,10 +113,10 @@ export function DirectoryTab({
       <div className="tab-header-card">
         <div>
           <h1 className="tab-title">
-            <BookOpen size={24} />
-            卡片規則圖鑑（收錄 {cards.length} 張完整解析）
+            <BookOpen size={22} />
+            卡片規則圖鑑（{cards.length} 張）
           </h1>
-          <p className="tab-desc">
+          <p className="tab-desc hide-on-mobile">
             用白話文拆解每張卡的 2027 最新公告狀態、回饋門檻、地雷避坑提醒與各通路加碼表格；下方附第 31–50 名熱門待擴充清單。
           </p>
         </div>

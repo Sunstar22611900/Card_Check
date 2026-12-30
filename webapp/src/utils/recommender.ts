@@ -9,8 +9,14 @@ import type {
   PaymentMethod,
   RecommendationOutput,
   SpendContextMode,
+  UserCardSettings,
 } from '../types/creditCard';
 import { getBaseRateInfo, getRuleConditionText, getRuleTitle } from './dataLoaders';
+import {
+  getEffectiveNetwork,
+  getEffectiveTransitCard,
+  matchesCardVariant,
+} from './userTracking';
 
 export interface MerchantSearchHit {
   merchant: Merchant;
@@ -566,12 +572,14 @@ export function recommendForMerchant(
     isVirtualMerchant?: boolean;
     queryUsed?: string;
     spendContext?: SpendContextMode;
+    cardSettings?: UserCardSettings;
   },
 ): RecommendationOutput {
   const mySet = new Set(myCardIds);
   const isVirtualMerchant = options?.isVirtualMerchant ?? false;
   const queryUsed = options?.queryUsed ?? merchant.name;
   const spendContext = options?.spendContext ?? 'auto';
+  const cardSettings = options?.cardSettings;
 
   const { effectiveMerchant, isOverseasContext } = applySpendContext(
     merchant,
@@ -581,12 +589,37 @@ export function recommendForMerchant(
   );
 
   const allCardsResults: CardRecommendation[] = cards.map((card) => {
+    const isOwned = mySet.has(card.id);
+    const ownedSetting = isOwned ? cardSettings?.[card.id] : undefined;
+    const effectiveNet = isOwned ? getEffectiveNetwork(card, ownedSetting) : undefined;
+    const effectiveTransit = isOwned
+      ? getEffectiveTransitCard(card, ownedSetting)
+      : undefined;
+
     const matched: MatchedRuleOption[] = [];
 
     for (const rule of card.rules) {
+      if (isOwned && !matchesCardVariant(rule, card, ownedSetting)) {
+        continue;
+      }
+
       const evaluated = evaluateRule(rule, effectiveMerchant);
       if (evaluated) {
-        matched.push(evaluated);
+        let payments = evaluated.recommendedPayments;
+        if (isOwned && effectiveNet && effectiveNet !== 'JCB') {
+          payments = payments.filter((pm) => pm !== 'QUICPay');
+        }
+        if (isOwned && effectiveTransit && effectiveTransit !== '悠遊卡') {
+          payments = payments.filter((pm) => pm !== '悠遊卡');
+        }
+        if (payments.length === 0) {
+          continue;
+        }
+        matched.push(
+          payments === evaluated.recommendedPayments
+            ? evaluated
+            : { ...evaluated, recommendedPayments: payments },
+        );
       }
     }
 
@@ -606,7 +639,7 @@ export function recommendForMerchant(
 
     return {
       card,
-      isOwned: mySet.has(card.id),
+      isOwned,
       bestRule,
       alternativeRules,
       effectiveRate: bestRule ? bestRule.rate : 0,
