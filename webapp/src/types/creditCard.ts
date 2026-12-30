@@ -1,0 +1,181 @@
+export const STANDARD_PAYMENTS = [
+  '實體刷卡',
+  '線上刷卡',
+  'Apple Pay',
+  'Google Pay',
+  'LINE Pay',
+  '街口支付',
+  '全支付',
+  '台灣 Pay',
+  '悠遊付',
+  'icash Pay',
+  'OPEN錢包',
+  'FamiPay',
+  'PX Pay',
+  'QUICPay',
+] as const;
+
+export const STANDARD_CATEGORIES = [
+  '一般消費',
+  '速食',
+  '餐飲',
+  '咖啡',
+  '外送',
+  '超商',
+  '超市量販',
+  '網購',
+  '行動支付',
+  '交通',
+  '加油',
+  '百貨',
+  '藥妝',
+  '3C家電',
+  '影音訂閱',
+  '海外一般',
+  '日本旅遊',
+  '韓國旅遊',
+  '保費',
+  '繳費',
+] as const;
+
+export type PaymentMethod = (typeof STANDARD_PAYMENTS)[number];
+
+export type CategoryName = (typeof STANDARD_CATEGORIES)[number];
+
+export type SpendContextMode = 'auto' | 'domestic_physical' | 'online' | 'overseas';
+
+export type CardStatus2027 = 'confirmed_2027' | 'pending_2027_using_2026h2';
+
+export type Top50Source =
+  | string
+  | {
+      title?: string;
+      name?: string;
+      url?: string;
+    };
+
+export interface Top50Card {
+  rank: number;
+  id: string;
+  bank: string;
+  name: string;
+  tier: 'top30' | 'backlog20' | 'core30' | string;
+  primaryUses: string[];
+  buzzSummary: string;
+  sources: Top50Source[];
+}
+
+export interface BaseRateInfo {
+  rate: number;
+  maxRate?: number;
+  cap?: string;
+  minSpend?: string;
+  condition?: string;
+  note?: string;
+  exclusions?: string[];
+}
+
+export interface CardRule {
+  id?: string;
+  name?: string;
+  title?: string;
+  label?: string;
+  planName?: string;
+  rate: number;
+  maxRate?: number;
+  merchants?: string[];
+  categories?: string[];
+  paymentMethods?: string[];
+  exclusions?: string[];
+  cap?: string;
+  minSpend?: string;
+  condition?: string;
+  conditions?: string[];
+  note?: string;
+}
+
+export type AnnualFeeInfo =
+  | string
+  | {
+      firstYear?: string;
+      subsequent?: string;
+      waiver?: string;
+      note?: string;
+    };
+
+export interface CardDetail {
+  id: string;
+  rank: number;
+  bank: string;
+  name: string;
+  cardNetwork: string | string[];
+  rewardType: string;
+  rewardTypeNote: string;
+  status2027: CardStatus2027;
+  validPeriod: string;
+  officialUrl: string;
+  summary: string;
+  annualFee: AnnualFeeInfo;
+  requirements: string[];
+  pitfalls: string[];
+  baseRates: {
+    domestic: BaseRateInfo | number;
+    overseas: BaseRateInfo | number;
+  };
+  rules: CardRule[];
+  tags: string[];
+}
+
+export interface Merchant {
+  id: string;
+  name: string;
+  aliases: string[];
+  categories: CategoryName[];
+  supportedPayments: PaymentMethod[];
+  excludedFromGeneralSpend: boolean;
+  generalSpendNote: string;
+  locationRestrictionNote?: string;
+  isCustom?: boolean;
+}
+
+export type MatchType =
+  | 'merchant'
+  | 'category'
+  | 'mobile_pay'
+  | 'base_domestic'
+  | 'base_overseas';
+
+export interface MatchedRuleOption {
+  ruleTitle: string;
+  rate: number;
+  maxRate: number;
+  matchType: MatchType;
+  recommendedPayments: string[];
+  cap?: string;
+  minSpend?: string;
+  condition?: string;
+  note?: string;
+  planName?: string;
+  cautionNote?: string;
+  exclusions?: string[];
+}
+
+export interface CardRecommendation {
+  card: CardDetail;
+  isOwned: boolean;
+  bestRule: MatchedRuleOption | null;
+  alternativeRules: MatchedRuleOption[];
+  effectiveRate: number;
+  effectiveMaxRate: number;
+}
+
+export interface RecommendationOutput {
+  merchant: Merchant;
+  isVirtualMerchant: boolean;
+  spendContext: SpendContextMode;
+  isOverseasContext: boolean;
+  queryUsed: string;
+  myCardsResults: CardRecommendation[];
+  otherCardsResults: CardRecommendation[];
+  allCardsResults: CardRecommendation[];
+}

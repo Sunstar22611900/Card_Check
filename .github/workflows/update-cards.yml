@@ -1,0 +1,92 @@
+name: 定期巡檢與更新信用卡優惠
+
+on:
+  schedule:
+    # 每月 1 日與 15 日 09:00 (UTC+8) 執行
+    - cron: '0 1 1,15 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check-and-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run expiry check and optional AI update
+        id: check
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/check-and-update-cards.mjs
+
+      - name: Append report to GitHub Step Summary
+        if: always()
+        run: |
+          if [ -f data/expiry_report.md ]; then
+            cat data/expiry_report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Verify webapp build when data changed
+        id: git_check
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+            cd webapp
+            npm ci
+            npm run lint
+            npm run build
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push updated data
+        if: steps.git_check.outputs.has_changes == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ webapp/src/data/ webapp/public/cards_2027.json
+          git diff --cached --quiet || (git commit -m "chore(data): scheduled credit card expiry check and sync" && git push)
+
+      - name: Create or update tracking issue if cards need attention
+        if: steps.check.outputs.needs_attention == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const title = '[定期巡檢] 信用卡優惠到期或待更新追蹤';
+            const report = fs.readFileSync('data/expiry_report.md', 'utf8');
+            const body = `${report}\n---\n> 💡 提示：若於 Repository Settings → Secrets 設定 \`GEMINI_API_KEY\`，下次排程將自動聯網查詢銀行官網並更新 \`data/cards_2027.json\`。`;
+
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 50,
+            });
+
+            const existing = issues.data.find((issue) => issue.title === title);
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+            }

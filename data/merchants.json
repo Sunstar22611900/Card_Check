@@ -1,0 +1,2160 @@
+[
+  {
+    "id": "mcdonalds",
+    "name": "麥當勞",
+    "aliases": [
+      "McDonald's",
+      "麥當當",
+      "M記",
+      "老麥",
+      "速食",
+      "歡樂送"
+    ],
+    "categories": [
+      "速食",
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "麥當勞屬聯合信用卡中心「小額支付平台」，多數銀行將其排除在一般消費回饋外，建議改用 LINE Pay / 街口支付綁定行動支付神卡，或確認該卡明確納入速食/麥當勞回饋。",
+    "locationRestrictionNote": "多數信用卡品牌或速食加碼僅認列「獨立街邊店」；若位於百貨公司、大賣場（如家樂福/大潤發）、高鐵/台鐵車站或美食街內分店，請款名稱常為商場/百貨，可能無法獲得速食/品牌加碼，建議改查詢該百貨或賣場的推薦卡。"
+  },
+  {
+    "id": "kfc",
+    "name": "肯德基",
+    "aliases": [
+      "KFC",
+      "肯爺爺",
+      "炸雞",
+      "速食"
+    ],
+    "categories": [
+      "速食",
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "肯德基門市與點餐機多屬聯合信用卡中心「小額支付平台」，多數銀行排除一般消費回饋，建議改用 LINE Pay / 街口支付或線上刷卡搭配支援速食加碼之卡片。",
+    "locationRestrictionNote": "多數信用卡品牌或速食加碼僅認列「獨立街邊店」；若位於百貨公司、大賣場（如家樂福/大潤發）、高鐵/台鐵車站或美食街內分店，請款名稱常為商場/百貨，可能無法獲得速食/品牌加碼，建議改查詢該百貨或賣場的推薦卡。"
+  },
+  {
+    "id": "mos_burger",
+    "name": "摩斯漢堡",
+    "aliases": [
+      "MOS",
+      "MOS Burger",
+      "摩斯",
+      "速食"
+    ],
+    "categories": [
+      "速食",
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "全支付",
+      "台灣 Pay",
+      "悠遊付",
+      "icash Pay"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "摩斯漢堡部分門市屬小額支付平台，建議優先使用 LINE Pay、街口支付、全支付或確認銀行是否排除小額支付。",
+    "locationRestrictionNote": "多數信用卡品牌或速食加碼僅認列「獨立街邊店」；若位於百貨公司、大賣場（如家樂福/大潤發）、高鐵/台鐵車站或美食街內分店，請款名稱常為商場/百貨，可能無法獲得速食/品牌加碼，建議改查詢該百貨或賣場的推薦卡。"
+  },
+  {
+    "id": "burger_king",
+    "name": "漢堡王",
+    "aliases": [
+      "Burger King",
+      "BK",
+      "速食"
+    ],
+    "categories": [
+      "速食",
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "漢堡王屬速食連鎖小額支付通路，多數銀行排除一般消費回饋，建議改用 LINE Pay / 街口支付或選擇納入速食加碼的卡片。",
+    "locationRestrictionNote": "多數信用卡品牌或速食加碼僅認列「獨立街邊店」；若位於百貨公司、大賣場（如家樂福/大潤發）、高鐵/台鐵車站或美食街內分店，請款名稱常為商場/百貨，可能無法獲得速食/品牌加碼，建議改查詢該百貨或賣場的推薦卡。"
+  },
+  {
+    "id": "pizza_hut_dominos",
+    "name": "必勝客 / 達美樂",
+    "aliases": [
+      "必勝客",
+      "Pizza Hut",
+      "達美樂",
+      "Domino's",
+      "披薩",
+      "速食"
+    ],
+    "categories": [
+      "速食",
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "連鎖披薩門市多屬小額支付平台，多數銀行不計一般消費回饋，建議透過官網線上刷卡、LINE Pay 或街口支付結帳。",
+    "locationRestrictionNote": "多數信用卡品牌或速食加碼僅認列「獨立街邊店」；若位於百貨公司、大賣場（如家樂福/大潤發）、高鐵/台鐵車站或美食街內分店，請款名稱常為商場/百貨，可能無法獲得速食/品牌加碼，建議改查詢該百貨或賣場的推薦卡。"
+  },
+  {
+    "id": "starbucks",
+    "name": "星巴克",
+    "aliases": [
+      "Starbucks",
+      "星爸爸",
+      "星冰樂",
+      "咖啡"
+    ],
+    "categories": [
+      "咖啡",
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "icash Pay",
+      "OPEN錢包"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "星巴克一般獨立門市可計入一般消費與餐飲/咖啡回饋；若購買或儲值「隨行卡」則可能被部分銀行認定為儲值而排除回饋。",
+    "locationRestrictionNote": "多數信用卡咖啡品牌加碼僅認列「獨立街邊店」；若位於百貨商場、大賣場、醫院或高鐵/台鐵站內門市，請款名稱常歸屬商場/車站，可能不計入品牌加碼，建議改查所在商場或百貨之推薦卡。"
+  },
+  {
+    "id": "louisa_coffee",
+    "name": "路易莎",
+    "aliases": [
+      "Louisa",
+      "Louisa Coffee",
+      "路易莎咖啡",
+      "咖啡"
+    ],
+    "categories": [
+      "咖啡",
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "全支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "路易莎部分加盟門市使用小額支付平台收單，可能不計一般消費回饋，建議優先使用 LINE Pay、街口支付或全支付結帳。",
+    "locationRestrictionNote": "多數信用卡咖啡品牌加碼僅認列「獨立街邊店」；若位於百貨商場、大賣場、醫院或高鐵/台鐵站內門市，請款名稱常歸屬商場/車站，可能不計入品牌加碼，建議改查所在商場或百貨之推薦卡。"
+  },
+  {
+    "id": "cama_cafe",
+    "name": "cama café",
+    "aliases": [
+      "cama",
+      "cama cafe",
+      "卡瑪咖啡",
+      "咖啡"
+    ],
+    "categories": [
+      "咖啡",
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "全支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "cama café 門市可能使用小額支付平台或獨立 POS，部分銀行不計一般消費回饋，建議以 LINE Pay / 街口支付搭配行動支付卡別。",
+    "locationRestrictionNote": "多數信用卡咖啡品牌加碼僅認列「獨立街邊店」；若位於百貨商場、大賣場、醫院或高鐵/台鐵站內門市，請款名稱常歸屬商場/車站，可能不計入品牌加碼，建議改查所在商場或百貨之推薦卡。"
+  },
+  {
+    "id": "85c",
+    "name": "85度C",
+    "aliases": [
+      "85度C",
+      "85°C",
+      "85C",
+      "咖啡",
+      "烘焙",
+      "蛋糕"
+    ],
+    "categories": [
+      "咖啡",
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "全支付",
+      "台灣 Pay",
+      "悠遊付",
+      "icash Pay"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "85度C 門市常屬聯合信用卡中心小額支付平台，建議改用 LINE Pay、街口支付或全支付等行動支付結帳。",
+    "locationRestrictionNote": "多數信用卡咖啡品牌加碼僅認列「獨立街邊店」；若位於百貨商場、大賣場、醫院或高鐵/台鐵站內門市，請款名稱常歸屬商場/車站，可能不計入品牌加碼，建議改查所在商場或百貨之推薦卡。"
+  },
+  {
+    "id": "wowprime",
+    "name": "王品集團餐廳",
+    "aliases": [
+      "王品",
+      "夏慕尼",
+      "陶板屋",
+      "西堤",
+      "原燒",
+      "聚",
+      "石二鍋",
+      "青花驕",
+      "和牛涮",
+      "聚餐"
+    ],
+    "categories": [
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "若門市位於百貨公司內，請留意請款名稱可能顯示為百貨商場而非王品集團；搭配「王品瘋美食」App 瘋Pay 另有專屬會員活動。",
+    "locationRestrictionNote": "多數信用卡餐廳加碼僅認列「獨立街邊店」；若設櫃於百貨公司、購物中心、大賣場或車站美食街內，帳單請款名稱通常為該百貨或商場，可能無法獲得餐廳/集團專屬加碼，建議改以該百貨或賣場推薦卡結帳。"
+  },
+  {
+    "id": "wa10_thai",
+    "name": "瓦城",
+    "aliases": [
+      "瓦城泰式料理",
+      "瓦城集團",
+      "非常泰",
+      "1010湘",
+      "時時香",
+      "泰式料理"
+    ],
+    "categories": [
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "若設櫃於百貨賣場內，收單請款可能歸類為百貨通路而非獨立餐廳 MCC。",
+    "locationRestrictionNote": "多數信用卡餐廳加碼僅認列「獨立街邊店」；若設櫃於百貨公司、購物中心、大賣場或車站美食街內，帳單請款名稱通常為該百貨或商場，可能無法獲得餐廳/集團專屬加碼，建議改以該百貨或賣場推薦卡結帳。"
+  },
+  {
+    "id": "sushiro",
+    "name": "壽司郎",
+    "aliases": [
+      "Sushiro",
+      "スシロー",
+      "迴轉壽司",
+      "日本料理"
+    ],
+    "categories": [
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "百貨店櫃之請款名稱可能依百貨商場分類，獨立街邊店則多計為餐飲類別。",
+    "locationRestrictionNote": "多數信用卡餐廳加碼僅認列「獨立街邊店」；若設櫃於百貨公司、購物中心、大賣場或車站美食街內，帳單請款名稱通常為該百貨或商場，可能無法獲得餐廳/集團專屬加碼，建議改以該百貨或賣場推薦卡結帳。"
+  },
+  {
+    "id": "kura_sushi",
+    "name": "藏壽司",
+    "aliases": [
+      "Kura Sushi",
+      "くら寿司",
+      "迴轉壽司",
+      "日本料理"
+    ],
+    "categories": [
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "獨立路面店歸類於餐飲，設於百貨或商場內則依商場請款代碼計算。",
+    "locationRestrictionNote": "多數信用卡餐廳加碼僅認列「獨立街邊店」；若設櫃於百貨公司、購物中心、大賣場或車站美食街內，帳單請款名稱通常為該百貨或商場，可能無法獲得餐廳/集團專屬加碼，建議改以該百貨或賣場推薦卡結帳。"
+  },
+  {
+    "id": "dintaifung",
+    "name": "鼎泰豐",
+    "aliases": [
+      "Din Tai Fung",
+      "小籠包",
+      "餐廳"
+    ],
+    "categories": [
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "鼎泰豐多數分店位於百貨商場內，實際請款類別常跟著百貨公司計算。",
+    "locationRestrictionNote": "多數信用卡餐廳加碼僅認列「獨立街邊店」；若設櫃於百貨公司、購物中心、大賣場或車站美食街內，帳單請款名稱通常為該百貨或商場，可能無法獲得餐廳/集團專屬加碼，建議改以該百貨或賣場推薦卡結帳。"
+  },
+  {
+    "id": "street_mobile_pay",
+    "name": "夜市 / 街邊小吃行動支付",
+    "aliases": [
+      "夜市",
+      "路邊攤",
+      "小吃店",
+      "手搖飲",
+      "飲料店",
+      "菜市場",
+      "掃碼支付"
+    ],
+    "categories": [
+      "餐飲",
+      "行動支付"
+    ],
+    "supportedPayments": [
+      "LINE Pay",
+      "街口支付",
+      "全支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "小型餐飲與手搖飲店常僅支援掃碼行動支付，部分銀行會把部分免開統一發票小店或轉帳型支付排除，建議選擇明確主打 LINE Pay / 街口 / 全支付的卡片。"
+  },
+  {
+    "id": "uber_eats",
+    "name": "Uber Eats",
+    "aliases": [
+      "UberEats",
+      "UE",
+      "優食",
+      "外送"
+    ],
+    "categories": [
+      "外送",
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "Uber Eats 屬於境外請款平台，直接刷卡或綁定 Apple Pay 會產生約 1.5% 國外交易手續費；選擇含外送高回饋或折抵手續費的卡片最划算。"
+  },
+  {
+    "id": "foodpanda",
+    "name": "foodpanda",
+    "aliases": [
+      "熊貓",
+      "富胖達",
+      "panda",
+      "外送"
+    ],
+    "categories": [
+      "外送",
+      "餐飲"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "foodpanda 信用卡請款常經海外帳單處理而有 1.5% 國外交易手續費（街口支付／LINE Pay 依卡片與綁定設定而異），建議搭配外送神卡賺回差額。"
+  },
+  {
+    "id": "7_eleven",
+    "name": "7-ELEVEN",
+    "aliases": [
+      "7-11",
+      "711",
+      "統一超商",
+      "小七",
+      "超商",
+      "便利商店"
+    ],
+    "categories": [
+      "超商"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "OPEN錢包",
+      "icash Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "7-ELEVEN 屬於四大超商通路，所有銀行皆排除在一般消費回饋外！且門市直接刷卡、Apple Pay 或行動支付僅支援特定合作銀行，建議使用 OPEN錢包、icash Pay 或有指定超商回饋之卡片。"
+  },
+  {
+    "id": "familymart",
+    "name": "全家便利商店",
+    "aliases": [
+      "全家",
+      "FamilyMart",
+      "FM",
+      "超商",
+      "便利商店"
+    ],
+    "categories": [
+      "超商"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "FamiPay",
+      "全支付",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "全家便利商店屬超商通路，銀行普遍排除在一般消費外；建議使用 FamiPay、全支付綁定有納入超商加碼的信用卡，或確認實體刷卡與 LINE Pay 支援銀行。"
+  },
+  {
+    "id": "hilife",
+    "name": "萊爾富",
+    "aliases": [
+      "Hi-Life",
+      "超商",
+      "便利商店"
+    ],
+    "categories": [
+      "超商"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "全支付",
+      "台灣 Pay",
+      "悠遊付",
+      "icash Pay"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "萊爾富雖支援多數銀行信用卡直接感應或行動支付，但仍屬超商非一般消費通路，須使用有明確納入「超商」或該行動支付的卡片才有回饋。"
+  },
+  {
+    "id": "okmart",
+    "name": "OK超商",
+    "aliases": [
+      "OK mart",
+      "OK便利商店",
+      "超商",
+      "便利商店"
+    ],
+    "categories": [
+      "超商"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "OK超商屬便利商店通路，幾乎所有銀行皆排除一般消費回饋，須搭配超商加碼卡或行動支付活動。"
+  },
+  {
+    "id": "pxmart",
+    "name": "全聯福利中心",
+    "aliases": [
+      "全聯",
+      "PX Mart",
+      "PXMART",
+      "超市",
+      "買菜"
+    ],
+    "categories": [
+      "超市量販"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "PX Pay",
+      "全支付"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "全聯福利中心不支援 LINE Pay 與街口支付，且幾乎所有銀行均將「全聯消費」排除在一般消費回饋外！建議使用全支付／PX Pay 綁定銀行帳戶或支援全聯回饋之指定信用卡。"
+  },
+  {
+    "id": "rt_mart",
+    "name": "大全聯 / 大潤發",
+    "aliases": [
+      "大全聯",
+      "大潤發",
+      "RT-Mart",
+      "Mega PX",
+      "量販店",
+      "超市"
+    ],
+    "categories": [
+      "超市量販"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "PX Pay",
+      "全支付",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "大潤發更名為大全聯並整合全支付後，部分銀行可能比照全聯排除一般消費，刷卡前請留意該卡最新「大全聯/全聯」排除條款或使用量販通路指定卡。"
+  },
+  {
+    "id": "carrefour",
+    "name": "家樂福",
+    "aliases": [
+      "Carrefour",
+      "家樂福超市",
+      "量販店",
+      "超市"
+    ],
+    "categories": [
+      "超市量販"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付",
+      "OPEN錢包"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "家樂福量販與超市多數可計入一般消費或超市量販加碼，但「儲值家樂福錢包」部分銀行不認列回饋。"
+  },
+  {
+    "id": "costco",
+    "name": "好市多",
+    "aliases": [
+      "Costco",
+      "美式賣場",
+      "好市多線上購物",
+      "量販店"
+    ],
+    "categories": [
+      "超市量販"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "台灣好市多賣場僅限使用「富邦 Costco 聯名卡」或現金付款，且多數銀行將好市多排除在一般消費外；無法使用其他銀行信用卡於賣場結帳。"
+  },
+  {
+    "id": "simple_mart",
+    "name": "美廉社",
+    "aliases": [
+      "Simple Mart",
+      "三商家購",
+      "超市"
+    ],
+    "categories": [
+      "超市量販"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "全支付",
+      "台灣 Pay",
+      "悠遊付",
+      "icash Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "美廉社支援多元行動支付與感應刷卡，部分銀行可能歸類為小額支付，建議優先使用有超市量販或行動支付加碼的卡片。"
+  },
+  {
+    "id": "showba",
+    "name": "小北百貨",
+    "aliases": [
+      "Showba",
+      "五金百貨",
+      "生活百貨"
+    ],
+    "categories": [
+      "超市量販"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "全支付",
+      "台灣 Pay",
+      "悠遊付",
+      "icash Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "小北百貨為 24 小時生活五金百貨，多數銀行計入一般消費，支援多種掃碼與感應行動支付。"
+  },
+  {
+    "id": "momo",
+    "name": "momo購物網",
+    "aliases": [
+      "momo",
+      "富邦媒",
+      "momo購物",
+      "momo摩天商城",
+      "網購",
+      "電商"
+    ],
+    "categories": [
+      "網購"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "momo購物網為台灣網購主力通路，幾乎所有網購神卡與富邦 momo 聯名卡皆可累積高回饋。"
+  },
+  {
+    "id": "shopee",
+    "name": "蝦皮購物",
+    "aliases": [
+      "Shopee",
+      "蝦皮",
+      "蝦皮商城",
+      "蝦皮店到店",
+      "網購",
+      "電商"
+    ],
+    "categories": [
+      "網購"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "蝦皮購物目前不支援 LINE Pay 與 Apple Pay 直接結帳，主要透過信用卡線上輸入卡號或街口支付付款，留意部分「分期 0 利率」可能被排除回饋。"
+  },
+  {
+    "id": "pchome_24h",
+    "name": "PChome 24h",
+    "aliases": [
+      "PChome",
+      "PChome 24h購物",
+      "網家",
+      "PC24",
+      "網購",
+      "電商"
+    ],
+    "categories": [
+      "網購"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "PChome 24h 支援多元行動支付與網購卡別，分期付款前請確認所選信用卡是否仍提供分期回饋。"
+  },
+  {
+    "id": "coupang",
+    "name": "Coupang 酷澎",
+    "aliases": [
+      "Coupang",
+      "酷澎",
+      "火箭速配",
+      "火箭跨境",
+      "網購",
+      "電商"
+    ],
+    "categories": [
+      "網購"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "Coupang「火箭速配」屬國內請款，「火箭跨境」部分交易可能為境外請款（留意 1.5% 國外交易手續費）；支援 LINE Pay 與多數網購卡。"
+  },
+  {
+    "id": "yahoo_shopping",
+    "name": "Yahoo購物中心",
+    "aliases": [
+      "Yahoo",
+      "Yahoo奇摩購物中心",
+      "Yahoo拍賣",
+      "奇摩購物",
+      "網購"
+    ],
+    "categories": [
+      "網購"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "Yahoo購物中心通常計入指定網購加碼通路，留意分期交易是否符合各家銀行回饋門檻。"
+  },
+  {
+    "id": "books_com_tw",
+    "name": "博客來",
+    "aliases": [
+      "books.com.tw",
+      "網路書店",
+      "買書",
+      "網購"
+    ],
+    "categories": [
+      "網購"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "LINE Pay",
+      "街口支付",
+      "icash Pay",
+      "OPEN錢包"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "博客來隸屬統一集團通路，可留意 OPEN錢包 / icash Pay 或一般網購信用卡加碼活動。"
+  },
+  {
+    "id": "taobao",
+    "name": "淘寶",
+    "aliases": [
+      "Taobao",
+      "天貓",
+      "Tmall",
+      "阿里巴巴",
+      "大陸網購",
+      "網購"
+    ],
+    "categories": [
+      "網購",
+      "海外一般"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "淘寶台灣刷卡除 1.5% 銀行國外交易手續費外，平台通常另收 3% 刷卡手續費（街口支付／台灣 Pay 跨境或轉帳規則不同，請留意結帳頁面手續費提示）。"
+  },
+  {
+    "id": "amazon",
+    "name": "Amazon",
+    "aliases": [
+      "亞馬遜",
+      "Amazon US",
+      "Amazon JP",
+      "海外網購",
+      "網購"
+    ],
+    "categories": [
+      "網購",
+      "海外一般"
+    ],
+    "supportedPayments": [
+      "線上刷卡"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "Amazon 屬海外線上刷卡消費，建議結帳時選擇「當地幣別（如 USD / JPY）」避免 DCC 匯率損失，並使用海外或網購高回饋卡抵銷 1.5% 手續費。"
+  },
+  {
+    "id": "thsr",
+    "name": "台灣高鐵",
+    "aliases": [
+      "高鐵",
+      "THSR",
+      "T-EX",
+      "高鐵購票",
+      "T Express",
+      "交通"
+    ],
+    "categories": [
+      "交通"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "台灣高鐵於 T Express App 或車站櫃檯購票均計入一般消費與交通加碼，部分指定信用卡亦提供免費升等商務車廂優惠。"
+  },
+  {
+    "id": "tra",
+    "name": "台鐵",
+    "aliases": [
+      "台鐵",
+      "臺鐵",
+      "火車",
+      "台鐵e訂通",
+      "TRA",
+      "交通"
+    ],
+    "categories": [
+      "交通"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付",
+      "icash Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "台鐵局購票支援感應刷卡與線上付款，一般訂票均可累計交通或一般消費回饋。"
+  },
+  {
+    "id": "taipei_mrt_easycard",
+    "name": "台北捷運 / 悠遊卡自動加值",
+    "aliases": [
+      "台北捷運",
+      "北捷",
+      "捷運",
+      "悠遊卡",
+      "自動加值",
+      "TPASS",
+      "通勤月票",
+      "交通"
+    ],
+    "categories": [
+      "交通"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "悠遊付",
+      "icash Pay"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "悠遊卡自動加值屬「電子票證儲值」，絕大多數銀行排除在一般消費回饋外，僅少數卡別（如 JCB 晶緻卡自動加值 10% 或指定交通卡）適用；於購買 TPASS 通勤月票或直接感應信用卡過閘時回饋規則依各銀行規定。"
+  },
+  {
+    "id": "uber",
+    "name": "Uber",
+    "aliases": [
+      "優步",
+      "計程車",
+      "叫車",
+      "乘車",
+      "交通"
+    ],
+    "categories": [
+      "交通"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "Uber 多數信用卡扣款屬境外請款而產生 1.5% 國外交易手續費，建議使用交通神卡或明確將 Uber 納入國內/海外指定加碼之卡片。"
+  },
+  {
+    "id": "55688",
+    "name": "台灣大車隊 / 55688",
+    "aliases": [
+      "55688",
+      "台灣大車隊",
+      "計程車",
+      "小黃",
+      "叫車",
+      "交通"
+    ],
+    "categories": [
+      "交通"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "悠遊付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "55688 屬國內交通消費，App 綁定線上支付或車上感應/掃碼通常皆計入一般消費與交通類回饋。"
+  },
+  {
+    "id": "cpc",
+    "name": "中油直營",
+    "aliases": [
+      "中油",
+      "台灣中油",
+      "CPC",
+      "中油加油站",
+      "加油"
+    ],
+    "categories": [
+      "加油"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付",
+      "icash Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "中油直營站人工加油島與自助加油均計入一般消費；使用中油 Pay 儲值捷利卡前，請確認該卡是否排除儲值型交易。"
+  },
+  {
+    "id": "formosa_npc_gas",
+    "name": "台塑 / 全國加油站",
+    "aliases": [
+      "台塑加油站",
+      "台塑石油",
+      "全國加油站",
+      "台亞加油站",
+      "福懋加油站",
+      "速邁樂",
+      "加油"
+    ],
+    "categories": [
+      "加油"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "台亞、全國、福懋等民營加油站常搭配特定聯名卡提供降價優惠，亦可選擇加油或行動支付高回饋卡片。"
+  },
+  {
+    "id": "shared_mobility",
+    "name": "iRent / GoShare / WeMo",
+    "aliases": [
+      "iRent",
+      "GoShare",
+      "WeMo",
+      "共享汽車",
+      "共享機車",
+      "和雲行動",
+      "交通"
+    ],
+    "categories": [
+      "交通"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "共享汽機車為國內交通平台消費，多數銀行計入一般消費與交通加碼通路。"
+  },
+  {
+    "id": "gogoro",
+    "name": "Gogoro 電池資費",
+    "aliases": [
+      "Gogoro",
+      "Gogoro Network",
+      "換電",
+      "資費",
+      "交通"
+    ],
+    "categories": [
+      "交通",
+      "繳費"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "Gogoro 電池月租費大多計入一般消費（部分銀行會將特定電信/月租代繳排除，建議優先綁定台新 Gogoro 聯名卡或確認未排除月租費之卡片）。"
+  },
+  {
+    "id": "skm",
+    "name": "新光三越",
+    "aliases": [
+      "SKM",
+      "新光三越百貨",
+      "skm pay",
+      "百貨",
+      "週年慶"
+    ],
+    "categories": [
+      "百貨"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "新光三越支援百貨卡與多數實體感應/行動支付；若搭配館內 skm pay 綁定信用卡，亦依發卡行規範認列百貨消費。"
+  },
+  {
+    "id": "sogo",
+    "name": "遠東SOGO",
+    "aliases": [
+      "SOGO",
+      "太平洋SOGO",
+      "忠孝SOGO",
+      "復興SOGO",
+      "天母SOGO",
+      "巨城SOGO",
+      "百貨"
+    ],
+    "categories": [
+      "百貨"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "遠東 SOGO 支援 HAPPY GO Pay 與一般信用卡刷卡，週年慶期間常另有銀行滿額禮可疊加。"
+  },
+  {
+    "id": "feds",
+    "name": "遠東百貨",
+    "aliases": [
+      "遠百",
+      "板橋大遠百",
+      "Mega City",
+      "Top City",
+      "遠企",
+      "百貨"
+    ],
+    "categories": [
+      "百貨"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "遠東百貨屬國內百貨公司消費，適用於各銀行百貨加碼與權益切換卡。"
+  },
+  {
+    "id": "breeze",
+    "name": "微風廣場",
+    "aliases": [
+      "微風",
+      "Breeze",
+      "微風南山",
+      "微風信義",
+      "微風松高",
+      "微風台北車站",
+      "百貨"
+    ],
+    "categories": [
+      "百貨"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "微風各館適用百貨公司加碼回饋，部分微風台北車站美食街攤位請款名稱仍可能屬於微風商場或小額支付。"
+  },
+  {
+    "id": "taipei_101",
+    "name": "台北101",
+    "aliases": [
+      "101",
+      "Taipei 101",
+      "101購物中心",
+      "精品",
+      "百貨"
+    ],
+    "categories": [
+      "百貨"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "台北 101 購物中心歸類為百貨通路，購買高單價精品可搭配無上限或高上限之百貨卡。"
+  },
+  {
+    "id": "eslite",
+    "name": "誠品生活",
+    "aliases": [
+      "誠品",
+      "誠品書店",
+      "誠品線上",
+      "eslite",
+      "書店",
+      "百貨"
+    ],
+    "categories": [
+      "百貨"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "全支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "誠品生活實體商場與誠品書店支援多數銀行一般消費及百貨通路加碼，誠品線上則計為網購類別。",
+    "locationRestrictionNote": "誠品生活獨立館與誠品書店通常認列誠品/百貨或書店類別；但設於大型百貨或醫院/車站商場內之誠品小櫃位，請款名稱可能依所在商場計算。"
+  },
+  {
+    "id": "watsons",
+    "name": "屈臣氏",
+    "aliases": [
+      "Watsons",
+      "小屈",
+      "藥妝",
+      "美妝"
+    ],
+    "categories": [
+      "藥妝"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付",
+      "icash Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "屈臣氏實體門市與官網支援眾多行動支付與藥妝加碼卡片，每週指定日亦常有額外銀行刷卡折扣。",
+    "locationRestrictionNote": "獨立街邊門市可正常認列藥妝通路回饋；若位於百貨公司、車站地下街或大賣場內之店中店/櫃位，請款名稱可能顯示為百貨或商場，刷卡前請確認是否依百貨通路計算。"
+  },
+  {
+    "id": "cosmed",
+    "name": "康是美",
+    "aliases": [
+      "COSMED",
+      "小康",
+      "藥妝",
+      "美妝"
+    ],
+    "categories": [
+      "藥妝"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "OPEN錢包",
+      "icash Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "康是美為統一集團藥妝通路，除一般藥妝加碼卡外，亦可使用 OPEN錢包 / icash Pay 參加統一集團指定加碼。",
+    "locationRestrictionNote": "獨立街邊門市可正常認列藥妝通路回饋；若位於百貨公司、車站地下街或大賣場內之店中店/櫃位，請款名稱可能顯示為百貨或商場，刷卡前請確認是否依百貨通路計算。"
+  },
+  {
+    "id": "poya",
+    "name": "寶雅",
+    "aliases": [
+      "POYA",
+      "寶家",
+      "POYA Buy",
+      "藥妝",
+      "生活百貨"
+    ],
+    "categories": [
+      "藥妝"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "全支付",
+      "台灣 Pay",
+      "悠遊付",
+      "icash Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "寶雅支援極為完整的感應與掃碼行動支付，亦可適用多數信用卡藥妝與生活居家加碼方案。",
+    "locationRestrictionNote": "獨立街邊門市可正常認列藥妝通路回饋；若位於百貨公司、車站地下街或大賣場內之店中店/櫃位，請款名稱可能顯示為百貨或商場，刷卡前請確認是否依百貨通路計算。"
+  },
+  {
+    "id": "ikea",
+    "name": "IKEA",
+    "aliases": [
+      "宜家家居",
+      "IKEA餐廳",
+      "家具",
+      "居家"
+    ],
+    "categories": [
+      "超市量販",
+      "一般消費"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "IKEA 家具與線上購物多計為一般消費或居家通路加碼（部分信用卡將 IKEA 歸類於家居/量販）。"
+  },
+  {
+    "id": "tlw",
+    "name": "特力屋",
+    "aliases": [
+      "B&Q",
+      "HOLA",
+      "特力集團",
+      "修繕",
+      "居家"
+    ],
+    "categories": [
+      "超市量販",
+      "一般消費"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "特力屋支援多數實體刷卡與行動支付，可依一般消費或居家生活通路指定卡選卡。"
+  },
+  {
+    "id": "muji",
+    "name": "無印良品",
+    "aliases": [
+      "MUJI",
+      "生活雜貨",
+      "居家",
+      "服飾"
+    ],
+    "categories": [
+      "百貨",
+      "一般消費"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "無印良品多數門市設於百貨商場或大潤發/全聯體系內，請款分類通常與所在商場連動（百貨櫃位依百貨算）。",
+    "locationRestrictionNote": "此品牌大量門市設於百貨公司、購物中心或量販商場內；設櫃分店帳單請款常直接歸類為所在百貨/賣場（例如新光三越、遠百、家樂福），獨立路面店或官網才會直接顯示品牌本身請款。"
+  },
+  {
+    "id": "uniqlo",
+    "name": "UNIQLO",
+    "aliases": [
+      "UQ",
+      "優衣庫",
+      "服飾",
+      "快時尚"
+    ],
+    "categories": [
+      "百貨",
+      "一般消費"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "UNIQLO 百貨門市通常認列百貨通路，路面店與官網則分別歸類為一般服飾消費與網購。",
+    "locationRestrictionNote": "此品牌大量門市設於百貨公司、購物中心或量販商場內；設櫃分店帳單請款常直接歸類為所在百貨/賣場（例如新光三越、遠百、家樂福），獨立路面店或官網才會直接顯示品牌本身請款。"
+  },
+  {
+    "id": "gu",
+    "name": "GU",
+    "aliases": [
+      "極優",
+      "服飾",
+      "快時尚"
+    ],
+    "categories": [
+      "百貨",
+      "一般消費"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "GU 多位於百貨商場內，可享百貨加碼或行動支付回饋。",
+    "locationRestrictionNote": "此品牌大量門市設於百貨公司、購物中心或量販商場內；設櫃分店帳單請款常直接歸類為所在百貨/賣場（例如新光三越、遠百、家樂福），獨立路面店或官網才會直接顯示品牌本身請款。"
+  },
+  {
+    "id": "net",
+    "name": "NET",
+    "aliases": [
+      "主富服裝",
+      "服飾",
+      "平價服飾"
+    ],
+    "categories": [
+      "一般消費"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "NET 獨立街邊門市多計為一般消費，支援感應刷卡與 LINE Pay / 街口支付等行動支付。",
+    "locationRestrictionNote": "NET 獨立街邊門市多計入一般消費；若為百貨公司、購物中心或捷運商場內專櫃，請款類別可能跟著商場計算。"
+  },
+  {
+    "id": "decathlon",
+    "name": "迪卡儂",
+    "aliases": [
+      "DECATHLON",
+      "運動用品",
+      "戶外用品",
+      "露營"
+    ],
+    "categories": [
+      "一般消費"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "迪卡儂門市與官網多計為一般消費或運動休閒類別，支援 Apple Pay 與常見掃碼支付。",
+    "locationRestrictionNote": "迪卡儂獨立大型賣場多計為運動休閒或一般消費；若位於購物中心或量販賣場樓層內，部分分店請款可能歸屬該商場。"
+  },
+  {
+    "id": "donki",
+    "name": "唐吉訶德 (DON DON DONKI)",
+    "aliases": [
+      "唐吉訶德",
+      "DONKI",
+      "驚安殿堂",
+      "西門唐吉",
+      "忠孝新生唐吉"
+    ],
+    "categories": [
+      "百貨",
+      "超市量販"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "台灣唐吉訶德分店屬國內零售賣場，支援多種行動支付與一般消費回饋（注意與「日本唐吉訶德」之海外回饋區別）。",
+    "locationRestrictionNote": "台灣唐吉訶德部分分店位於百貨或商場大樓內（如南港 CITYLINK、高雄大立等），店內獨立收單多數認列唐吉訶德，但少數商場統收櫃位可能歸屬該百貨。"
+  },
+  {
+    "id": "daiso",
+    "name": "大創 DAISO",
+    "aliases": [
+      "大創",
+      "DAISO",
+      "49元商店",
+      "生活雜貨"
+    ],
+    "categories": [
+      "超市量販",
+      "百貨"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "大創百貨門市部分位於百貨內、部分為獨立店面，支援感應與主流行動支付。",
+    "locationRestrictionNote": "此品牌大量門市設於百貨公司、購物中心或量販商場內；設櫃分店帳單請款常直接歸類為所在百貨/賣場（例如新光三越、遠百、家樂福），獨立路面店或官網才會直接顯示品牌本身請款。"
+  },
+  {
+    "id": "booking_movie",
+    "name": "威秀 / 國賓 / 秀泰影城",
+    "aliases": [
+      "威秀影城",
+      "國賓影城",
+      "秀泰影城",
+      "電影院",
+      "看電影",
+      "買電影票"
+    ],
+    "categories": [
+      "一般消費"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "影城買票多屬一般消費或娛樂影城優惠，指定信用卡常提供平日買一送一或 6 折優惠。",
+    "locationRestrictionNote": "多數連鎖影城設於百貨或購物中心內（如百貨內威秀/秀泰影城），現場或部分商場連動收單可能被歸為百貨而非單純影城通路，建議確認帳單請款類別。"
+  },
+  {
+    "id": "apple_store",
+    "name": "Apple 官網 / 直營店",
+    "aliases": [
+      "Apple",
+      "Apple Store",
+      "iPhone",
+      "Mac",
+      "iPad",
+      "蘋果官網",
+      "蘋果直營店",
+      "101蘋果",
+      "A13蘋果"
+    ],
+    "categories": [
+      "3C家電",
+      "網購"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "Apple 官網多計為網購／指定 3C 通路（注意部分銀行將「分期 0 利率」排除現金回饋，單筆金額大時需留意回饋上限）。",
+    "locationRestrictionNote": "Apple 直營店（如台北101店）位於商場內但通常由 Apple 獨立收單；Apple 官網屬線上網購，各卡針對「實體直營店」與「官網」認列可能不同。"
+  },
+  {
+    "id": "elifemall",
+    "name": "全國電子",
+    "aliases": [
+      "全國電子",
+      "Digital City",
+      "家電",
+      "3C"
+    ],
+    "categories": [
+      "3C家電"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "全國電子屬 3C 家電通路，可搭配 3C 加碼卡或銀行分期滿額活動。"
+  },
+  {
+    "id": "tk3c",
+    "name": "燦坤",
+    "aliases": [
+      "燦坤3C",
+      "TK3C",
+      "家電",
+      "3C"
+    ],
+    "categories": [
+      "3C家電"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "燦坤 3C 門市與線上購物可累計一般消費或 3C 家電加碼回饋，留意分期交易規則。"
+  },
+  {
+    "id": "pchome_3c",
+    "name": "PChome / 3C",
+    "aliases": [
+      "PChome 3C",
+      "順發3C",
+      "良興",
+      "原價屋",
+      "3C賣場",
+      "電腦組裝"
+    ],
+    "categories": [
+      "3C家電",
+      "網購"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay",
+      "悠遊付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "線上 3C 與電腦零組件賣場多數計為網購或 3C 家電通路，大額購買建議確認單月回饋上限。"
+  },
+  {
+    "id": "netflix",
+    "name": "Netflix",
+    "aliases": [
+      "網飛",
+      "追劇",
+      "串流影音",
+      "訂閱"
+    ],
+    "categories": [
+      "影音訂閱"
+    ],
+    "supportedPayments": [
+      "線上刷卡"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "Netflix 屬境外請款數位訂閱，直接刷卡會產生 1.5% 國外交易手續費，建議使用影音訂閱高回饋卡賺取淨回饋。"
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "aliases": [
+      "音樂串流",
+      "聽歌",
+      "訂閱"
+    ],
+    "categories": [
+      "影音訂閱"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "LINE Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "Spotify 屬境外數位訂閱扣款，通常有 1.5% 國外交易手續費，建議綁定影音串流或網購加碼卡。"
+  },
+  {
+    "id": "youtube_premium",
+    "name": "YouTube Premium",
+    "aliases": [
+      "YT",
+      "YouTube",
+      "YouTube Music",
+      "影音訂閱"
+    ],
+    "categories": [
+      "影音訂閱"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "YouTube Premium 多屬境外數位服務扣款（透過 App Store 內購則看蘋果請款地），會有 1.5% 國外交易手續費，建議用網頁版綁定影音/網購高回饋卡。"
+  },
+  {
+    "id": "disney_plus",
+    "name": "Disney+",
+    "aliases": [
+      "Disney Plus",
+      "迪士尼",
+      "串流影音",
+      "訂閱"
+    ],
+    "categories": [
+      "影音訂閱"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "Disney+ 屬境外數位訂閱服務，會計收 1.5% 國外交易手續費，搭配數位影音訂閱加碼卡最划算。"
+  },
+  {
+    "id": "app_store_google_play",
+    "name": "App Store / Google Play",
+    "aliases": [
+      "App Store",
+      "Google Play",
+      "Apple課金",
+      "手遊課金",
+      "內購",
+      "iCloud",
+      "Google One"
+    ],
+    "categories": [
+      "影音訂閱",
+      "網購"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "App Store 與 Google Play 屬境外交易（通常收 1.5% 海外手續費），若使用具「數位/網購/影音」加碼的信用卡可大幅放大回饋。"
+  },
+  {
+    "id": "steam_gaming",
+    "name": "Steam / PlayStation / Nintendo 遊戲平台",
+    "aliases": [
+      "Steam",
+      "PSN",
+      "PlayStation Store",
+      "Nintendo eShop",
+      "任天堂",
+      "遊戲買斷"
+    ],
+    "categories": [
+      "影音訂閱",
+      "網購",
+      "海外一般"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "遊戲數位平台多屬境外請款（含 1.5% 國外交易手續費），建議選擇高回饋海外或網購/數位娛樂卡。"
+  },
+  {
+    "id": "japan_in_store",
+    "name": "日本實體消費",
+    "aliases": [
+      "日本",
+      "日本旅遊",
+      "日本刷卡",
+      "東京",
+      "大阪",
+      "京都",
+      "沖繩",
+      "福岡",
+      "北海道",
+      "PayPay",
+      "日幣"
+    ],
+    "categories": [
+      "日本旅遊",
+      "海外一般"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "QUICPay",
+      "全支付",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "日本刷卡有 1.5% 國外交易手續費；除了使用高回饋旅日神卡或 Apple Pay 綁定 JCB QUICPay 外，亦可在日本 PayPay 合作店家以「全支付 / 街口支付 / 台灣 Pay」掃碼免收 1.5% 手續費並疊加優惠。"
+  },
+  {
+    "id": "japan_konbini",
+    "name": "日本超商 (7-11/Lawson/FamilyMart)",
+    "aliases": [
+      "日本超商",
+      "日本7-11",
+      "日本7-ELEVEN",
+      "Lawson",
+      "羅森",
+      "日本全家",
+      "FamilyMart JP",
+      "日本便利商店",
+      "日本旅遊"
+    ],
+    "categories": [
+      "日本旅遊",
+      "海外一般"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "QUICPay",
+      "全支付",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "與台灣超商不同！日本 7-11、Lawson、FamilyMart 等超商消費屬於「日本海外消費」，一般均可正常獲得海外與日本旅遊信用卡回饋。"
+  },
+  {
+    "id": "japan_drugstore_electronics",
+    "name": "日本藥妝/電器 (Bic Camera/松本清/唐吉訶德)",
+    "aliases": [
+      "日本藥妝",
+      "日本電器",
+      "Bic Camera",
+      "Yodobashi",
+      "愛電王",
+      "松本清",
+      "大國藥妝",
+      "SUGI",
+      "日本唐吉訶德",
+      "免稅",
+      "日本旅遊"
+    ],
+    "categories": [
+      "日本旅遊",
+      "海外一般"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "QUICPay",
+      "全支付",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "日本藥妝與電器連鎖店常可疊加「免稅 10% + 優惠券 + 旅日信用卡高回饋」，部分指定信用卡還另有 Bic Camera / 松本清專屬加碼。"
+  },
+  {
+    "id": "korea_in_store",
+    "name": "韓國實體消費",
+    "aliases": [
+      "韓國",
+      "韓國旅遊",
+      "首爾",
+      "釜山",
+      "濟州島",
+      "Olive Young",
+      "韓元",
+      "ZeroPay"
+    ],
+    "categories": [
+      "韓國旅遊",
+      "海外一般"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "全支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "韓國實體刷卡收 1.5% 國外交易手續費，建議搭配旅韓/日韓加碼卡；部分支援 ZeroPay / 韓國特約商家亦可使用全支付或台灣 Pay 掃碼享免手續費回饋。"
+  },
+  {
+    "id": "global_overseas",
+    "name": "歐美 / 全球海外消費",
+    "aliases": [
+      "歐美",
+      "歐洲",
+      "美國",
+      "英國",
+      "澳洲",
+      "泰國",
+      "新加坡",
+      "海外刷卡",
+      "外幣消費",
+      "出國旅遊"
+    ],
+    "categories": [
+      "海外一般"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "全球海外實體與外幣刷卡有 1.5% 國外交易手續費（歐盟／歐洲實體消費部分銀行規則另有限制，刷卡前請確認該卡是否排除歐盟實體消費）；結帳務必選擇當地貨幣以避開 DCC 匯差。"
+  },
+  {
+    "id": "ota_hotels",
+    "name": "訂房網 (Agoda / Booking.com)",
+    "aliases": [
+      "Agoda",
+      "Booking.com",
+      "Booking",
+      "Hotels.com",
+      "Expedia",
+      "Trip.com",
+      "Airbnb",
+      "訂房",
+      "住宿",
+      "飯店"
+    ],
+    "categories": [
+      "海外一般",
+      "網購"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "Agoda、Booking.com 等多為境外請款平台，選刷台幣仍可能收取 1.5% 國外交易手續費，建議搭配旅遊/訂房加碼卡及銀行專屬訂房折扣碼。"
+  },
+  {
+    "id": "klook_kkday",
+    "name": "Klook / KKday",
+    "aliases": [
+      "Klook",
+      "客路",
+      "KKday",
+      "行程票券",
+      "一日遊",
+      "門票",
+      "旅遊體驗"
+    ],
+    "categories": [
+      "海外一般",
+      "網購"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "KKday 為台灣登記公司多屬國內網購請款，Klook 多為境外請款（可能產生 1.5% 國外交易手續費，使用 LINE Pay / 街口支付可減少部分變數），兩者皆常列入旅遊與網購指定加碼。"
+  },
+  {
+    "id": "airlines",
+    "name": "航空機票 (長榮/華航/星宇/虎航)",
+    "aliases": [
+      "長榮航空",
+      "中華航空",
+      "華航",
+      "星宇航空",
+      "台灣虎航",
+      "虎航",
+      "國泰航空",
+      "酷航",
+      "樂桃",
+      "機票",
+      "買機票"
+    ],
+    "categories": [
+      "交通",
+      "海外一般"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "Apple Pay",
+      "LINE Pay"
+    ],
+    "excludedFromGeneralSpend": false,
+    "generalSpendNote": "航空公司官網購買機票依航司註冊地可能屬於國內或海外交易，建議搭配航空聯名卡或含「航空公司/旅遊」高上限回饋的信用卡（同時多附贈旅遊不便險與旅平險）。"
+  },
+  {
+    "id": "medical_hospital",
+    "name": "診所 / 醫院掛號費與醫療費",
+    "aliases": [
+      "醫院",
+      "診所",
+      "掛號費",
+      "醫療費",
+      "看醫生",
+      "醫美",
+      "牙醫",
+      "台大醫院",
+      "長庚",
+      "榮總",
+      "醫指付"
+    ],
+    "categories": [
+      "繳費"
+    ],
+    "supportedPayments": [
+      "實體刷卡",
+      "線上刷卡",
+      "Apple Pay",
+      "Google Pay",
+      "LINE Pay",
+      "街口支付",
+      "台灣 Pay"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "國內公立與多數大型醫院診所（透過聯合信用卡中心公務醫療繳費平台）皆被銀行排除在一般消費回饋外！僅極少數明確納入「醫療費」或特定行動支付繳費活動之卡片可拿回饋（自費醫美/獨立診所則視商店 MCC 而定）。"
+  },
+  {
+    "id": "insurance",
+    "name": "保險費",
+    "aliases": [
+      "保費",
+      "壽險",
+      "產險",
+      "車險",
+      "旅平險",
+      "儲蓄險",
+      "國泰人壽",
+      "富邦人壽",
+      "南山人壽"
+    ],
+    "categories": [
+      "保費"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "實體刷卡"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "多數銀行將國內保險費排除在一般消費高回饋之外，或僅給予 0.5%～1% 保費基本回饋，建議使用專屬「保費回饋卡」或利用分期 0 利率優惠。"
+  },
+  {
+    "id": "utilities_telecom",
+    "name": "水電瓦斯電信費",
+    "aliases": [
+      "水費",
+      "電費",
+      "台電",
+      "台灣電力",
+      "台北自來水",
+      "台水",
+      "瓦斯費",
+      "天然氣",
+      "電信費",
+      "中華電信",
+      "台灣大哥大",
+      "遠傳",
+      "繳費"
+    ],
+    "categories": [
+      "繳費"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "街口支付",
+      "全支付",
+      "台灣 Pay",
+      "悠遊付",
+      "icash Pay",
+      "FamiPay"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "水電瓦斯及電信帳單屬「公用事業代繳」，信用卡直接代扣幾乎無一般消費回饋；建議透過超商代收搭配 FamiPay / OPEN錢包，或使用街口支付、悠遊付、全支付、台灣 Pay 綁定有納入繳費回饋的特定卡片。"
+  },
+  {
+    "id": "taxes",
+    "name": "稅款",
+    "aliases": [
+      "繳稅",
+      "綜所稅",
+      "所得稅",
+      "房屋稅",
+      "地價稅",
+      "牌照稅",
+      "燃料費",
+      "汽燃費",
+      "罰單",
+      "規費"
+    ],
+    "categories": [
+      "繳費"
+    ],
+    "supportedPayments": [
+      "線上刷卡",
+      "台灣 Pay",
+      "悠遊付",
+      "icash Pay",
+      "全支付"
+    ],
+    "excludedFromGeneralSpend": true,
+    "generalSpendNote": "各項政府稅款（綜所稅、房屋稅、地價稅、牌照稅）與罰鍰一律不計入一般消費回饋，僅能參加銀行報稅季限時登錄活動，或使用台灣 Pay / 悠遊付 / 特定繳稅神卡。"
+  }
+]

@@ -1,0 +1,416 @@
+import { useEffect, useMemo, useState } from 'react';
+import { BookOpen, CreditCard, RefreshCw, Search, Wallet } from 'lucide-react';
+import rawMerchants from './data/merchants.json';
+import rawCardsDetail from './data/cards_2027.json';
+import rawTop50 from './data/top50_cards.json';
+import type { CardDetail, Merchant } from './types/creditCard';
+import { normalizeTop50Cards } from './utils/dataLoaders';
+import { summarizeCardsExpiry } from './utils/expiry';
+import {
+  DEFAULT_REMOTE_CARDS_URL,
+  fetchAndCacheRemoteCards,
+  importCardsJsonFile,
+  loadEffectiveCards,
+  resetToBuiltinCards,
+  saveSyncMeta,
+  type DataSyncMeta,
+} from './utils/dataSync';
+import { FinderTab } from './components/FinderTab';
+import { WalletTab } from './components/WalletTab';
+import { DirectoryTab } from './components/DirectoryTab';
+import { CardDetailModal } from './components/CardDetailModal';
+import { DataSyncModal } from './components/DataSyncModal';
+
+type AppTab = 'finder' | 'wallet' | 'directory';
+
+const STORAGE_KEY = 'my_credit_cards_2027';
+const CUSTOM_MERCHANTS_STORAGE_KEY = 'custom_merchants_2027';
+
+const PREFERRED_STARTER_IDS = [
+  'cathay-cube',
+  'taishin-richart',
+  'esun-unicard',
+  'sinopac-dawho',
+  'ubot-jiho',
+  'cathay_cube',
+  'esun_unicard',
+  'taishin_gogo',
+  'sinopac_daway',
+  'fubon_j',
+  'taishin_solar_rose',
+  'ctbc_line_pay',
+  'hsbc_live_plus',
+];
+
+function loadSavedWalletIds(): string[] {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return parsed.filter((id): id is string => typeof id === 'string');
+    }
+    return [];
+  } catch {
+    return [];
+  }
+}
+
+function loadCustomMerchants(): Merchant[] {
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_MERCHANTS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(
+        (m): m is Merchant =>
+          Boolean(m) &&
+          typeof m === 'object' &&
+          typeof (m as Merchant).id === 'string' &&
+          typeof (m as Merchant).name === 'string' &&
+          Array.isArray((m as Merchant).categories) &&
+          Array.isArray((m as Merchant).supportedPayments),
+      )
+      .map((m) => ({
+        ...m,
+        aliases: Array.isArray(m.aliases) ? m.aliases : [],
+        excludedFromGeneralSpend: Boolean(m.excludedFromGeneralSpend),
+        generalSpendNote: typeof m.generalSpendNote === 'string' ? m.generalSpendNote : '',
+        locationRestrictionNote:
+          typeof m.locationRestrictionNote === 'string' && m.locationRestrictionNote.trim()
+            ? m.locationRestrictionNote.trim()
+            : undefined,
+        isCustom: true,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+export function App() {
+  const [activeTab, setActiveTab] = useState<AppTab>('finder');
+  const [myCardIds, setMyCardIds] = useState<string[]>(loadSavedWalletIds);
+  const [customMerchants, setCustomMerchants] = useState<Merchant[]>(loadCustomMerchants);
+  const [selectedCardModal, setSelectedCardModal] = useState<CardDetail | null>(null);
+
+  const initialData = useMemo(() => loadEffectiveCards(rawCardsDetail), []);
+  const [cards, setCards] = useState<CardDetail[]>(initialData.cards);
+  const [syncMeta, setSyncMeta] = useState<DataSyncMeta>(initialData.meta);
+  const [syncModalOpen, setSyncModalOpen] = useState<boolean>(false);
+  const [isSyncing, setIsSyncing] = useState<boolean>(false);
+  const [syncFeedback, setSyncFeedback] = useState<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
+
+  const builtInMerchants = useMemo(() => rawMerchants as Merchant[], []);
+  const allMerchants = useMemo(
+    () => [...customMerchants, ...builtInMerchants],
+    [customMerchants, builtInMerchants],
+  );
+  const top50Cards = useMemo(() => normalizeTop50Cards(rawTop50), []);
+  const expirySummary = useMemo(() => summarizeCardsExpiry(cards), [cards]);
+
+  const validCardIdSet = useMemo(() => new Set(cards.map((c) => c.id)), [cards]);
+
+  const validMyCardIds = useMemo(
+    () => myCardIds.filter((id) => validCardIdSet.has(id)),
+    [myCardIds, validCardIdSet],
+  );
+
+  // Startup auto-check when enabled and remoteUrl is configured
+  useEffect(() => {
+    if (!initialData.meta.autoCheckOnStartup || !initialData.meta.remoteUrl.trim()) {
+      return;
+    }
+
+    let cancelled = false;
+    fetchAndCacheRemoteCards(initialData.meta.remoteUrl, initialData.meta).then((result) => {
+      if (cancelled) return;
+      setSyncMeta(result.meta);
+      if (result.ok) {
+        setCards(result.cards);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialData.meta]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(myCardIds));
+    } catch {
+      // Ignore storage quota / private mode failures
+    }
+  }, [myCardIds]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        CUSTOM_MERCHANTS_STORAGE_KEY,
+        JSON.stringify(customMerchants),
+      );
+    } catch {
+      // Ignore storage quota / private mode failures
+    }
+  }, [customMerchants]);
+
+  const handleToggleOwned = (cardId: string) => {
+    setMyCardIds((prev) =>
+      prev.includes(cardId) ? prev.filter((id) => id !== cardId) : [...prev, cardId],
+    );
+  };
+
+  const handleClearWallet = () => {
+    setMyCardIds([]);
+  };
+
+  const handleApplyStarterPack = () => {
+    const availableIds = new Set(cards.map((c) => c.id));
+    const picked: string[] = [];
+
+    for (const id of PREFERRED_STARTER_IDS) {
+      if (availableIds.has(id) && picked.length < 5) {
+        picked.push(id);
+      }
+    }
+
+    if (picked.length < Math.min(4, cards.length)) {
+      for (const card of cards) {
+        if (!picked.includes(card.id) && picked.length < Math.min(5, cards.length)) {
+          picked.push(card.id);
+        }
+      }
+    }
+
+    setMyCardIds((prev) => Array.from(new Set([...prev, ...picked])));
+  };
+
+  const handleAddCustomMerchant = (merchant: Merchant) => {
+    setCustomMerchants((prev) => [merchant, ...prev]);
+  };
+
+  const handleDeleteCustomMerchant = (merchantId: string) => {
+    setCustomMerchants((prev) => prev.filter((m) => m.id !== merchantId));
+  };
+
+  const handleSaveSyncSettings = (remoteUrl: string, autoCheckOnStartup: boolean) => {
+    const nextMeta: DataSyncMeta = {
+      ...syncMeta,
+      remoteUrl: remoteUrl.trim() || DEFAULT_REMOTE_CARDS_URL,
+      autoCheckOnStartup,
+    };
+    setSyncMeta(nextMeta);
+    saveSyncMeta(nextMeta);
+    setSyncFeedback({ type: 'success', text: '已儲存遠端更新設定。' });
+  };
+
+  const handleCheckRemoteNow = async (remoteUrl: string, autoCheckOnStartup: boolean) => {
+    setIsSyncing(true);
+    setSyncFeedback(null);
+    const updatedBaseMeta: DataSyncMeta = {
+      ...syncMeta,
+      remoteUrl: remoteUrl.trim() || DEFAULT_REMOTE_CARDS_URL,
+      autoCheckOnStartup,
+    };
+    const result = await fetchAndCacheRemoteCards(updatedBaseMeta.remoteUrl, updatedBaseMeta);
+    setIsSyncing(false);
+    setSyncMeta(result.meta);
+    if (result.ok) {
+      setCards(result.cards);
+      setSyncFeedback({ type: 'success', text: result.message });
+    } else {
+      setSyncFeedback({ type: 'error', text: result.error });
+    }
+  };
+
+  const handleImportFile = async (file: File) => {
+    setIsSyncing(true);
+    setSyncFeedback(null);
+    const result = await importCardsJsonFile(file, syncMeta);
+    setIsSyncing(false);
+    setSyncMeta(result.meta);
+    if (result.ok) {
+      setCards(result.cards);
+      setSyncFeedback({ type: 'success', text: result.message });
+    } else {
+      setSyncFeedback({ type: 'error', text: result.error });
+    }
+  };
+
+  const handleResetBuiltin = () => {
+    const restored = resetToBuiltinCards(rawCardsDetail, syncMeta);
+    setCards(restored.cards);
+    setSyncMeta(restored.meta);
+    setSyncFeedback({
+      type: 'success',
+      text: `已還原為網站內建版本（共 ${restored.cards.length} 張卡片）。`,
+    });
+  };
+
+  const syncStatusDotClass =
+    expirySummary.expiredCount > 0
+      ? 'dot-expired'
+      : expirySummary.expiringSoonCount > 0
+        ? 'dot-soon'
+        : syncMeta.sourceType !== 'builtin'
+          ? 'dot-synced'
+          : 'dot-builtin';
+
+  return (
+    <div className="app-shell">
+      <header className="top-nav">
+        <div className="top-nav-inner">
+          <div className="brand-block">
+            <div className="brand-logo" aria-hidden="true">
+              <CreditCard size={20} />
+            </div>
+            <div>
+              <div className="brand-title">2027 台灣刷卡攻略</div>
+              <div className="brand-subtitle">消費地點回饋試算・白話規則圖鑑</div>
+            </div>
+          </div>
+
+          <div className="top-nav-controls">
+            <nav className="nav-tabs" aria-label="主要功能頁籤">
+              <button
+                type="button"
+                className={`nav-tab ${activeTab === 'finder' ? 'active' : ''}`}
+                onClick={() => setActiveTab('finder')}
+              >
+                <Search size={16} />
+                <span>消費地點找神卡</span>
+              </button>
+
+              <button
+                type="button"
+                className={`nav-tab ${activeTab === 'wallet' ? 'active' : ''}`}
+                onClick={() => setActiveTab('wallet')}
+              >
+                <Wallet size={16} />
+                <span>我的卡包</span>
+                <span className="nav-badge">{validMyCardIds.length}</span>
+              </button>
+
+              <button
+                type="button"
+                className={`nav-tab ${activeTab === 'directory' ? 'active' : ''}`}
+                onClick={() => setActiveTab('directory')}
+              >
+                <BookOpen size={16} />
+                <span>卡片規則圖鑑</span>
+              </button>
+            </nav>
+
+            <button
+              type="button"
+              className="top-sync-btn"
+              onClick={() => {
+                setSyncFeedback(null);
+                setSyncModalOpen(true);
+              }}
+              title="查看資料效期與遠端／檔案更新"
+            >
+              <span className={`sync-status-dot ${syncStatusDotClass}`} aria-hidden="true" />
+              <RefreshCw size={15} className={isSyncing ? 'spin-icon' : ''} />
+              <span>資料更新</span>
+              {expirySummary.expiredCount > 0 && (
+                <span className="sync-expired-pill">{expirySummary.expiredCount}</span>
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="main-container">
+        {activeTab === 'finder' && (
+          <FinderTab
+            merchants={allMerchants}
+            customMerchants={customMerchants}
+            cards={cards}
+            myCardIds={validMyCardIds}
+            expiredCount={expirySummary.expiredCount}
+            onToggleOwned={handleToggleOwned}
+            onSelectCardDetail={setSelectedCardModal}
+            onGoToWallet={() => setActiveTab('wallet')}
+            onApplyStarterPack={handleApplyStarterPack}
+            onAddCustomMerchant={handleAddCustomMerchant}
+            onDeleteCustomMerchant={handleDeleteCustomMerchant}
+            onOpenDataSync={() => {
+              setSyncFeedback(null);
+              setSyncModalOpen(true);
+            }}
+          />
+        )}
+
+        {activeTab === 'wallet' && (
+          <WalletTab
+            cards={cards}
+            myCardIds={validMyCardIds}
+            onToggleOwned={handleToggleOwned}
+            onClearAll={handleClearWallet}
+            onApplyStarterPack={handleApplyStarterPack}
+            onSelectCardDetail={setSelectedCardModal}
+          />
+        )}
+
+        {activeTab === 'directory' && (
+          <DirectoryTab
+            cards={cards}
+            top50Cards={top50Cards}
+            myCardIds={validMyCardIds}
+            expiredCount={expirySummary.expiredCount}
+            onToggleOwned={handleToggleOwned}
+            onSelectCardDetail={setSelectedCardModal}
+            onOpenDataSync={() => {
+              setSyncFeedback(null);
+              setSyncModalOpen(true);
+            }}
+          />
+        )}
+      </main>
+
+      <footer className="app-footer">
+        <div className="footer-inner">
+          <span>
+            2027 台灣刷卡攻略｜已收錄 {builtInMerchants.length} 筆精選消費地點
+            {customMerchants.length > 0 ? `＋ ${customMerchants.length} 筆自訂地點` : ''}
+            、{cards.length} 張詳細規則卡片
+            {top50Cards.length > 0 ? `（含 Top ${top50Cards.length} 排行）` : ''}
+          </span>
+          <span className="footer-note">
+            回饋率、上限與排除項目以各發卡銀行 2027 最新官方公告為準；「暫列 2026H2」卡片將於銀行公告後更新。
+          </span>
+        </div>
+      </footer>
+
+      <CardDetailModal
+        card={selectedCardModal}
+        isOwned={
+          selectedCardModal ? validMyCardIds.includes(selectedCardModal.id) : false
+        }
+        onToggleOwned={handleToggleOwned}
+        onClose={() => setSelectedCardModal(null)}
+      />
+
+      {syncModalOpen && (
+        <DataSyncModal
+          meta={syncMeta}
+          expirySummary={expirySummary}
+          isSyncing={isSyncing}
+          feedbackMessage={syncFeedback}
+          onClose={() => setSyncModalOpen(false)}
+          onSaveSettings={handleSaveSyncSettings}
+          onCheckRemoteNow={handleCheckRemoteNow}
+          onImportFile={handleImportFile}
+          onResetBuiltin={handleResetBuiltin}
+        />
+      )}
+    </div>
+  );
+}
+
+export default App;
