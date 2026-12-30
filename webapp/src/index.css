@@ -1337,6 +1337,7 @@ select {
   width: 100%;
   max-width: 860px;
   max-height: 90vh;
+  max-height: 90dvh;
   background: var(--surface);
   border-radius: 20px;
   box-shadow: var(--shadow-lg);
@@ -1427,7 +1428,11 @@ select {
 
 .modal-body {
   padding: 20px 24px 28px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -3833,11 +3838,25 @@ select {
     align-items: flex-end;
   }
 
-  .modal-card {
+  .modal-panel {
     width: 100%;
-    max-height: 92vh;
+    max-height: 88vh;
+    max-height: 88dvh;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
+  }
+
+  .modal-header {
+    padding: 14px 16px 12px;
+    flex-shrink: 0;
+  }
+
+  .modal-title {
+    font-size: 1.15rem;
+  }
+
+  .modal-body {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
   }
 
   .app-footer {

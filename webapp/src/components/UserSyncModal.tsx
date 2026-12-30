@@ -100,7 +100,7 @@ export function UserSyncModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-card sync-modal">
+      <div className="modal-panel sync-modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <div>
             <h2 id="user-sync-title" className="modal-title">
