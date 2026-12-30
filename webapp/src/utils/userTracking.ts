@@ -4,7 +4,10 @@ import type {
   CardRegistrationItem,
   CardTierOption,
   CardTierRulePatch,
+  MatchedRuleOption,
+  Merchant,
   RegistrationCheckMap,
+  RewardKind,
   SpendLedgerEntry,
   TransitCardType,
   UserCardSetting,
@@ -223,4 +226,84 @@ export function matchesTierPatch(
     return true;
   }
   return false;
+}
+
+export function classifyRewardKind(card: CardDetail): {
+  kind: RewardKind;
+  shortLabel: string;
+  badgeText: string;
+} {
+  const typeText = card.rewardType || '';
+  const noteText = card.rewardTypeNote || '';
+  if (/蝦幣|好多金|OPENPOINT|街口幣|mo幣|哩程|旅遊積分|紅利點數|歸零/i.test(typeText)) {
+    return {
+      kind: 'restricted',
+      shortLabel: '限通路/限期點數',
+      badgeText: '🎫 限通路/點數',
+    };
+  }
+  if (/現金回饋/.test(typeText)) {
+    if (/未折抵完畢.*歸零|限折抵次期/.test(noteText)) {
+      return {
+        kind: 'restricted',
+        shortLabel: '限次期折抵(會歸零)',
+        badgeText: '🎫 次期折抵(會歸零)',
+      };
+    }
+    return {
+      kind: 'cash',
+      shortLabel: '現金折帳單',
+      badgeText: '💵 現金',
+    };
+  }
+  return {
+    kind: 'flexible_points',
+    shortLabel: '通用點數',
+    badgeText: '⭐ 通用點數',
+  };
+}
+
+export function buildAntiPitfallOneLiner(
+  card: CardDetail,
+  bestRule: MatchedRuleOption | null,
+  merchant?: Merchant | null,
+): string | null {
+  if (
+    merchant?.locationRestrictionNote &&
+    (!bestRule || bestRule.recommendedPayments.some((pm) => pm === '實體刷卡' || pm === 'Apple Pay' || pm === 'Google Pay' || pm === '悠遊卡'))
+  ) {
+    return '多數銀行只認獨立街邊店，百貨／賣場／車站內分店常拿不到加碼';
+  }
+
+  if (bestRule?.exclusions && bestRule.exclusions.length > 0) {
+    return `注意不適用：${bestRule.exclusions.slice(0, 2).join('、')}`;
+  }
+
+  if (bestRule?.cautionNote) {
+    return bestRule.cautionNote.replace(/。$/, '');
+  }
+
+  const pitfalls = card.pitfalls || [];
+  const priorityMatchers = [
+    /分期/,
+    /歐盟|歐洲/,
+    /第三方支付|LINE Pay|街口/,
+    /歸零|到期|效期/,
+    /超商|全聯|小額/,
+  ];
+
+  for (const regex of priorityMatchers) {
+    const found = pitfalls.find((p) => regex.test(p));
+    if (found) {
+      const cleaned = found.replace(/\*\*/g, '').split(/[；。]/)[0].trim();
+      return cleaned.length > 44 ? `${cleaned.slice(0, 42)}…` : cleaned;
+    }
+  }
+
+  if (pitfalls.length > 0) {
+    const first = pitfalls[0].replace(/\*\*/g, '').split(/[；。]/)[0].trim();
+    return first.length > 44 ? `${first.slice(0, 42)}…` : first;
+  }
+
+  return null;
 }

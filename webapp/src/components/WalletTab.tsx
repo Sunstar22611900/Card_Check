@@ -13,6 +13,7 @@ import {
   Plus,
   ReceiptText,
   Search,
+  Settings2,
   Share2,
   Sparkles,
   Trash2,
@@ -35,11 +36,14 @@ import {
   getRegistrationPeriodKey,
 } from '../utils/billingCycle';
 import {
+  classifyRewardKind,
   getCardNetworks,
   getCardPlanOptions,
   getCardTierOptions,
   getCardTransitOptions,
+  getEffectiveNetwork,
   getEffectiveTier,
+  getEffectiveTransitCard,
   getEligibleRegistrations,
   sumAllCycleSpendForCard,
 } from '../utils/userTracking';
@@ -59,7 +63,7 @@ interface WalletTabProps {
   onToggleRegCheck: (periodKey: string) => void;
   onDeleteSpendEntry: (entryId: string) => void;
   onClearCardCycleSpend: (cardId: string, cycleKey: string) => void;
-  onGoToPopular: () => void;
+  onGoToDirectory: () => void;
   onOpenUserSync: () => void;
 }
 
@@ -87,12 +91,13 @@ export function WalletTab({
   onToggleRegCheck,
   onDeleteSpendEntry,
   onClearCardCycleSpend,
-  onGoToPopular,
+  onGoToDirectory,
   onOpenUserSync,
 }: WalletTabProps) {
   const [selectedBank, setSelectedBank] = useState<string>('全部銀行');
   const [keyword, setKeyword] = useState<string>('');
-  const [remindersOpen, setRemindersOpen] = useState<boolean>(true);
+  const [remindersOpen, setRemindersOpen] = useState<boolean>(false);
+  const [expandedSettingsMap, setExpandedSettingsMap] = useState<Record<string, boolean>>({});
   const [showLedgerForCard, setShowLedgerForCard] = useState<Record<string, boolean>>({});
 
   const mySet = useMemo(() => new Set(myCardIds), [myCardIds]);
@@ -167,6 +172,10 @@ export function WalletTab({
     });
   }, [ownedCards, selectedBank, keyword]);
 
+  const toggleCardSettings = (cardId: string) => {
+    setExpandedSettingsMap((prev) => ({ ...prev, [cardId]: !prev[cardId] }));
+  };
+
   const toggleLedgerDrawer = (cardId: string) => {
     setShowLedgerForCard((prev) => ({ ...prev, [cardId]: !prev[cardId] }));
   };
@@ -180,7 +189,7 @@ export function WalletTab({
             我的卡包（{ownedCards.length} 張）
           </h1>
           <p className="tab-desc hide-on-mobile">
-            此處僅顯示你目前持有的信用卡，可設定卡別、交通卡聯名、回饋等級、目前切換方案、結帳日與跨裝置同步。
+            只顯示你已持有的卡片。點一下任一張卡片可展開設定卡別、方案、回饋條件與結帳日。
           </p>
         </div>
 
@@ -188,10 +197,10 @@ export function WalletTab({
           <button
             type="button"
             className="btn btn-primary"
-            onClick={onGoToPopular}
+            onClick={onGoToDirectory}
           >
             <Plus size={16} />
-            新增卡片
+            加新卡
           </button>
           <button
             type="button"
@@ -199,7 +208,7 @@ export function WalletTab({
             onClick={onOpenUserSync}
           >
             <Share2 size={16} />
-            跨裝置同步
+            同步備份
           </button>
           <button
             type="button"
@@ -218,17 +227,17 @@ export function WalletTab({
           <div className="empty-wallet-text">
             <strong>你的卡包目前還是空的</strong>
             <p>
-              前往「推薦熱門卡片」挑選你手上的信用卡，或一鍵帶入常見新手組，即可管理登錄提醒、等級條件與帳單結帳日！
+              點下方按鈕挑選你手上的卡片，或是直接帶入常見新手組，出門結帳就能秒查刷哪張！
             </p>
           </div>
           <div className="empty-wallet-actions">
             <button
               type="button"
               className="btn btn-primary"
-              onClick={onGoToPopular}
+              onClick={onGoToDirectory}
             >
               <Flame size={16} />
-              瀏覽推薦熱門卡片
+              去熱門圖鑑挑卡片
             </button>
             <button
               type="button"
@@ -244,7 +253,7 @@ export function WalletTab({
               onClick={onOpenUserSync}
             >
               <Share2 size={16} />
-              從其他瀏覽器還原資料
+              從其他瀏覽器同步資料
             </button>
           </div>
         </div>
@@ -260,14 +269,14 @@ export function WalletTab({
                 onClick={() => setRemindersOpen((prev) => !prev)}
               >
                 <div className="wallet-reminders-title">
-                  <BellRing size={18} />
-                  <h2>登錄與卡別設定提醒</h2>
+                  <BellRing size={17} />
+                  <h2>登錄與待設定提醒</h2>
                   {uncheckedRegCount > 0 ? (
                     <span className="reminder-badge-pending">
-                      {uncheckedRegCount} 項未登錄
+                      {uncheckedRegCount} 項待登錄
                     </span>
                   ) : ownedRegistrations.length > 0 ? (
-                    <span className="reminder-badge-done">已全數確認</span>
+                    <span className="reminder-badge-done">登錄已確認</span>
                   ) : null}
                   {missingBillingDayCards.length > 0 && (
                     <span className="reminder-badge-pending">
@@ -276,7 +285,7 @@ export function WalletTab({
                   )}
                   {missingVariantCards.length > 0 && (
                     <span className="reminder-badge-pending">
-                      {missingVariantCards.length} 張待選卡別/交通卡
+                      {missingVariantCards.length} 張待選卡別
                     </span>
                   )}
                 </div>
@@ -286,29 +295,25 @@ export function WalletTab({
               </button>
 
               {remindersOpen && (
-                <>
-                  <p className="wallet-reminders-sub hide-on-mobile">
-                    選定發卡組織、交通卡與回饋等級後，系統只會顯示真正適用你手上卡片的登錄項目與回饋率。
-                  </p>
-
+                <div className="wallet-reminders-body">
                   {missingVariantCards.length > 0 && (
                     <div className="billing-missing-alert">
-                      <Info size={17} />
+                      <Info size={16} />
                       <div>
-                        <strong>卡別／交通卡尚未指定：</strong>
+                        <strong>建議指定卡別：</strong>
                         {missingVariantCards.map((c) => `${c.bank}${c.name}`).join('、')}{' '}
-                        發行多種發卡組織或票證版本，請於下方選擇實際持有版本，即可精準過濾不適用優惠。
+                        有多種發卡組織或交通卡，點卡片下方「調整設定」選擇後就能精準篩掉不適用優惠。
                       </div>
                     </div>
                   )}
 
                   {missingBillingDayCards.length > 0 && (
                     <div className="billing-missing-alert">
-                      <CalendarClock size={17} />
+                      <CalendarClock size={16} />
                       <div>
-                        <strong>帳單週期結帳日尚未設定：</strong>
+                        <strong>結帳日尚未設定：</strong>
                         {missingBillingDayCards.map((c) => `${c.bank}${c.name}`).join('、')}{' '}
-                        以「帳單週期」計算上限，請於下方卡片選擇每月結帳日。
+                        是以每月結帳週期計算上限，點下方卡片可設定結帳日。
                       </div>
                     </div>
                   )}
@@ -338,7 +343,6 @@ export function WalletTab({
                             </div>
                             <div className="reg-timing-note">
                               ⏰ {item.timingNote}
-                              {item.requiredFor ? `（適用：${item.requiredFor}）` : ''}
                             </div>
                           </div>
                           {item.url && (
@@ -348,7 +352,6 @@ export function WalletTab({
                               rel="noopener noreferrer"
                               className="reg-ext-link"
                               onClick={(e) => e.stopPropagation()}
-                              title="前往銀行官網或活動頁"
                             >
                               官網
                               <ExternalLink size={12} />
@@ -358,12 +361,12 @@ export function WalletTab({
                       ))}
                     </div>
                   )}
-                </>
+                </div>
               )}
             </section>
           )}
 
-          {ownedCards.length > 2 && (
+          {ownedCards.length > 3 && (
             <div className="filter-bar">
               <div className="filter-input-wrap">
                 <Search size={17} className="filter-icon" />
@@ -397,7 +400,7 @@ export function WalletTab({
               卡包內沒有符合篩選條件的卡片，請調整銀行或搜尋關鍵字。
             </div>
           ) : (
-            <div className="wallet-grid">
+            <div className="wallet-compact-grid">
               {filteredOwnedCards.map((card) => {
                 const isConfirmed = card.status2027 === 'confirmed_2027';
                 const domesticBase = getBaseRateInfo(card.baseRates?.domestic);
@@ -409,7 +412,10 @@ export function WalletTab({
                 const transitOpts = getCardTransitOptions(card);
                 const planOptions = getCardPlanOptions(card);
                 const tierOptions = getCardTierOptions(card);
+                const effectiveNet = getEffectiveNetwork(card, userSetting);
+                const effectiveTransit = getEffectiveTransitCard(card, userSetting);
                 const effectiveTier = getEffectiveTier(card, userSetting);
+                const rewardMeta = classifyRewardKind(card);
                 const displayDomesticBase =
                   effectiveTier?.domesticBaseOverride ?? domesticBase.rate;
                 const cardLedgerEntries = spendLedger.filter(
@@ -420,13 +426,22 @@ export function WalletTab({
                   card.id,
                   cycleDesc.cycleKey,
                 );
+                const isExpanded = Boolean(expandedSettingsMap[card.id]);
                 const ledgerOpen = Boolean(showLedgerForCard[card.id]);
+                const uncheckedCardRegs = cardRegItems.filter(
+                  (r) => !regChecks[getRegistrationPeriodKey(card.id, r)],
+                ).length;
 
                 return (
-                  <div key={card.id} className="wallet-card wallet-card-selected">
-                    <div className="wallet-card-top">
+                  <div key={card.id} className="wallet-compact-card">
+                    <div className="wallet-compact-head">
                       <div className="wallet-card-badges">
                         <span className="bank-tag">{card.bank}</span>
+                        <span
+                          className={`reward-kind-pill kind-${rewardMeta.kind}`}
+                        >
+                          {rewardMeta.badgeText}
+                        </span>
                         <span
                           className={`status-pill-mini ${
                             isConfirmed ? 'status-confirmed' : 'status-pending'
@@ -434,13 +449,13 @@ export function WalletTab({
                         >
                           {isConfirmed ? (
                             <>
-                              <CheckCircle2 size={12} />
+                              <CheckCircle2 size={11} />
                               2027
                             </>
                           ) : (
                             <>
-                              <Clock size={12} />
-                              2026H2
+                              <Clock size={11} />
+                              待公告
                             </>
                           )}
                         </span>
@@ -453,288 +468,64 @@ export function WalletTab({
                         title="從我的卡包移除"
                       >
                         <Trash2 size={13} />
-                        移除
+                        移出
                       </button>
                     </div>
 
-                    <h3 className="wallet-card-name">{card.name}</h3>
-                    <p className="wallet-card-summary">{card.summary}</p>
-
-                    <div className="wallet-card-meta">
-                      <span>國內基本 {displayDomesticBase}%</span>
-                      <span>•</span>
-                      <span>{card.rewardType}</span>
+                    <div className="wallet-compact-title-row">
+                      <h3 className="wallet-compact-name">{card.name}</h3>
+                      <span className="wallet-compact-base">
+                        一般消費 {displayDomesticBase}%
+                      </span>
                     </div>
 
-                    <div className="wallet-card-tracker">
-                      {(tierOptions.length > 0 ||
-                        planOptions.length > 0 ||
-                        networks.length > 1 ||
-                        transitOpts.length > 1) && (
-                        <div className="variant-selectors-row">
-                          {tierOptions.length > 0 && (
-                            <label className="variant-select-label variant-plan-full">
-                              <span>{card.tierLabel || '回饋等級'}：</span>
-                              <select
-                                className="variant-select"
-                                value={effectiveTier?.name ?? ''}
-                                onChange={(e) =>
-                                  onUpdateCardSetting(card.id, {
-                                    selectedTier: e.target.value || undefined,
-                                  })
-                                }
-                                aria-label={`${card.name} ${card.tierLabel || '回饋等級'}`}
-                              >
-                                {tierOptions.map((tier) => (
-                                  <option key={tier.name} value={tier.name}>
-                                    {tier.label}
-                                  </option>
-                                ))}
-                              </select>
-                            </label>
-                          )}
+                    <p className="wallet-compact-summary">{card.summary}</p>
 
-                          {planOptions.length > 0 && (
-                            <label className="variant-select-label variant-plan-full">
-                              <span>目前方案：</span>
-                              <select
-                                className="variant-select"
-                                value={userSetting?.selectedPlan ?? ''}
-                                onChange={(e) =>
-                                  onUpdateCardSetting(card.id, {
-                                    selectedPlan: e.target.value || undefined,
-                                  })
-                                }
-                                aria-label={`${card.name} 目前切換方案`}
-                              >
-                                <option value="">自動推薦最佳方案</option>
-                                {planOptions.map((pl) => (
-                                  <option key={pl.name} value={pl.name}>
-                                    {pl.label || pl.name}
-                                  </option>
-                                ))}
-                              </select>
-                            </label>
-                          )}
-
-                          {networks.length > 1 && (
-                            <label className="variant-select-label">
-                              <span>發卡組織：</span>
-                              <select
-                                className="variant-select"
-                                value={userSetting?.selectedNetwork ?? ''}
-                                onChange={(e) =>
-                                  onUpdateCardSetting(card.id, {
-                                    selectedNetwork: e.target.value || undefined,
-                                  })
-                                }
-                                aria-label={`${card.name} 發卡組織`}
-                              >
-                                <option value="">請選擇卡別</option>
-                                {networks.map((net) => (
-                                  <option key={net} value={net}>
-                                    {net}
-                                  </option>
-                                ))}
-                              </select>
-                            </label>
-                          )}
-
-                          {transitOpts.length > 1 && (
-                            <label className="variant-select-label">
-                              <span>交通卡聯名：</span>
-                              <select
-                                className="variant-select"
-                                value={userSetting?.selectedTransitCard ?? ''}
-                                onChange={(e) =>
-                                  onUpdateCardSetting(card.id, {
-                                    selectedTransitCard:
-                                      (e.target.value as TransitCardType) || undefined,
-                                  })
-                                }
-                                aria-label={`${card.name} 交通卡聯名`}
-                              >
-                                <option value="">請選擇票證</option>
-                                {transitOpts.map((tr) => (
-                                  <option key={tr} value={tr}>
-                                    {tr}
-                                  </option>
-                                ))}
-                              </select>
-                            </label>
-                          )}
-                        </div>
-                      )}
-
-                      {networks.length === 1 && transitOpts.length === 1 && (
-                        <div className="variant-fixed-pills">
-                          <span className="variant-fixed-pill">{networks[0]}</span>
-                          <span className="variant-fixed-pill">{transitOpts[0]}</span>
-                        </div>
-                      )}
-
-                      <div className="wallet-cycle-row">
-                        <span className="wallet-cycle-badge">
-                          <CalendarClock size={13} />
-                          {cycleDesc.cycleLabel}
+                    <div className="wallet-status-chips">
+                      <span className="variant-fixed-pill">
+                        {effectiveNet || '卡別未選'}
+                      </span>
+                      <span className="variant-fixed-pill">
+                        {effectiveTransit || '票證未選'}
+                      </span>
+                      {effectiveTier && (
+                        <span className="variant-fixed-pill tier">
+                          {effectiveTier.name}
                         </span>
-
-                        {(card.cycleType === 'billing_cycle' ||
-                          typeof userBillingDay === 'number') && (
-                          <label className="billing-day-label">
-                            <span>結帳日：</span>
-                            <select
-                              className="billing-day-select"
-                              value={userBillingDay ?? ''}
-                              onChange={(e) => {
-                                const val = e.target.value;
-                                onSetBillingDay(
-                                  card.id,
-                                  val ? Number(val) : undefined,
-                                );
-                              }}
-                              aria-label={`${card.name} 每月結帳日`}
-                            >
-                              <option value="">請選擇</option>
-                              {BILLING_DAY_OPTIONS.map((d) => (
-                                <option key={d} value={d}>
-                                  每月 {d} 日
-                                </option>
-                              ))}
-                            </select>
-                          </label>
-                        )}
-                      </div>
-
-                      {cycleDesc.billingWindow ? (
-                        <div className="billing-window-box">
-                          <div className="billing-window-dates">
-                            <span>本期：{cycleDesc.billingWindow.periodLabel}</span>
-                            <span>
-                              安全刷卡日：
-                              <strong>
-                                {formatMonthDay(
-                                  cycleDesc.billingWindow.safeLastSpendDate,
-                                )}
-                              </strong>{' '}
-                              前
-                            </span>
-                          </div>
-                          {cycleDesc.billingWindow.warningMessage && (
-                            <div
-                              className={`billing-window-warn ${
-                                cycleDesc.billingWindow.isInPostingBufferZone
-                                  ? 'is-urgent'
-                                  : ''
-                              }`}
-                            >
-                              <AlertTriangle size={13} />
-                              <span>{cycleDesc.billingWindow.warningMessage}</span>
-                            </div>
-                          )}
-                        </div>
-                      ) : card.cycleType === 'billing_cycle' ? (
-                        <div className="billing-window-need">
-                          ⚠️ 尚未設定每月結帳日，暫以當月累計；請選擇上方結帳日以啟用假日提前與入帳緩衝提醒。
-                        </div>
-                      ) : (
-                        <div className="wallet-period-sub">{cycleDesc.periodText}</div>
                       )}
-
-                      {cardRegItems.length > 0 && (
-                        <div className="wallet-card-regs">
-                          {cardRegItems.map((reg) => {
-                            const pKey = getRegistrationPeriodKey(card.id, reg);
-                            const isDone = Boolean(regChecks[pKey]);
-                            return (
-                              <label
-                                key={pKey}
-                                className={`wallet-mini-reg ${isDone ? 'done' : ''}`}
-                              >
-                                <input
-                                  type="checkbox"
-                                  checked={isDone}
-                                  onChange={() => onToggleRegCheck(pKey)}
-                                />
-                                <span>
-                                  [{formatFrequencyLabel(reg.frequency)}] {reg.title}
-                                </span>
-                              </label>
-                            );
-                          })}
-                        </div>
-                      )}
-
-                      <div className="wallet-ledger-bar">
-                        <span className="wallet-ledger-sum">
-                          <ReceiptText size={13} />
-                          本週期已速記：
-                          <strong>NT$ {cardCycleSpent.toLocaleString()}</strong>
+                      {userSetting?.selectedPlan && (
+                        <span className="variant-fixed-pill plan">
+                          方案：{userSetting.selectedPlan}
                         </span>
-                        {cardLedgerEntries.length > 0 && (
-                          <button
-                            type="button"
-                            className="wallet-ledger-toggle"
-                            onClick={() => toggleLedgerDrawer(card.id)}
-                          >
-                            {ledgerOpen ? (
-                              <>
-                                收合明細 <ChevronUp size={13} />
-                              </>
-                            ) : (
-                              <>
-                                明細 ({cardLedgerEntries.length}){' '}
-                                <ChevronDown size={13} />
-                              </>
-                            )}
-                          </button>
-                        )}
-                      </div>
-
-                      {ledgerOpen && cardLedgerEntries.length > 0 && (
-                        <div className="wallet-ledger-list">
-                          {cardLedgerEntries.map((entry) => (
-                            <div key={entry.id} className="wallet-ledger-item">
-                              <span className="ledger-item-info">
-                                {entry.dateISO.slice(5)}｜{entry.merchantName}
-                              </span>
-                              <span className="ledger-item-amt">
-                                NT$ {entry.amount.toLocaleString()}
-                                <button
-                                  type="button"
-                                  className="ledger-del-btn"
-                                  onClick={() => onDeleteSpendEntry(entry.id)}
-                                  title="刪除此筆紀錄"
-                                  aria-label="刪除此筆消費紀錄"
-                                >
-                                  ×
-                                </button>
-                              </span>
-                            </div>
-                          ))}
-                          <div className="wallet-ledger-clear-row">
-                            <button
-                              type="button"
-                              className="ledger-clear-btn"
-                              onClick={() =>
-                                onClearCardCycleSpend(card.id, cycleDesc.cycleKey)
-                              }
-                            >
-                              清空此卡本週期速記
-                            </button>
-                          </div>
-                        </div>
+                      )}
+                      {typeof userBillingDay === 'number' && (
+                        <span className="variant-fixed-pill">
+                          {userBillingDay} 日結帳
+                        </span>
+                      )}
+                      {cardCycleSpent > 0 && (
+                        <span className="variant-fixed-pill spent">
+                          已記 NT${cardCycleSpent.toLocaleString()}
+                        </span>
+                      )}
+                      {uncheckedCardRegs > 0 && (
+                        <span className="variant-fixed-pill warn">
+                          {uncheckedCardRegs} 項未登錄
+                        </span>
                       )}
                     </div>
 
-                    <div className="wallet-card-footer">
-                      <div className="tag-row-compact">
-                        {card.tags.slice(0, 3).map((tag) => (
-                          <span key={tag} className="tag-chip-sm">
-                            #{tag}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="wallet-compact-footer">
+                      <button
+                        type="button"
+                        className="wallet-expand-btn"
+                        onClick={() => toggleCardSettings(card.id)}
+                      >
+                        <Settings2 size={14} />
+                        <span>{isExpanded ? '收合設定與明細' : '調整設定・登錄・明細'}</span>
+                        {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                      </button>
+
                       <button
                         type="button"
                         className="btn-link-detail"
@@ -744,6 +535,256 @@ export function WalletTab({
                         詳細規則
                       </button>
                     </div>
+
+                    {isExpanded && (
+                      <div className="wallet-card-tracker">
+                        {(tierOptions.length > 0 ||
+                          planOptions.length > 0 ||
+                          networks.length > 1 ||
+                          transitOpts.length > 1) && (
+                          <div className="variant-selectors-row">
+                            {tierOptions.length > 0 && (
+                              <label className="variant-select-label variant-plan-full">
+                                <span>{card.tierLabel || '優惠條件'}：</span>
+                                <select
+                                  className="variant-select"
+                                  value={effectiveTier?.name ?? ''}
+                                  onChange={(e) =>
+                                    onUpdateCardSetting(card.id, {
+                                      selectedTier: e.target.value || undefined,
+                                    })
+                                  }
+                                >
+                                  {tierOptions.map((tier) => (
+                                    <option key={tier.name} value={tier.name}>
+                                      {tier.label}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                            )}
+
+                            {planOptions.length > 0 && (
+                              <label className="variant-select-label variant-plan-full">
+                                <span>目前方案：</span>
+                                <select
+                                  className="variant-select"
+                                  value={userSetting?.selectedPlan ?? ''}
+                                  onChange={(e) =>
+                                    onUpdateCardSetting(card.id, {
+                                      selectedPlan: e.target.value || undefined,
+                                    })
+                                  }
+                                >
+                                  <option value="">自動推薦最佳方案</option>
+                                  {planOptions.map((pl) => (
+                                    <option key={pl.name} value={pl.name}>
+                                      {pl.label || pl.name}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                            )}
+
+                            {networks.length > 1 && (
+                              <label className="variant-select-label">
+                                <span>卡別：</span>
+                                <select
+                                  className="variant-select"
+                                  value={userSetting?.selectedNetwork ?? ''}
+                                  onChange={(e) =>
+                                    onUpdateCardSetting(card.id, {
+                                      selectedNetwork: e.target.value || undefined,
+                                    })
+                                  }
+                                >
+                                  <option value="">請選擇卡別</option>
+                                  {networks.map((net) => (
+                                    <option key={net} value={net}>
+                                      {net}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                            )}
+
+                            {transitOpts.length > 1 && (
+                              <label className="variant-select-label">
+                                <span>交通卡：</span>
+                                <select
+                                  className="variant-select"
+                                  value={userSetting?.selectedTransitCard ?? ''}
+                                  onChange={(e) =>
+                                    onUpdateCardSetting(card.id, {
+                                      selectedTransitCard:
+                                        (e.target.value as TransitCardType) || undefined,
+                                    })
+                                  }
+                                >
+                                  <option value="">請選擇票證</option>
+                                  {transitOpts.map((tr) => (
+                                    <option key={tr} value={tr}>
+                                      {tr}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                            )}
+                          </div>
+                        )}
+
+                        <div className="wallet-cycle-row">
+                          <span className="wallet-cycle-badge">
+                            <CalendarClock size={13} />
+                            {cycleDesc.cycleLabel}
+                          </span>
+
+                          {(card.cycleType === 'billing_cycle' ||
+                            typeof userBillingDay === 'number') && (
+                            <label className="billing-day-label">
+                              <span>結帳日：</span>
+                              <select
+                                className="billing-day-select"
+                                value={userBillingDay ?? ''}
+                                onChange={(e) => {
+                                  const val = e.target.value;
+                                  onSetBillingDay(
+                                    card.id,
+                                    val ? Number(val) : undefined,
+                                  );
+                                }}
+                              >
+                                <option value="">請選擇</option>
+                                {BILLING_DAY_OPTIONS.map((d) => (
+                                  <option key={d} value={d}>
+                                    每月 {d} 日
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          )}
+                        </div>
+
+                        {cycleDesc.billingWindow ? (
+                          <div className="billing-window-box">
+                            <div className="billing-window-dates">
+                              <span>本期：{cycleDesc.billingWindow.periodLabel}</span>
+                              <span>
+                                安全刷卡日：
+                                <strong>
+                                  {formatMonthDay(
+                                    cycleDesc.billingWindow.safeLastSpendDate,
+                                  )}
+                                </strong>{' '}
+                                前
+                              </span>
+                            </div>
+                            {cycleDesc.billingWindow.warningMessage && (
+                              <div
+                                className={`billing-window-warn ${
+                                  cycleDesc.billingWindow.isInPostingBufferZone
+                                    ? 'is-urgent'
+                                    : ''
+                                }`}
+                              >
+                                <AlertTriangle size={13} />
+                                <span>{cycleDesc.billingWindow.warningMessage}</span>
+                              </div>
+                            )}
+                          </div>
+                        ) : card.cycleType === 'billing_cycle' ? (
+                          <div className="billing-window-need">
+                            ⚠️ 尚未設定每月結帳日，暫以當月累計；選擇後可自動計算假日提前結帳與安全刷卡日。
+                          </div>
+                        ) : (
+                          <div className="wallet-period-sub">{cycleDesc.periodText}</div>
+                        )}
+
+                        {cardRegItems.length > 0 && (
+                          <div className="wallet-card-regs">
+                            {cardRegItems.map((reg) => {
+                              const pKey = getRegistrationPeriodKey(card.id, reg);
+                              const isDone = Boolean(regChecks[pKey]);
+                              return (
+                                <label
+                                  key={pKey}
+                                  className={`wallet-mini-reg ${isDone ? 'done' : ''}`}
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={isDone}
+                                    onChange={() => onToggleRegCheck(pKey)}
+                                  />
+                                  <span>
+                                    [{formatFrequencyLabel(reg.frequency)}] {reg.title}
+                                  </span>
+                                </label>
+                              );
+                            })}
+                          </div>
+                        )}
+
+                        <div className="wallet-ledger-bar">
+                          <span className="wallet-ledger-sum">
+                            <ReceiptText size={13} />
+                            本週期已速記：
+                            <strong>NT$ {cardCycleSpent.toLocaleString()}</strong>
+                          </span>
+                          {cardLedgerEntries.length > 0 && (
+                            <button
+                              type="button"
+                              className="wallet-ledger-toggle"
+                              onClick={() => toggleLedgerDrawer(card.id)}
+                            >
+                              {ledgerOpen ? (
+                                <>
+                                  收合明細 <ChevronUp size={13} />
+                                </>
+                              ) : (
+                                <>
+                                  明細 ({cardLedgerEntries.length}){' '}
+                                  <ChevronDown size={13} />
+                                </>
+                              )}
+                            </button>
+                          )}
+                        </div>
+
+                        {ledgerOpen && cardLedgerEntries.length > 0 && (
+                          <div className="wallet-ledger-list">
+                            {cardLedgerEntries.map((entry) => (
+                              <div key={entry.id} className="wallet-ledger-item">
+                                <span className="ledger-item-info">
+                                  {entry.dateISO.slice(5)}｜{entry.merchantName}
+                                </span>
+                                <span className="ledger-item-amt">
+                                  NT$ {entry.amount.toLocaleString()}
+                                  <button
+                                    type="button"
+                                    className="ledger-del-btn"
+                                    onClick={() => onDeleteSpendEntry(entry.id)}
+                                    title="刪除此筆紀錄"
+                                  >
+                                    ×
+                                  </button>
+                                </span>
+                              </div>
+                            ))}
+                            <div className="wallet-ledger-clear-row">
+                              <button
+                                type="button"
+                                className="ledger-clear-btn"
+                                onClick={() =>
+                                  onClearCardCycleSpend(card.id, cycleDesc.cycleKey)
+                                }
+                              >
+                                清空此卡本週期速記
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 );
               })}

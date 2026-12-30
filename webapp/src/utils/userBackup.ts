@@ -199,3 +199,53 @@ export async function parseBackupJsonFile(file: File): Promise<BackupParseResult
     return { ok: false, error: '無法讀取 JSON 檔案，請確認是從本工具匯出的備份檔。' };
   }
 }
+
+export function mergeUserBackups(
+  current: UserBackupPayload,
+  incoming: UserBackupPayload,
+): UserBackupPayload {
+  const mergedCardIds = Array.from(
+    new Set([...current.myCardIds, ...incoming.myCardIds]),
+  );
+
+  const mergedCardSettings: UserCardSettings = { ...current.cardSettings };
+  for (const [cardId, incSetting] of Object.entries(incoming.cardSettings)) {
+    mergedCardSettings[cardId] = {
+      ...(mergedCardSettings[cardId] || {}),
+      ...incSetting,
+    };
+  }
+
+  const mergedRegChecks: RegistrationCheckMap = { ...current.regChecks };
+  for (const [key, val] of Object.entries(incoming.regChecks)) {
+    if (val) {
+      mergedRegChecks[key] = true;
+    }
+  }
+
+  const ledgerById = new Map<string, SpendLedgerEntry>();
+  for (const item of [...current.spendLedger, ...incoming.spendLedger]) {
+    ledgerById.set(item.id, item);
+  }
+  const mergedLedger = Array.from(ledgerById.values()).sort((a, b) =>
+    b.dateISO.localeCompare(a.dateISO),
+  );
+
+  const merchantMap = new Map<string, Merchant>();
+  for (const m of [...current.customMerchants, ...incoming.customMerchants]) {
+    const key = m.id || m.name;
+    if (!merchantMap.has(key)) {
+      merchantMap.set(key, m);
+    }
+  }
+
+  return {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    myCardIds: mergedCardIds,
+    cardSettings: mergedCardSettings,
+    regChecks: mergedRegChecks,
+    spendLedger: mergedLedger,
+    customMerchants: Array.from(merchantMap.values()),
+  };
+}

@@ -73,7 +73,7 @@ export function CardDetailModal({
                 ) : (
                   <>
                     <Clock size={14} />
-                    2027 尚未公告，暫列 2026H2 權益
+                    2027 新規待公告（暫列前期權益）
                   </>
                 )}
               </span>

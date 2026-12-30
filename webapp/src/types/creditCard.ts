@@ -43,6 +43,8 @@ export type PaymentMethod = (typeof STANDARD_PAYMENTS)[number];
 
 export type CategoryName = (typeof STANDARD_CATEGORIES)[number];
 
+export type RewardKind = 'cash' | 'flexible_points' | 'restricted';
+
 export type SpendContextMode = 'auto' | 'domestic_physical' | 'online' | 'overseas';
 
 export type CardStatus2027 = 'confirmed_2027' | 'pending_2027_using_2026h2';
@@ -72,6 +74,7 @@ export interface CardRegistrationItem {
   url?: string;
   requiredNetworks?: string[];
   requiredTransitCards?: TransitCardType[];
+  requiresRegistrationId?: string;
 }
 
 export interface CardPlanOption {
@@ -177,6 +180,7 @@ export interface CardRule {
   sharedCapGroup?: string;
   requiredNetworks?: string[];
   requiredTransitCards?: TransitCardType[];
+  requiresRegistrationId?: string;
 }
 
 export type AnnualFeeInfo =
@@ -258,6 +262,7 @@ export interface MatchedRuleOption {
   sharedCapGroup?: string;
   requiredNetworks?: string[];
   requiredTransitCards?: TransitCardType[];
+  requiresRegistrationId?: string;
 }
 
 export interface SwitchPlanSuggestion {
@@ -265,6 +270,16 @@ export interface SwitchPlanSuggestion {
   rate: number;
   maxRate: number;
   ruleTitle: string;
+}
+
+export interface UnregisteredPromoOption {
+  regId: string;
+  periodKey: string;
+  regTitle: string;
+  ruleTitle: string;
+  rate: number;
+  maxRate: number;
+  recommendedPayments: string[];
 }
 
 export interface CardRecommendation {
@@ -275,6 +290,7 @@ export interface CardRecommendation {
   effectiveRate: number;
   effectiveMaxRate: number;
   switchPlanSuggestion?: SwitchPlanSuggestion;
+  unregisteredPromos?: UnregisteredPromoOption[];
 }
 
 export interface RecommendationOutput {

@@ -337,7 +337,8 @@
         ],
         "requiredTransitCards": [
           "悠遊卡"
-        ]
+        ],
+        "requiresRegistrationId": "jcb-easycard-10pct"
       }
     ],
     "tags": [
@@ -406,11 +407,11 @@
         "label": "台塑家（7-11/全家/萊爾富/台塑加油）"
       }
     ],
-    "tierLabel": "權益等級",
+    "tierLabel": "帳戶與繳費資格",
     "availableTiers": [
       {
         "name": "Level 1",
-        "label": "Level 1（未設自扣/繳費：2%）",
+        "label": "一般未設扣繳（Level 1：指定方案 2%）",
         "rulePatches": [
           {
             "matchTitleIncludes": "樂饗購",
@@ -431,7 +432,7 @@
       },
       {
         "name": "Level 2",
-        "label": "Level 2（App繳費或自扣：3%）",
+        "label": "有國泰帳戶/App繳費（Level 2：指定 3%）",
         "isDefault": true,
         "rulePatches": [
           {
@@ -453,7 +454,7 @@
       },
       {
         "name": "Level 3",
-        "label": "Level 3（財管貴賓：3.3%）",
+        "label": "國泰財管貴賓（Level 3：指定 3.3%）",
         "rulePatches": [
           {
             "matchTitleIncludes": "樂饗購",
@@ -900,7 +901,8 @@
         ],
         "requiredTransitCards": [
           "悠遊卡"
-        ]
+        ],
+        "requiresRegistrationId": "jcb-easycard-10pct"
       }
     ],
     "tags": [
@@ -983,7 +985,7 @@
         "label": "Chill刷 2.0（路易莎/壽司郎/影音）"
       }
     ],
-    "tierLabel": "自扣等級",
+    "tierLabel": "台新帳戶扣繳資格",
     "availableTiers": [
       {
         "name": "Level 1",
@@ -1479,11 +1481,11 @@
       "悠遊卡",
       "無交通卡"
     ],
-    "tierLabel": "大戶等級",
+    "tierLabel": "永豐帳戶存款門檻",
     "availableTiers": [
       {
         "name": "大大等級",
-        "label": "大大等級（未達30萬：國內1% / 國外2%）",
+        "label": "未滿 30 萬（大大等級：國內1% / 國外2%）",
         "domesticBaseOverride": 1,
         "overseasBaseOverride": 2,
         "rulePatches": [
@@ -1512,7 +1514,7 @@
       },
       {
         "name": "大戶等級",
-        "label": "大戶等級（月均30萬：國內3.5% / 國外4.5% / 上限1.6萬）",
+        "label": "存款滿 30 萬（大戶等級：國內3.5% / 國外4.5%）",
         "isDefault": true,
         "domesticBaseOverride": 3.5,
         "overseasBaseOverride": 4.5,
@@ -1542,7 +1544,7 @@
       },
       {
         "name": "大戶 Plus",
-        "label": "大戶 Plus（月均100萬+任務：國內5% / 國外6% / 上限2.5萬）",
+        "label": "存款滿 100 萬＋任務（大戶Plus：國內5% / 國外6%）",
         "domesticBaseOverride": 5,
         "overseasBaseOverride": 6,
         "rulePatches": [
@@ -1789,7 +1791,8 @@
         ],
         "requiredTransitCards": [
           "悠遊卡"
-        ]
+        ],
+        "requiresRegistrationId": "jcb-easycard-10pct"
       }
     ],
     "tags": [
@@ -2142,7 +2145,8 @@
         "note": "含 Apple Pay 儲值 Suica／PASMO／ICOCA、Bic Camera、Yodobashi、松本清、唐吉訶德、UNIQLO、無印良品、JR、JAL、日本 PayPay（玉山Wallet）及 2027 新增 PARCO／LUMINE／寶可夢中心／吉卜力公園等",
         "maxEligibleSpend": 6667,
         "maxRewardAmount": 400,
-        "sharedCapGroup": "kumamoto_6pct"
+        "sharedCapGroup": "kumamoto_6pct",
+        "requiresRegistrationId": "kumamoto-q1-reg"
       },
       {
         "id": "kumamoto_japan_base",
@@ -2193,7 +2197,8 @@
         "minSpendAmount": 6666,
         "maxEligibleSpend": 6667,
         "maxRewardAmount": 400,
-        "sharedCapGroup": "kumamoto_6pct"
+        "sharedCapGroup": "kumamoto_6pct",
+        "requiresRegistrationId": "kumamoto-q1-reg"
       },
       {
         "id": "kumamoto_jkopay",
@@ -2223,7 +2228,8 @@
         "note": "2027 年新加入街口支付 6.5%，但不適用超商、全聯及繳費，且與赴日韓加碼共用 400 元上限",
         "maxEligibleSpend": 6667,
         "maxRewardAmount": 400,
-        "sharedCapGroup": "kumamoto_6pct"
+        "sharedCapGroup": "kumamoto_6pct",
+        "requiresRegistrationId": "kumamoto-q1-reg"
       },
       {
         "id": "jcb_easycard_10pct",
@@ -2269,7 +2275,8 @@
         ],
         "requiredTransitCards": [
           "悠遊卡"
-        ]
+        ],
+        "requiresRegistrationId": "jcb-easycard-10pct"
       }
     ],
     "tags": [
@@ -3142,7 +3149,8 @@
         "minSpendAmount": 1000,
         "maxEligibleSpend": 33333,
         "maxRewardAmount": 1000,
-        "sharedCapGroup": "fubon_j_6pct"
+        "sharedCapGroup": "fubon_j_6pct",
+        "requiresRegistrationId": "fubon-j-reg"
       },
       {
         "id": "fubonj_jp_kr_th_base",
@@ -3213,7 +3221,8 @@
         ],
         "requiredTransitCards": [
           "悠遊卡"
-        ]
+        ],
+        "requiresRegistrationId": "jcb-easycard-10pct"
       }
     ],
     "tags": [
@@ -4831,7 +4840,8 @@
         ],
         "condition": "須於活動期間登錄指定外送／交通／旅遊／免稅店促刷活動（未登錄僅 0.5% 蝦幣）",
         "note": "部分檔期提供指定外送、交通與旅遊登錄最高 7% 蝦幣加碼",
-        "cycleType": "campaign"
+        "cycleType": "campaign",
+        "requiresRegistrationId": "shopee-promo-reg"
       }
     ],
     "tags": [
@@ -5710,7 +5720,8 @@
         ],
         "requiredTransitCards": [
           "悠遊卡"
-        ]
+        ],
+        "requiresRegistrationId": "jcb-easycard-10pct"
       }
     ],
     "tags": [
@@ -6367,7 +6378,8 @@
         "cycleType": "calendar_month",
         "maxEligibleSpend": 6667,
         "maxRewardAmount": 200,
-        "sharedCapGroup": "chb_myle_mobilepay"
+        "sharedCapGroup": "chb_myle_mobilepay",
+        "requiresRegistrationId": "myle-monthly-mobile-reg"
       },
       {
         "id": "myle_6cat_domestic",

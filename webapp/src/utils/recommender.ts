@@ -8,11 +8,14 @@ import type {
   Merchant,
   PaymentMethod,
   RecommendationOutput,
+  RegistrationCheckMap,
   SpendContextMode,
   SwitchPlanSuggestion,
+  UnregisteredPromoOption,
   UserCardSettings,
 } from '../types/creditCard';
 import { getBaseRateInfo, getRuleConditionText, getRuleTitle } from './dataLoaders';
+import { getRegistrationPeriodKey } from './billingCycle';
 import {
   getCardPlanOptions,
   getEffectiveNetwork,
@@ -577,6 +580,7 @@ export function recommendForMerchant(
     queryUsed?: string;
     spendContext?: SpendContextMode;
     cardSettings?: UserCardSettings;
+    regChecks?: RegistrationCheckMap;
   },
 ): RecommendationOutput {
   const mySet = new Set(myCardIds);
@@ -584,6 +588,7 @@ export function recommendForMerchant(
   const queryUsed = options?.queryUsed ?? merchant.name;
   const spendContext = options?.spendContext ?? 'auto';
   const cardSettings = options?.cardSettings;
+  const regChecks = options?.regChecks;
 
   const { effectiveMerchant, isOverseasContext } = applySpendContext(
     merchant,
@@ -602,6 +607,7 @@ export function recommendForMerchant(
 
     const matched: MatchedRuleOption[] = [];
     const otherPlanMatches: MatchedRuleOption[] = [];
+    const unregisteredPromosRaw: UnregisteredPromoOption[] = [];
 
     const selectedPlanName = isOwned ? ownedSetting?.selectedPlan : undefined;
     const planOptions = getCardPlanOptions(card);
@@ -673,6 +679,28 @@ export function recommendForMerchant(
           };
         }
 
+        // 若規則需要搶登／主動登錄，且使用者持有此卡卻尚未勾選「已登錄」，自動降權為待搶登提示，避免洗版第 1 名
+        if (isOwned && rule.requiresRegistrationId) {
+          const regItem = (card.registrations ?? []).find(
+            (r) => r.id === rule.requiresRegistrationId,
+          );
+          if (regItem) {
+            const pKey = getRegistrationPeriodKey(card.id, regItem);
+            if (!regChecks?.[pKey]) {
+              unregisteredPromosRaw.push({
+                regId: regItem.id,
+                periodKey: pKey,
+                regTitle: regItem.title,
+                ruleTitle: adjusted.ruleTitle,
+                rate: adjusted.rate,
+                maxRate: adjusted.maxRate,
+                recommendedPayments: adjusted.recommendedPayments,
+              });
+              continue;
+            }
+          }
+        }
+
         if (
           isExclusivePlanActive &&
           adjusted.planName &&
@@ -717,6 +745,10 @@ export function recommendForMerchant(
     const alternativeRules = matched.slice(1);
     const effectiveRate = bestRule ? bestRule.rate : 0;
 
+    const unregisteredPromos = unregisteredPromosRaw
+      .filter((p) => p.rate > effectiveRate || effectiveRate === 0)
+      .sort((a, b) => b.rate - a.rate);
+
     let switchPlanSuggestion: SwitchPlanSuggestion | undefined;
     if (isExclusivePlanActive && otherPlanMatches.length > 0) {
       const topOther = otherPlanMatches[0];
@@ -738,6 +770,8 @@ export function recommendForMerchant(
       effectiveRate,
       effectiveMaxRate: bestRule ? bestRule.maxRate : 0,
       switchPlanSuggestion,
+      unregisteredPromos:
+        unregisteredPromos.length > 0 ? unregisteredPromos : undefined,
     };
   });
 

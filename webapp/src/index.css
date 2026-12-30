@@ -4075,3 +4075,507 @@ select {
     font-size: 16px;
   }
 }
+
+
+/* ============================================================================
+   Consumer-Friendly Overhaul Styles (3-Tab Nav, Quick Setup, QR Sync, Pitfalls)
+   ============================================================================ */
+.reward-kind-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 800;
+}
+
+.reward-kind-pill.kind-cash {
+  background: var(--emerald-bg);
+  color: var(--emerald-text);
+  border: 1px solid var(--emerald-border);
+}
+
+.reward-kind-pill.kind-flexible_points {
+  background: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fde047;
+}
+
+.reward-kind-pill.kind-restricted {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.pitfall-oneliner {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+  font-size: 0.79rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pitfall-oneliner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.unreg-promo-banner {
+  margin-top: 7px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--amber-bg);
+  color: var(--amber-text);
+  border: 1px solid var(--amber-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.79rem;
+}
+
+.unreg-promo-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 1.45;
+}
+
+.unreg-promo-text svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.unreg-promo-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.unreg-promo-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--primary);
+}
+
+.scenario-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.scenario-pill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.scenario-pill:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.scenario-pill.active {
+  background: #ffffff;
+  color: var(--primary);
+  border-color: #ffffff;
+}
+
+.finder-controls-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.finder-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.finder-filter-pills .filter-owned-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  font-size: 0.8rem;
+}
+
+.cap-progress-block.compact {
+  margin-top: 7px;
+}
+
+.rec-action-drawer-row {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rec-action-drawer-row .alt-rules-block,
+.rec-action-drawer-row .alt-rules-toggle {
+  margin-top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.drawer-attention-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ea580c;
+  display: inline-block;
+}
+
+.rec-expanded-panel {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tracker-box.in-drawer {
+  margin-top: 0;
+}
+
+/* Compact Wallet Grid */
+.wallet-reminders-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.wallet-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+
+.wallet-compact-card {
+  background: var(--surface);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.wallet-compact-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wallet-compact-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wallet-compact-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.wallet-compact-base {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.wallet-compact-summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wallet-status-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.variant-fixed-pill.tier {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.variant-fixed-pill.plan {
+  background: #f5f3ff;
+  color: #6d28d9;
+  border-color: #ddd6fe;
+}
+
+.variant-fixed-pill.spent {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.variant-fixed-pill.warn {
+  background: #fff7ed;
+  color: #c2410c;
+  border-color: #fdba74;
+}
+
+.wallet-compact-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.wallet-expand-btn {
+  border: none;
+  background: var(--surface-subtle);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.wallet-expand-btn:hover {
+  background: var(--primary-soft);
+}
+
+/* Quick Card Setup Modal */
+.quick-setup-modal {
+  max-width: 540px;
+}
+
+.quick-setup-body {
+  gap: 16px;
+}
+
+.quick-setup-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-setup-label {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.quick-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quick-choice-pill {
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quick-choice-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.quick-tier-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.quick-tier-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.quick-tier-btn.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.quick-setup-footer {
+  padding: 12px 24px 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* QR Code & Merge/Overwrite Sync UI */
+.sync-qr-layout {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sync-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.sync-qr-img {
+  width: 156px;
+  height: 156px;
+  display: block;
+}
+
+.sync-qr-actions {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sync-mode-picker {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.sync-mode-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sync-mode-btn strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+.sync-mode-btn span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.sync-mode-btn.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.sync-mode-btn.active strong {
+  color: var(--primary);
+}
+
+@media (max-width: 720px) {
+  .mobile-bottom-nav {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav-btn {
+    font-size: 0.74rem;
+  }
+
+  .scenario-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scenario-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wallet-compact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sync-mode-picker {
+    grid-template-columns: 1fr;
+  }
+
+  .sync-qr-box {
+    margin: 0 auto;
+  }
+
+  .quick-setup-footer {
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+}

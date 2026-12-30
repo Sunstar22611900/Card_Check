@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, CreditCard, Flame, RefreshCw, Search, Share2, Wallet } from 'lucide-react';
+import { BookOpen, CreditCard, RefreshCw, Search, Share2, Wallet } from 'lucide-react';
 import rawMerchants from './data/merchants.json';
 import rawCardsDetail from './data/cards_2027.json';
 import rawTop50 from './data/top50_cards.json';
@@ -13,6 +13,10 @@ import type {
 } from './types/creditCard';
 import { normalizeTop50Cards } from './utils/dataLoaders';
 import {
+  getCardNetworks,
+  getCardPlanOptions,
+  getCardTierOptions,
+  getCardTransitOptions,
   loadRegistrationChecks,
   loadSpendLedger,
   loadUserCardSettings,
@@ -32,19 +36,20 @@ import {
 } from './utils/dataSync';
 import { FinderTab } from './components/FinderTab';
 import { WalletTab } from './components/WalletTab';
-import { PopularCardsTab } from './components/PopularCardsTab';
 import { DirectoryTab } from './components/DirectoryTab';
 import { CardDetailModal } from './components/CardDetailModal';
+import { CardQuickSetupModal } from './components/CardQuickSetupModal';
 import { DataSyncModal } from './components/DataSyncModal';
 import { UserSyncModal } from './components/UserSyncModal';
 import {
   clearSyncHashFromUrl,
   decodeBackupFromCode,
   extractSyncCodeFromHash,
+  mergeUserBackups,
   type UserBackupPayload,
 } from './utils/userBackup';
 
-type AppTab = 'finder' | 'wallet' | 'popular' | 'directory';
+type AppTab = 'finder' | 'wallet' | 'directory';
 
 const STORAGE_KEY = 'my_credit_cards_2027';
 const CUSTOM_MERCHANTS_STORAGE_KEY = 'custom_merchants_2027';
@@ -55,14 +60,6 @@ const PREFERRED_STARTER_IDS = [
   'esun-unicard',
   'sinopac-dawho',
   'ubot-jiho',
-  'cathay_cube',
-  'esun_unicard',
-  'taishin_gogo',
-  'sinopac_daway',
-  'fubon_j',
-  'taishin_solar_rose',
-  'ctbc_line_pay',
-  'hsbc_live_plus',
 ];
 
 function loadSavedWalletIds(): string[] {
@@ -119,6 +116,7 @@ export function App() {
   const [regChecks, setRegChecks] = useState<RegistrationCheckMap>(loadRegistrationChecks);
   const [spendLedger, setSpendLedger] = useState<SpendLedgerEntry[]>(loadSpendLedger);
   const [selectedCardModal, setSelectedCardModal] = useState<CardDetail | null>(null);
+  const [quickSetupCard, setQuickSetupCard] = useState<CardDetail | null>(null);
   const [userSyncModalOpen, setUserSyncModalOpen] = useState<boolean>(false);
   const [syncModalTimestamp, setSyncModalTimestamp] = useState<string>('');
   const [pendingIncomingBackup, setPendingIncomingBackup] = useState<UserBackupPayload | null>(
@@ -155,7 +153,6 @@ export function App() {
     [myCardIds, validCardIdSet],
   );
 
-  // Startup auto-check when enabled and remoteUrl is configured
   useEffect(() => {
     if (!initialData.meta.autoCheckOnStartup || !initialData.meta.remoteUrl.trim()) {
       return;
@@ -179,7 +176,7 @@ export function App() {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(myCardIds));
     } catch {
-      // Ignore storage quota / private mode failures
+      // Ignore storage quota failures
     }
   }, [myCardIds]);
 
@@ -190,7 +187,7 @@ export function App() {
         JSON.stringify(customMerchants),
       );
     } catch {
-      // Ignore storage quota / private mode failures
+      // Ignore storage quota failures
     }
   }, [customMerchants]);
 
@@ -219,7 +216,8 @@ export function App() {
         updated.billingDay === undefined &&
         !updated.selectedNetwork &&
         !updated.selectedTransitCard &&
-        !updated.selectedPlan
+        !updated.selectedPlan &&
+        !updated.selectedTier
       ) {
         delete next[cardId];
       } else {
@@ -240,11 +238,13 @@ export function App() {
       if (!merged.selectedNetwork) delete merged.selectedNetwork;
       if (!merged.selectedTransitCard) delete merged.selectedTransitCard;
       if (!merged.selectedPlan) delete merged.selectedPlan;
+      if (!merged.selectedTier) delete merged.selectedTier;
       if (
         merged.billingDay === undefined &&
         !merged.selectedNetwork &&
         !merged.selectedTransitCard &&
-        !merged.selectedPlan
+        !merged.selectedPlan &&
+        !merged.selectedTier
       ) {
         delete next[cardId];
       } else {
@@ -279,16 +279,6 @@ export function App() {
     );
   };
 
-  const handleImportUserBackup = (payload: UserBackupPayload) => {
-    setMyCardIds(payload.myCardIds);
-    setCardSettings(payload.cardSettings);
-    setRegChecks(payload.regChecks);
-    setSpendLedger(payload.spendLedger);
-    setCustomMerchants(payload.customMerchants);
-    setPendingIncomingBackup(null);
-    clearSyncHashFromUrl();
-  };
-
   const openUserSyncModal = () => {
     setSyncModalTimestamp(new Date().toISOString());
     setUserSyncModalOpen(true);
@@ -307,10 +297,57 @@ export function App() {
     [syncModalTimestamp, validMyCardIds, cardSettings, regChecks, spendLedger, customMerchants],
   );
 
+  const handleImportUserBackup = (
+    incoming: UserBackupPayload,
+    mode: 'merge' | 'overwrite',
+  ) => {
+    const finalPayload =
+      mode === 'merge' ? mergeUserBackups(currentBackupPayload, incoming) : incoming;
+    setMyCardIds(finalPayload.myCardIds);
+    setCardSettings(finalPayload.cardSettings);
+    setRegChecks(finalPayload.regChecks);
+    setSpendLedger(finalPayload.spendLedger);
+    setCustomMerchants(finalPayload.customMerchants);
+    setPendingIncomingBackup(null);
+    clearSyncHashFromUrl();
+  };
+
   const handleToggleOwned = (cardId: string) => {
-    setMyCardIds((prev) =>
-      prev.includes(cardId) ? prev.filter((id) => id !== cardId) : [...prev, cardId],
-    );
+    if (myCardIds.includes(cardId)) {
+      setMyCardIds((prev) => prev.filter((id) => id !== cardId));
+      return;
+    }
+
+    const targetCard = cards.find((c) => c.id === cardId);
+    if (targetCard) {
+      const hasOptions =
+        getCardNetworks(targetCard).length > 1 ||
+        getCardTransitOptions(targetCard).length > 1 ||
+        getCardTierOptions(targetCard).length > 0 ||
+        getCardPlanOptions(targetCard).length > 0;
+      if (hasOptions) {
+        setQuickSetupCard(targetCard);
+        return;
+      }
+    }
+
+    setMyCardIds((prev) => [...prev, cardId]);
+  };
+
+  const handleConfirmQuickSetup = (
+    cardId: string,
+    setting: Partial<UserCardSetting>,
+  ) => {
+    setMyCardIds((prev) => (prev.includes(cardId) ? prev : [...prev, cardId]));
+    if (Object.keys(setting).length > 0) {
+      handleUpdateCardSetting(cardId, setting);
+    }
+    setQuickSetupCard(null);
+  };
+
+  const handleSkipQuickSetup = (cardId: string) => {
+    setMyCardIds((prev) => (prev.includes(cardId) ? prev : [...prev, cardId]));
+    setQuickSetupCard(null);
   };
 
   const handleClearWallet = () => {
@@ -418,8 +455,8 @@ export function App() {
               <CreditCard size={20} />
             </div>
             <div>
-              <div className="brand-title">2027 台灣刷卡攻略</div>
-              <div className="brand-subtitle hide-on-mobile">消費地點回饋試算・白話規則圖鑑</div>
+              <div className="brand-title">2027 刷卡不踩雷</div>
+              <div className="brand-subtitle hide-on-mobile">結帳秒查神卡・一般消費者白話版</div>
             </div>
           </div>
 
@@ -431,7 +468,7 @@ export function App() {
                 onClick={() => setActiveTab('finder')}
               >
                 <Search size={16} />
-                <span>消費地點找神卡</span>
+                <span>找神卡</span>
               </button>
 
               <button
@@ -446,20 +483,11 @@ export function App() {
 
               <button
                 type="button"
-                className={`nav-tab ${activeTab === 'popular' ? 'active' : ''}`}
-                onClick={() => setActiveTab('popular')}
-              >
-                <Flame size={16} />
-                <span>推薦熱門卡片</span>
-              </button>
-
-              <button
-                type="button"
                 className={`nav-tab ${activeTab === 'directory' ? 'active' : ''}`}
                 onClick={() => setActiveTab('directory')}
               >
                 <BookOpen size={16} />
-                <span>卡片規則圖鑑</span>
+                <span>找新卡 / 圖鑑</span>
               </button>
             </nav>
 
@@ -470,7 +498,7 @@ export function App() {
               title="跨瀏覽器／手機電腦備份與同步我的資料"
             >
               <Share2 size={15} />
-              <span className="sync-btn-label hide-on-mobile">備份同步</span>
+              <span className="sync-btn-label hide-on-mobile">同步備份</span>
             </button>
 
             <button
@@ -480,11 +508,11 @@ export function App() {
                 setSyncFeedback(null);
                 setSyncModalOpen(true);
               }}
-              title="查看資料效期與遠端／檔案更新"
+              title="查看卡片權益更新與效期"
             >
               <span className={`sync-status-dot ${syncStatusDotClass}`} aria-hidden="true" />
               <RefreshCw size={15} className={isSyncing ? 'spin-icon' : ''} />
-              <span className="sync-btn-label">資料更新</span>
+              <span className="sync-btn-label">優惠更新</span>
               {expirySummary.expiredCount > 0 && (
                 <span className="sync-expired-pill">{expirySummary.expiredCount}</span>
               )}
@@ -499,20 +527,26 @@ export function App() {
             <div className="incoming-sync-text">
               <Share2 size={18} />
               <div>
-                <strong>偵測到跨裝置同步資料：</strong>
-                內含 {pendingIncomingBackup.myCardIds.length} 張卡片、
+                <strong>收到其他裝置傳來的資料：</strong>
+                含 {pendingIncomingBackup.myCardIds.length} 張卡片、
                 {pendingIncomingBackup.spendLedger.length} 筆速記、
-                {pendingIncomingBackup.customMerchants.length} 個自訂地點（匯出於{' '}
-                {new Date(pendingIncomingBackup.exportedAt).toLocaleString('zh-TW')}），是否覆寫目前瀏覽器資料？
+                {pendingIncomingBackup.customMerchants.length} 個自訂地點。
               </div>
             </div>
             <div className="incoming-sync-actions">
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
-                onClick={() => handleImportUserBackup(pendingIncomingBackup)}
+                onClick={() => handleImportUserBackup(pendingIncomingBackup, 'merge')}
               >
-                確認匯入
+                智慧合併（保留兩邊）
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => handleImportUserBackup(pendingIncomingBackup, 'overwrite')}
+              >
+                完全覆寫
               </button>
               <button
                 type="button"
@@ -540,7 +574,7 @@ export function App() {
             spendLedger={spendLedger}
             onToggleOwned={handleToggleOwned}
             onSelectCardDetail={setSelectedCardModal}
-            onGoToWallet={() => setActiveTab('popular')}
+            onGoToDirectory={() => setActiveTab('directory')}
             onApplyStarterPack={handleApplyStarterPack}
             onAddCustomMerchant={handleAddCustomMerchant}
             onDeleteCustomMerchant={handleDeleteCustomMerchant}
@@ -571,19 +605,8 @@ export function App() {
             onToggleRegCheck={handleToggleRegCheck}
             onDeleteSpendEntry={handleDeleteSpendEntry}
             onClearCardCycleSpend={handleClearCardCycleSpend}
-            onGoToPopular={() => setActiveTab('popular')}
+            onGoToDirectory={() => setActiveTab('directory')}
             onOpenUserSync={openUserSyncModal}
-          />
-        )}
-
-        {activeTab === 'popular' && (
-          <PopularCardsTab
-            cards={cards}
-            myCardIds={validMyCardIds}
-            onToggleOwned={handleToggleOwned}
-            onApplyStarterPack={handleApplyStarterPack}
-            onSelectCardDetail={setSelectedCardModal}
-            onGoToWallet={() => setActiveTab('wallet')}
           />
         )}
 
@@ -594,6 +617,7 @@ export function App() {
             myCardIds={validMyCardIds}
             expiredCount={expirySummary.expiredCount}
             onToggleOwned={handleToggleOwned}
+            onApplyStarterPack={handleApplyStarterPack}
             onSelectCardDetail={setSelectedCardModal}
             onOpenDataSync={() => {
               setSyncFeedback(null);
@@ -606,12 +630,10 @@ export function App() {
       <footer className="app-footer">
         <div className="footer-inner">
           <span>
-            2027 台灣刷卡攻略｜{builtInMerchants.length} 地點
-            {customMerchants.length > 0 ? `＋${customMerchants.length} 自訂` : ''}
-            ・{cards.length} 張卡規則
+            2027 刷卡不踩雷｜{builtInMerchants.length} 地點・{cards.length} 張卡白話攻略
           </span>
           <span className="footer-note hide-on-mobile">
-            回饋率、上限與排除項目以各發卡銀行 2027 最新官方公告為準；「暫列 2026H2」卡片將於銀行公告後更新。
+            回饋與限制以各發卡銀行 2027 最新官方公告為準。
           </span>
         </div>
       </footer>
@@ -622,7 +644,7 @@ export function App() {
           className={`mobile-nav-btn ${activeTab === 'finder' ? 'active' : ''}`}
           onClick={() => setActiveTab('finder')}
         >
-          <Search size={18} />
+          <Search size={19} />
           <span>找神卡</span>
         </button>
 
@@ -632,7 +654,7 @@ export function App() {
           onClick={() => setActiveTab('wallet')}
         >
           <span className="mobile-nav-icon-wrap">
-            <Wallet size={18} />
+            <Wallet size={19} />
             <span className="mobile-nav-badge">{validMyCardIds.length}</span>
           </span>
           <span>我的卡包</span>
@@ -640,20 +662,11 @@ export function App() {
 
         <button
           type="button"
-          className={`mobile-nav-btn ${activeTab === 'popular' ? 'active' : ''}`}
-          onClick={() => setActiveTab('popular')}
-        >
-          <Flame size={18} />
-          <span>熱門卡</span>
-        </button>
-
-        <button
-          type="button"
           className={`mobile-nav-btn ${activeTab === 'directory' ? 'active' : ''}`}
           onClick={() => setActiveTab('directory')}
         >
-          <BookOpen size={18} />
-          <span>圖鑑</span>
+          <BookOpen size={19} />
+          <span>找新卡/圖鑑</span>
         </button>
       </nav>
 
@@ -665,6 +678,15 @@ export function App() {
         onToggleOwned={handleToggleOwned}
         onClose={() => setSelectedCardModal(null)}
       />
+
+      {quickSetupCard && (
+        <CardQuickSetupModal
+          card={quickSetupCard}
+          initialSetting={cardSettings[quickSetupCard.id]}
+          onConfirm={handleConfirmQuickSetup}
+          onSkip={handleSkipQuickSetup}
+        />
+      )}
 
       {syncModalOpen && (
         <DataSyncModal

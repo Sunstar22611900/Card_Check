@@ -10,10 +10,12 @@ import {
   ExternalLink,
   Plus,
   Search,
+  Sparkles,
 } from 'lucide-react';
 import type { CardDetail, Top50Card } from '../types/creditCard';
 import { formatSourceItem, getBaseRateInfo } from '../utils/dataLoaders';
 import { getCardExpiryStatus } from '../utils/expiry';
+import { classifyRewardKind } from '../utils/userTracking';
 
 interface DirectoryTabProps {
   cards: CardDetail[];
@@ -21,6 +23,7 @@ interface DirectoryTabProps {
   myCardIds: string[];
   expiredCount: number;
   onToggleOwned: (cardId: string) => void;
+  onApplyStarterPack: () => void;
   onSelectCardDetail: (card: CardDetail) => void;
   onOpenDataSync: () => void;
 }
@@ -33,12 +36,14 @@ export function DirectoryTab({
   myCardIds,
   expiredCount,
   onToggleOwned,
+  onApplyStarterPack,
   onSelectCardDetail,
   onOpenDataSync,
 }: DirectoryTabProps) {
   const [selectedBank, setSelectedBank] = useState<string>('全部銀行');
   const [selectedTag, setSelectedTag] = useState<string>('全部標籤');
   const [selectedStatus, setSelectedStatus] = useState<string>('all');
+  const [onlyCashOrFlex, setOnlyCashOrFlex] = useState<boolean>(false);
   const [keyword, setKeyword] = useState<string>('');
   const [backlogOpen, setBacklogOpen] = useState<boolean>(false);
 
@@ -70,6 +75,9 @@ export function DirectoryTab({
       if (selectedStatus !== 'all' && card.status2027 !== selectedStatus) {
         return false;
       }
+      if (onlyCashOrFlex && classifyRewardKind(card).kind === 'restricted') {
+        return false;
+      }
       if (!q) return true;
       return (
         card.name.toLowerCase().includes(q) ||
@@ -84,11 +92,11 @@ export function DirectoryTab({
         )
       );
     });
-  }, [cards, selectedBank, selectedTag, selectedStatus, keyword]);
+  }, [cards, selectedBank, selectedTag, selectedStatus, onlyCashOrFlex, keyword]);
 
   const backlogCards = useMemo(() => {
     return top50Cards
-      .filter((item) => item.tier === 'backlog20' || item.rank > 30)
+      .filter((item) => item.tier === 'backlog20' || item.rank > 32)
       .sort((a, b) => a.rank - b.rank);
   }, [top50Cards]);
 
@@ -114,11 +122,22 @@ export function DirectoryTab({
         <div>
           <h1 className="tab-title">
             <BookOpen size={22} />
-            卡片規則圖鑑（{cards.length} 張）
+            找新卡 / 熱門圖鑑（{cards.length} 張）
           </h1>
           <p className="tab-desc hide-on-mobile">
-            用白話文拆解每張卡的 2027 最新公告狀態、回饋門檻、地雷避坑提醒與各通路加碼表格；下方附第 31–50 名熱門待擴充清單。
+            依 2027 社群討論熱度排行，直接篩選「現金／通用點數」或網購、日本旅遊神卡，點選「加入卡包」即可開始個人化試算。
           </p>
+        </div>
+
+        <div className="wallet-bulk-actions">
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={onApplyStarterPack}
+          >
+            <Sparkles size={16} />
+            一鍵帶入新手組
+          </button>
         </div>
       </div>
 
@@ -131,7 +150,7 @@ export function DirectoryTab({
               className="filter-input"
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
-              placeholder="搜尋卡名、銀行、通路或優惠關鍵字..."
+              placeholder="搜尋卡名、銀行、通路或優惠..."
               aria-label="搜尋卡片圖鑑"
             />
           </div>
@@ -155,10 +174,18 @@ export function DirectoryTab({
             onChange={(e) => setSelectedStatus(e.target.value)}
             aria-label="依 2027 公告狀態篩選"
           >
-            <option value="all">全部 2027 狀態</option>
+            <option value="all">全部狀態</option>
             <option value="confirmed_2027">2027 最新公告</option>
-            <option value="pending_2027_using_2026h2">暫列 2026H2（待公告）</option>
+            <option value="pending_2027_using_2026h2">2027 新規待公告</option>
           </select>
+
+          <button
+            type="button"
+            className={`filter-owned-btn ${onlyCashOrFlex ? 'active' : ''}`}
+            onClick={() => setOnlyCashOrFlex((prev) => !prev)}
+          >
+            💵 只看現金/通用點數
+          </button>
         </div>
 
         <div className="tag-filter-row">
@@ -191,6 +218,7 @@ export function DirectoryTab({
               0,
             );
             const expiry = getCardExpiryStatus(card.validPeriod);
+            const rewardMeta = classifyRewardKind(card);
 
             return (
               <article key={card.id} className="dir-card">
@@ -198,6 +226,9 @@ export function DirectoryTab({
                   <div className="dir-card-badges">
                     <span className="rank-pill">#{card.rank}</span>
                     <span className="bank-tag">{card.bank}</span>
+                    <span className={`reward-kind-pill kind-${rewardMeta.kind}`}>
+                      {rewardMeta.badgeText}
+                    </span>
                   </div>
                   <div className="dir-status-stack">
                     <span
@@ -213,7 +244,7 @@ export function DirectoryTab({
                       ) : (
                         <>
                           <Clock size={12} />
-                          暫列 2026H2
+                          2027 新規待公告
                         </>
                       )}
                     </span>
@@ -232,15 +263,15 @@ export function DirectoryTab({
 
                 <div className="dir-stats-strip">
                   <div>
-                    <span className="strip-label">國內保底</span>
+                    <span className="strip-label">國內一般消費</span>
                     <strong>{domesticBase.rate}%</strong>
                   </div>
                   <div>
-                    <span className="strip-label">海外保底</span>
+                    <span className="strip-label">國外一般消費</span>
                     <strong>{overseasBase.rate}%</strong>
                   </div>
                   <div>
-                    <span className="strip-label">加碼最高</span>
+                    <span className="strip-label">指定加碼最高</span>
                     <strong className="accent-rate">
                       {maxRuleRate > 0 ? `${maxRuleRate}%` : `${domesticBase.rate}%`}
                     </strong>
@@ -248,7 +279,7 @@ export function DirectoryTab({
                 </div>
 
                 <div className="tag-row-compact">
-                  {card.tags.map((tag) => (
+                  {card.tags.slice(0, 4).map((tag) => (
                     <span key={tag} className="tag-chip-sm">
                       #{tag}
                     </span>
@@ -258,10 +289,10 @@ export function DirectoryTab({
                 <div className="dir-card-actions">
                   <button
                     type="button"
-                    className="btn btn-primary btn-sm"
+                    className="btn btn-outline btn-sm"
                     onClick={() => onSelectCardDetail(card)}
                   >
-                    查看完整白話規則
+                    詳細白話規則
                   </button>
                   <button
                     type="button"
@@ -295,7 +326,7 @@ export function DirectoryTab({
           aria-expanded={backlogOpen}
         >
           <div>
-            <h2>第 31–50 名熱門討論待擴充清單（backlog20）</h2>
+            <h2>第 33–52 名熱門討論待擴充清單</h2>
             <p>
               共 {backlogCards.length} 張網友熱議候補卡別（含熱門用途與討論亮點摘要）
             </p>
@@ -308,9 +339,7 @@ export function DirectoryTab({
         {backlogOpen && (
           <div className="backlog-body">
             {backlogCards.length === 0 ? (
-              <div className="empty-state-box">
-                目前為範例資料模式（已預留第 31–50 名待擴充清單結構，匯入完整 top50_cards.json 後將自動展開顯示）。
-              </div>
+              <div className="empty-state-box">尚無候補清單資料。</div>
             ) : (
               <div className="backlog-grid">
                 {backlogCards.map((item) => (
