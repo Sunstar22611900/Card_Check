@@ -318,29 +318,27 @@ export function DirectoryTab({
         </div>
       )}
 
-      <section className="backlog-section">
-        <button
-          type="button"
-          className="backlog-toggle-header"
-          onClick={() => setBacklogOpen((prev) => !prev)}
-          aria-expanded={backlogOpen}
-        >
-          <div>
-            <h2>第 33–52 名熱門討論待擴充清單</h2>
-            <p>
-              共 {backlogCards.length} 張網友熱議候補卡別（含熱門用途與討論亮點摘要）
-            </p>
-          </div>
-          <span className="backlog-chevron">
-            {backlogOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-          </span>
-        </button>
+      {backlogCards.length > 0 && (
+        <section className="backlog-section">
+          <button
+            type="button"
+            className="backlog-toggle-header"
+            onClick={() => setBacklogOpen((prev) => !prev)}
+            aria-expanded={backlogOpen}
+          >
+            <div>
+              <h2>待擴充清單</h2>
+              <p>
+                共 {backlogCards.length} 張網友熱議候補卡別（含熱門用途與討論亮點摘要）
+              </p>
+            </div>
+            <span className="backlog-chevron">
+              {backlogOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+            </span>
+          </button>
 
-        {backlogOpen && (
-          <div className="backlog-body">
-            {backlogCards.length === 0 ? (
-              <div className="empty-state-box">尚無候補清單資料。</div>
-            ) : (
+          {backlogOpen && (
+            <div className="backlog-body">
               <div className="backlog-grid">
                 {backlogCards.map((item) => (
                   <div key={item.id} className="backlog-item">
@@ -385,10 +383,10 @@ export function DirectoryTab({
                   </div>
                 ))}
               </div>
-            )}
-          </div>
-        )}
-      </section>
+            </div>
+          )}
+        </section>
+      )}
     </div>
   );
 }

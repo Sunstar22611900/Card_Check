@@ -6,6 +6,7 @@ import rawTop50 from './data/top50_cards.json';
 import type {
   CardDetail,
   Merchant,
+  PaymentMethod,
   RegistrationCheckMap,
   SpendLedgerEntry,
   UserCardSetting,
@@ -17,9 +18,11 @@ import {
   getCardPlanOptions,
   getCardTierOptions,
   getCardTransitOptions,
+  loadPreferredPayments,
   loadRegistrationChecks,
   loadSpendLedger,
   loadUserCardSettings,
+  savePreferredPayments,
   saveRegistrationChecks,
   saveSpendLedger,
   saveUserCardSettings,
@@ -115,6 +118,7 @@ export function App() {
   const [cardSettings, setCardSettings] = useState<UserCardSettings>(loadUserCardSettings);
   const [regChecks, setRegChecks] = useState<RegistrationCheckMap>(loadRegistrationChecks);
   const [spendLedger, setSpendLedger] = useState<SpendLedgerEntry[]>(loadSpendLedger);
+  const [preferredPayments, setPreferredPayments] = useState<PaymentMethod[]>(loadPreferredPayments);
   const [selectedCardModal, setSelectedCardModal] = useState<CardDetail | null>(null);
   const [quickSetupCard, setQuickSetupCard] = useState<CardDetail | null>(null);
   const [userSyncModalOpen, setUserSyncModalOpen] = useState<boolean>(false);
@@ -202,6 +206,20 @@ export function App() {
   useEffect(() => {
     saveSpendLedger(spendLedger);
   }, [spendLedger]);
+
+  useEffect(() => {
+    savePreferredPayments(preferredPayments);
+  }, [preferredPayments]);
+
+  const handleTogglePreferredPayment = (pm: PaymentMethod) => {
+    setPreferredPayments((prev) =>
+      prev.includes(pm) ? prev.filter((item) => item !== pm) : [...prev, pm],
+    );
+  };
+
+  const handleSetPreferredPayments = (list: PaymentMethod[]) => {
+    setPreferredPayments(list);
+  };
 
   const handleSetBillingDay = (cardId: string, billingDay: number | undefined) => {
     setCardSettings((prev) => {
@@ -293,8 +311,17 @@ export function App() {
       regChecks,
       spendLedger,
       customMerchants,
+      preferredPayments,
     }),
-    [syncModalTimestamp, validMyCardIds, cardSettings, regChecks, spendLedger, customMerchants],
+    [
+      syncModalTimestamp,
+      validMyCardIds,
+      cardSettings,
+      regChecks,
+      spendLedger,
+      customMerchants,
+      preferredPayments,
+    ],
   );
 
   const handleImportUserBackup = (
@@ -308,6 +335,9 @@ export function App() {
     setRegChecks(finalPayload.regChecks);
     setSpendLedger(finalPayload.spendLedger);
     setCustomMerchants(finalPayload.customMerchants);
+    if (finalPayload.preferredPayments) {
+      setPreferredPayments(finalPayload.preferredPayments);
+    }
     setPendingIncomingBackup(null);
     clearSyncHashFromUrl();
   };
@@ -572,9 +602,11 @@ export function App() {
             cardSettings={cardSettings}
             regChecks={regChecks}
             spendLedger={spendLedger}
+            preferredPayments={preferredPayments}
             onToggleOwned={handleToggleOwned}
             onSelectCardDetail={setSelectedCardModal}
             onGoToDirectory={() => setActiveTab('directory')}
+            onGoToWallet={() => setActiveTab('wallet')}
             onApplyStarterPack={handleApplyStarterPack}
             onAddCustomMerchant={handleAddCustomMerchant}
             onDeleteCustomMerchant={handleDeleteCustomMerchant}
@@ -596,6 +628,9 @@ export function App() {
             cardSettings={cardSettings}
             regChecks={regChecks}
             spendLedger={spendLedger}
+            preferredPayments={preferredPayments}
+            onTogglePreferredPayment={handleTogglePreferredPayment}
+            onSetPreferredPayments={handleSetPreferredPayments}
             onToggleOwned={handleToggleOwned}
             onClearAll={handleClearWallet}
             onApplyStarterPack={handleApplyStarterPack}

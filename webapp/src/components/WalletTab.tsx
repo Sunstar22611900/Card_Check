@@ -3,10 +3,12 @@ import {
   AlertTriangle,
   BellRing,
   CalendarClock,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Clock,
+  CreditCard,
   ExternalLink,
   Flame,
   Info,
@@ -19,14 +21,16 @@ import {
   Trash2,
   Wallet,
 } from 'lucide-react';
-import type {
-  CardDetail,
-  CardRegistrationItem,
-  RegistrationCheckMap,
-  SpendLedgerEntry,
-  TransitCardType,
-  UserCardSetting,
-  UserCardSettings,
+import {
+  STANDARD_PAYMENTS,
+  type CardDetail,
+  type CardRegistrationItem,
+  type PaymentMethod,
+  type RegistrationCheckMap,
+  type SpendLedgerEntry,
+  type TransitCardType,
+  type UserCardSetting,
+  type UserCardSettings,
 } from '../types/creditCard';
 import { getBaseRateInfo } from '../utils/dataLoaders';
 import {
@@ -36,6 +40,7 @@ import {
   getRegistrationPeriodKey,
 } from '../utils/billingCycle';
 import {
+  BASIC_PREFERRED_PAYMENTS,
   classifyRewardKind,
   getCardNetworks,
   getCardPlanOptions,
@@ -54,6 +59,9 @@ interface WalletTabProps {
   cardSettings: UserCardSettings;
   regChecks: RegistrationCheckMap;
   spendLedger: SpendLedgerEntry[];
+  preferredPayments: PaymentMethod[];
+  onTogglePreferredPayment: (pm: PaymentMethod) => void;
+  onSetPreferredPayments: (list: PaymentMethod[]) => void;
   onToggleOwned: (cardId: string) => void;
   onClearAll: () => void;
   onApplyStarterPack: () => void;
@@ -82,6 +90,9 @@ export function WalletTab({
   cardSettings,
   regChecks,
   spendLedger,
+  preferredPayments,
+  onTogglePreferredPayment,
+  onSetPreferredPayments,
   onToggleOwned,
   onClearAll,
   onApplyStarterPack,
@@ -97,8 +108,15 @@ export function WalletTab({
   const [selectedBank, setSelectedBank] = useState<string>('全部銀行');
   const [keyword, setKeyword] = useState<string>('');
   const [remindersOpen, setRemindersOpen] = useState<boolean>(false);
+  const [paymentsOpen, setPaymentsOpen] = useState<boolean>(false);
   const [expandedSettingsMap, setExpandedSettingsMap] = useState<Record<string, boolean>>({});
   const [showLedgerForCard, setShowLedgerForCard] = useState<Record<string, boolean>>({});
+
+  const preferredSet = useMemo(() => new Set<string>(preferredPayments), [preferredPayments]);
+  const disabledPayments = useMemo(
+    () => STANDARD_PAYMENTS.filter((pm) => !preferredSet.has(pm)),
+    [preferredSet],
+  );
 
   const mySet = useMemo(() => new Set(myCardIds), [myCardIds]);
   const ownedCards = useMemo(
@@ -221,6 +239,74 @@ export function WalletTab({
           </button>
         </div>
       </div>
+
+      <section className="preferred-payments-panel">
+        <button
+          type="button"
+          className="wallet-reminders-toggle"
+          onClick={() => setPaymentsOpen((prev) => !prev)}
+        >
+          <div className="wallet-reminders-title">
+            <CreditCard size={17} />
+            <h2>我喜歡的支付方式</h2>
+            <span className="reminder-badge-done">
+              已啟用 {preferredPayments.length} / {STANDARD_PAYMENTS.length}
+            </span>
+            {disabledPayments.length > 0 && (
+              <span className="reminder-badge-pending">
+                已排除 {disabledPayments.slice(0, 3).join('、')}
+                {disabledPayments.length > 3 ? ` 等${disabledPayments.length}項` : ''}
+              </span>
+            )}
+          </div>
+          <span className="wallet-reminders-caret">
+            {paymentsOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+          </span>
+        </button>
+
+        {paymentsOpen && (
+          <div className="preferred-payments-body">
+            <p className="wallet-reminders-sub">
+              取消勾選沒在用的支付工具（例如不常用「街口支付」），搜尋店家時就不會再列出該支付專屬的優惠。
+            </p>
+            <div className="preferred-pm-actions">
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => onSetPreferredPayments([...STANDARD_PAYMENTS])}
+              >
+                全部勾選
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => onSetPreferredPayments([...BASIC_PREFERRED_PAYMENTS])}
+              >
+                只留常用（實體/線上/Apple/Google/LINE/悠遊卡）
+              </button>
+            </div>
+            <div className="preferred-pm-grid">
+              {STANDARD_PAYMENTS.map((pm) => {
+                const checked = preferredSet.has(pm);
+                return (
+                  <button
+                    key={pm}
+                    type="button"
+                    className={`preferred-pm-chip ${checked ? 'checked' : ''}`}
+                    onClick={() => onTogglePreferredPayment(pm)}
+                    aria-pressed={checked}
+                  >
+                    <span className="preferred-pm-box">
+                      {checked && <Check size={12} />}
+                    </span>
+                    <span>{pm}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </section>
 
       {ownedCards.length === 0 ? (
         <div className="empty-wallet-cta">

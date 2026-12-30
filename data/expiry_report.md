@@ -1,9 +1,9 @@
 # 信用卡優惠效期定期巡檢報告
 
 - **巡檢日期（台北時間）**：2026/12/30
-- **核對卡片總數**：32 張（已確認最新公告：26 張／暫列前期權益：6 張）
+- **核對卡片總數**：52 張（已確認最新公告：38 張／暫列前期權益：14 張）
 - **已超過期限**：0 張
-- **30 天內即將到期**：6 張
+- **30 天內即將到期**：11 張
 - **AI 聯網自動更新**：未啟用（未設定 GEMINI_API_KEY Secret，僅執行效期檢查與同步）
 
 ## ⏳ 30 天內即將到期卡片
@@ -14,6 +14,11 @@
 - **#27 樂天信用卡 Panda J 卡**（`rakuten-panda-j`）：效期 `2026/07/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益）`（剩餘 1 天）— [銀行官網](https://www.card.rakuten.com.tw/)
 - **#31 彰化銀行 My 購卡**（`chb-mybuy`）：效期 `2026/07/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益）`（剩餘 1 天）— [銀行官網](https://www.bankchb.com/frontend/mashup.jsp?funcId=62aed72f16)
 - **#32 彰化銀行 My 樂現金回饋卡**（`chb-myle`）：效期 `2026/07/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益）`（剩餘 1 天）— [銀行官網](https://www.bankchb.com/frontend/mashup.jsp?funcId=cdf27f7215)
+- **#34 凱基銀行 魔 BUY 悠遊鈦金卡**（`kgi-mobuy`）：效期 `2026/01/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益）`（剩餘 1 天）— [銀行官網](https://www.kgibank.com.tw/)
+- **#38 玉山銀行 星宇航空聯名卡**（`esun-starlux`）：效期 `2026/01/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益；2027 生日加碼待續報）`（剩餘 1 天）— [銀行官網](https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/starlux)
+- **#40 兆豐銀行 e秒刷鈦金卡**（`megabank-esecond`）：效期 `2026/01/01 - 2026/12/31（2027 尚未公告，暫列 2026 權益）`（剩餘 1 天）— [銀行官網](https://www.megabank.com.tw/personal/credit-card/card/e-young)
+- **#51 國泰世華 亞洲萬里通聯名卡**（`cathay-asiamiles`）：效期 `2026/01/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益；2027 世界卡機場接送已開放預約）`（剩餘 1 天）— [銀行官網](https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/intro/asia-miles/)
+- **#52 美國運通 簽帳白金卡**（`amex-platinum`）：效期 `2027/01/01 - 2027/12/31（2027/1/11 起享台北 Centurion City Lounge 月 4 次；飯店健身三溫暖已於 2026/12/31 終止）`（剩餘 1 天）— [銀行官網](https://www.americanexpress.com/zh-tw/credit-cards/all-cards/charge-cards/platinum/)
 
 ## 📋 尚未公告新版、暫列前期權益卡片
 
@@ -23,3 +28,11 @@
 - **#27 樂天信用卡 Panda J 卡**（`rakuten-panda-j`）：`2026/07/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益）` — [銀行官網](https://www.card.rakuten.com.tw/)
 - **#31 彰化銀行 My 購卡**（`chb-mybuy`）：`2026/07/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益）` — [銀行官網](https://www.bankchb.com/frontend/mashup.jsp?funcId=62aed72f16)
 - **#32 彰化銀行 My 樂現金回饋卡**（`chb-myle`）：`2026/07/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益）` — [銀行官網](https://www.bankchb.com/frontend/mashup.jsp?funcId=cdf27f7215)
+- **#34 凱基銀行 魔 BUY 悠遊鈦金卡**（`kgi-mobuy`）：`2026/01/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益）` — [銀行官網](https://www.kgibank.com.tw/)
+- **#36 星展銀行 PChome Prime 聯名卡**（`dbs-pchome`）：`2026/01/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益；聯名紅利兌換停車延至 2027/06/30）` — [銀行官網](https://www.dbs.com.tw/)
+- **#37 星展銀行 飛行世界商務卡**（`dbs-flight`）：`2026/01/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益；積金兌換四大航空與折抵年費方案延至 2027/06/30）` — [銀行官網](https://www.dbs.com.tw/)
+- **#38 玉山銀行 星宇航空聯名卡**（`esun-starlux`）：`2026/01/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益；2027 生日加碼待續報）` — [銀行官網](https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/starlux)
+- **#40 兆豐銀行 e秒刷鈦金卡**（`megabank-esecond`）：`2026/01/01 - 2026/12/31（2027 尚未公告，暫列 2026 權益）` — [銀行官網](https://www.megabank.com.tw/personal/credit-card/card/e-young)
+- **#45 合作金庫 卡娜赫拉的小動物悠遊聯名卡**（`tcb-kanahei`）：`2026/01/01 - 2026/12/31（2027 尚未公告，暫列 2026 權益；JCB 悠遊 10% 延至 2027/12/31）` — [銀行官網](https://www.tcb-bank.com.tw/)
+- **#47 台北富邦 Open Possible 聯名卡**（`fubon-openpossible`）：`2026/07/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益；新戶登錄延至 2027/01/31、一般消費 2027/02/01 起排除紐澳交易）` — [銀行官網](https://www.fubon.com/banking/personal/credit_card/all_card/openpossible/openpossible.htm)
+- **#51 國泰世華 亞洲萬里通聯名卡**（`cathay-asiamiles`）：`2026/01/01 - 2026/12/31（2027 尚未公告，暫列 2026H2 權益；2027 世界卡機場接送已開放預約）` — [銀行官網](https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/intro/asia-miles/)

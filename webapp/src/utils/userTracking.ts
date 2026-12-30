@@ -1,22 +1,60 @@
-import type {
-  CardDetail,
-  CardPlanOption,
-  CardRegistrationItem,
-  CardTierOption,
-  CardTierRulePatch,
-  MatchedRuleOption,
-  Merchant,
-  RegistrationCheckMap,
-  RewardKind,
-  SpendLedgerEntry,
-  TransitCardType,
-  UserCardSetting,
-  UserCardSettings,
+import {
+  STANDARD_PAYMENTS,
+  type CardDetail,
+  type CardPlanOption,
+  type CardRegistrationItem,
+  type CardTierOption,
+  type CardTierRulePatch,
+  type MatchedRuleOption,
+  type Merchant,
+  type PaymentMethod,
+  type RegistrationCheckMap,
+  type RewardKind,
+  type SpendLedgerEntry,
+  type TransitCardType,
+  type UserCardSetting,
+  type UserCardSettings,
 } from '../types/creditCard';
 
 export const USER_CARD_SETTINGS_KEY = 'my_card_settings_2027';
 export const USER_REG_CHECKS_KEY = 'my_card_reg_checks_2027';
 export const USER_SPEND_LEDGER_KEY = 'my_card_spend_ledger_2027';
+export const USER_PREFERRED_PAYMENTS_KEY = 'my_preferred_payments_2027';
+
+export const BASIC_PREFERRED_PAYMENTS: PaymentMethod[] = [
+  '實體刷卡',
+  '線上刷卡',
+  'Apple Pay',
+  'Google Pay',
+  'LINE Pay',
+  '悠遊卡',
+];
+
+export function loadPreferredPayments(): PaymentMethod[] {
+  try {
+    const raw = window.localStorage.getItem(USER_PREFERRED_PAYMENTS_KEY);
+    if (!raw) return [...STANDARD_PAYMENTS];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [...STANDARD_PAYMENTS];
+    const allowed = new Set<string>(STANDARD_PAYMENTS);
+    return parsed.filter(
+      (pm): pm is PaymentMethod => typeof pm === 'string' && allowed.has(pm),
+    );
+  } catch {
+    return [...STANDARD_PAYMENTS];
+  }
+}
+
+export function savePreferredPayments(payments: PaymentMethod[]): void {
+  try {
+    window.localStorage.setItem(
+      USER_PREFERRED_PAYMENTS_KEY,
+      JSON.stringify(payments),
+    );
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 export function loadUserCardSettings(): UserCardSettings {
   try {

@@ -1,8 +1,10 @@
-import type {
-  Merchant,
-  RegistrationCheckMap,
-  SpendLedgerEntry,
-  UserCardSettings,
+import {
+  STANDARD_PAYMENTS,
+  type Merchant,
+  type PaymentMethod,
+  type RegistrationCheckMap,
+  type SpendLedgerEntry,
+  type UserCardSettings,
 } from '../types/creditCard';
 
 export interface UserBackupPayload {
@@ -13,6 +15,7 @@ export interface UserBackupPayload {
   regChecks: RegistrationCheckMap;
   spendLedger: SpendLedgerEntry[];
   customMerchants: Merchant[];
+  preferredPayments?: PaymentMethod[];
 }
 
 export type BackupParseResult =
@@ -94,12 +97,20 @@ export function validateBackupPayload(raw: unknown): BackupParseResult {
         }))
     : [];
 
+  const allowedPayments = new Set<string>(STANDARD_PAYMENTS);
+  const preferredPayments = Array.isArray(obj.preferredPayments)
+    ? obj.preferredPayments.filter(
+        (pm): pm is PaymentMethod => typeof pm === 'string' && allowedPayments.has(pm),
+      )
+    : undefined;
+
   if (
     myCardIds.length === 0 &&
     Object.keys(cardSettings).length === 0 &&
     Object.keys(regChecks).length === 0 &&
     spendLedger.length === 0 &&
-    customMerchants.length === 0
+    customMerchants.length === 0 &&
+    preferredPayments === undefined
   ) {
     return {
       ok: false,
@@ -120,6 +131,7 @@ export function validateBackupPayload(raw: unknown): BackupParseResult {
       regChecks,
       spendLedger,
       customMerchants,
+      ...(preferredPayments !== undefined ? { preferredPayments } : {}),
     },
   };
 }
@@ -239,6 +251,13 @@ export function mergeUserBackups(
     }
   }
 
+  const mergedPreferred =
+    current.preferredPayments && incoming.preferredPayments
+      ? Array.from(
+          new Set([...current.preferredPayments, ...incoming.preferredPayments]),
+        )
+      : incoming.preferredPayments ?? current.preferredPayments;
+
   return {
     version: 1,
     exportedAt: new Date().toISOString(),
@@ -247,5 +266,6 @@ export function mergeUserBackups(
     regChecks: mergedRegChecks,
     spendLedger: mergedLedger,
     customMerchants: Array.from(merchantMap.values()),
+    ...(mergedPreferred !== undefined ? { preferredPayments: mergedPreferred } : {}),
   };
 }

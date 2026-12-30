@@ -629,7 +629,7 @@
     "id": "sinopac-55688",
     "bank": "永豐銀行",
     "name": "55688 聯名卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "交通計程車",
       "高鐵台鐵",
@@ -647,7 +647,7 @@
     "id": "kgi-mobuy",
     "bank": "凱基銀行",
     "name": "魔 BUY 悠遊鈦金卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "行動支付",
       "LINE Pay",
@@ -666,7 +666,7 @@
     "id": "feib-happy",
     "bank": "遠東商銀",
     "name": "遠東快樂信用卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "百貨聯名",
       "SOGO遠百",
@@ -686,7 +686,7 @@
     "id": "dbs-pchome",
     "bank": "星展銀行",
     "name": "PChome Prime 聯名卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "網購",
       "PChome購物",
@@ -704,7 +704,7 @@
     "id": "dbs-flight",
     "bank": "星展銀行",
     "name": "飛行世界商務卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "航空哩程",
       "海外旅遊",
@@ -723,7 +723,7 @@
     "id": "esun-starlux",
     "bank": "玉山銀行",
     "name": "星宇航空聯名卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "航空哩程",
       "星宇航空",
@@ -742,7 +742,7 @@
     "id": "ctbc-chinaairlines",
     "bank": "中國信託",
     "name": "中華航空聯名卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "航空哩程",
       "中華航空",
@@ -760,7 +760,7 @@
     "id": "megabank-esecond",
     "bank": "兆豐銀行",
     "name": "e秒刷鈦金卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "網購",
       "分期0利率",
@@ -777,7 +777,7 @@
     "id": "firstbank-ileo",
     "bank": "第一銀行",
     "name": "iLEO 信用卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "行動支付",
       "台灣Pay",
@@ -796,7 +796,7 @@
     "id": "ctbc-cpc",
     "bank": "中國信託",
     "name": "中油聯名卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "加油",
       "中油Pay",
@@ -813,7 +813,7 @@
     "id": "ubot-green",
     "bank": "聯邦銀行",
     "name": "綠卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "電動車充電",
       "Gogoro",
@@ -832,7 +832,7 @@
     "id": "taishin-gogoro",
     "bank": "台新銀行",
     "name": "Gogoro Rewards 聯名卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "Gogoro",
       "電池資費",
@@ -849,7 +849,7 @@
     "id": "tcb-kanahei",
     "bank": "合作金庫",
     "name": "卡娜赫拉的小動物悠遊聯名卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "行動支付",
       "台灣Pay",
@@ -867,7 +867,7 @@
     "id": "tbb-sustainable",
     "bank": "臺灣企銀",
     "name": "永續生活卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "無腦現金回饋",
       "綠色消費",
@@ -885,7 +885,7 @@
     "id": "fubon-openpossible",
     "bank": "台北富邦",
     "name": "Open Possible 聯名卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "電信繳費",
       "電動車充電",
@@ -903,7 +903,7 @@
     "id": "taishin-skm",
     "bank": "台新銀行",
     "name": "新光三越聯名卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "百貨聯名",
       "新光三越",
@@ -921,7 +921,7 @@
     "id": "feib-lehang",
     "bank": "遠東商銀",
     "name": "遠東樂行卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "交通",
       "加油",
@@ -940,7 +940,7 @@
     "id": "scsb-teresa",
     "bank": "上海商銀",
     "name": "Teresa Card",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "網購",
       "餐飲外送",
@@ -958,7 +958,7 @@
     "id": "cathay-asiamiles",
     "bank": "國泰世華",
     "name": "亞洲萬里通聯名卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "航空哩程",
       "亞洲萬里通",
@@ -976,7 +976,7 @@
     "id": "amex-platinum",
     "bank": "美國運通",
     "name": "簽帳白金卡",
-    "tier": "backlog20",
+    "tier": "core52",
     "primaryUses": [
       "頂級卡",
       "機場貴賓室",

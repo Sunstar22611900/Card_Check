@@ -581,6 +581,7 @@ export function recommendForMerchant(
     spendContext?: SpendContextMode;
     cardSettings?: UserCardSettings;
     regChecks?: RegistrationCheckMap;
+    preferredPayments?: PaymentMethod[];
   },
 ): RecommendationOutput {
   const mySet = new Set(myCardIds);
@@ -589,6 +590,10 @@ export function recommendForMerchant(
   const spendContext = options?.spendContext ?? 'auto';
   const cardSettings = options?.cardSettings;
   const regChecks = options?.regChecks;
+  const allowedPaymentSet =
+    options?.preferredPayments !== undefined
+      ? new Set<string>(options.preferredPayments)
+      : null;
 
   const { effectiveMerchant, isOverseasContext } = applySpendContext(
     merchant,
@@ -630,6 +635,9 @@ export function recommendForMerchant(
       const evaluated = evaluateRule(rule, effectiveMerchant);
       if (evaluated) {
         let payments = evaluated.recommendedPayments;
+        if (allowedPaymentSet) {
+          payments = payments.filter((pm) => allowedPaymentSet.has(pm));
+        }
         if (isOwned && effectiveNet && effectiveNet !== 'JCB') {
           payments = payments.filter((pm) => pm !== 'QUICPay');
         }
@@ -715,21 +723,30 @@ export function recommendForMerchant(
 
     const baseMatch = evaluateBaseRate(card, effectiveMerchant, isOverseasContext);
     if (baseMatch) {
-      let adjustedBase = baseMatch;
-      if (activeTier) {
-        const isOverseas = adjustedBase.matchType === 'base_overseas';
-        const overrideBase = isOverseas
-          ? activeTier.overseasBaseOverride
-          : activeTier.domesticBaseOverride;
-        if (typeof overrideBase === 'number') {
-          adjustedBase = {
-            ...adjustedBase,
-            rate: overrideBase,
-            maxRate: overrideBase,
-          };
-        }
+      let basePayments = baseMatch.recommendedPayments;
+      if (allowedPaymentSet) {
+        basePayments = basePayments.filter((pm) => allowedPaymentSet.has(pm));
       }
-      matched.push(adjustedBase);
+      if (basePayments.length > 0) {
+        let adjustedBase: MatchedRuleOption =
+          basePayments === baseMatch.recommendedPayments
+            ? baseMatch
+            : { ...baseMatch, recommendedPayments: basePayments };
+        if (activeTier) {
+          const isOverseas = adjustedBase.matchType === 'base_overseas';
+          const overrideBase = isOverseas
+            ? activeTier.overseasBaseOverride
+            : activeTier.domesticBaseOverride;
+          if (typeof overrideBase === 'number') {
+            adjustedBase = {
+              ...adjustedBase,
+              rate: overrideBase,
+              maxRate: overrideBase,
+            };
+          }
+        }
+        matched.push(adjustedBase);
+      }
     }
 
     const sortRuleOptions = (a: MatchedRuleOption, b: MatchedRuleOption) => {

@@ -25,18 +25,19 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
-import type {
-  CardDetail,
-  CardRecommendation,
-  CategoryName,
-  Merchant,
-  PaymentMethod,
-  RegistrationCheckMap,
-  SpendContextMode,
-  SpendLedgerEntry,
-  TransitCardType,
-  UserCardSetting,
-  UserCardSettings,
+import {
+  STANDARD_PAYMENTS,
+  type CardDetail,
+  type CardRecommendation,
+  type CategoryName,
+  type Merchant,
+  type PaymentMethod,
+  type RegistrationCheckMap,
+  type SpendContextMode,
+  type SpendLedgerEntry,
+  type TransitCardType,
+  type UserCardSetting,
+  type UserCardSettings,
 } from '../types/creditCard';
 import {
   recommendForMerchant,
@@ -75,9 +76,11 @@ interface FinderTabProps {
   cardSettings: UserCardSettings;
   regChecks: RegistrationCheckMap;
   spendLedger: SpendLedgerEntry[];
+  preferredPayments: PaymentMethod[];
   onToggleOwned: (cardId: string) => void;
   onSelectCardDetail: (card: CardDetail) => void;
   onGoToDirectory: () => void;
+  onGoToWallet: () => void;
   onApplyStarterPack: () => void;
   onAddCustomMerchant: (merchant: Merchant) => void;
   onDeleteCustomMerchant: (merchantId: string) => void;
@@ -208,9 +211,11 @@ export function FinderTab({
   cardSettings,
   regChecks,
   spendLedger,
+  preferredPayments,
   onToggleOwned,
   onSelectCardDetail,
   onGoToDirectory,
+  onGoToWallet,
   onApplyStarterPack,
   onAddCustomMerchant,
   onDeleteCustomMerchant,
@@ -367,6 +372,11 @@ export function FinderTab({
     setShowAllOtherCards(false);
   };
 
+  const excludedPreferredPayments = useMemo(() => {
+    const allowed = new Set<string>(preferredPayments);
+    return STANDARD_PAYMENTS.filter((pm) => !allowed.has(pm));
+  }, [preferredPayments]);
+
   const recommendation = useMemo(() => {
     if (!activeMerchant) return null;
     return recommendForMerchant(activeMerchant, cards, myCardIds, {
@@ -375,6 +385,7 @@ export function FinderTab({
       spendContext,
       cardSettings,
       regChecks,
+      preferredPayments,
     });
   }, [
     activeMerchant,
@@ -385,6 +396,7 @@ export function FinderTab({
     spendContext,
     cardSettings,
     regChecks,
+    preferredPayments,
   ]);
 
   const toggleExpandCard = (cardId: string) => {
@@ -1430,6 +1442,25 @@ export function FinderTab({
           </section>
 
           <section className="recommendations-section">
+            {excludedPreferredPayments.length > 0 && (
+              <div className="finder-filtered-pm-banner">
+                <span>
+                  💳 已依你的支付偏好隱藏：
+                  {excludedPreferredPayments.slice(0, 4).join('、')}
+                  {excludedPreferredPayments.length > 4
+                    ? ` 等 ${excludedPreferredPayments.length} 項`
+                    : ''}
+                </span>
+                <button
+                  type="button"
+                  className="finder-adjust-pm-btn"
+                  onClick={onGoToWallet}
+                >
+                  去卡包調整
+                </button>
+              </div>
+            )}
+
             <div className="section-header-bar finder-controls-header">
               <div>
                 <h3 className="section-heading">
