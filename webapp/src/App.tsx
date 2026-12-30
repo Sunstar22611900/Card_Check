@@ -50,7 +50,7 @@ import { DataSyncModal } from './components/DataSyncModal';
 import { UserSyncModal } from './components/UserSyncModal';
 import {
   clearSyncHashFromUrl,
-  decodeBackupFromCode,
+  decodeBackupFromCodeAsync,
   extractSyncCodeFromHash,
   mergeUserBackups,
   type UserBackupPayload,
@@ -133,13 +133,22 @@ export function App() {
   const [userSyncModalOpen, setUserSyncModalOpen] = useState<boolean>(false);
   const [syncModalTimestamp, setSyncModalTimestamp] = useState<string>('');
   const [pendingIncomingBackup, setPendingIncomingBackup] = useState<UserBackupPayload | null>(
-    () => {
-      const code = extractSyncCodeFromHash();
-      if (!code) return null;
-      const parsed = decodeBackupFromCode(code);
-      return parsed.ok ? parsed.payload : null;
-    },
+    null,
   );
+
+  useEffect(() => {
+    const code = extractSyncCodeFromHash();
+    if (!code) return;
+    let cancelled = false;
+    decodeBackupFromCodeAsync(code).then((parsed) => {
+      if (!cancelled && parsed.ok) {
+        setPendingIncomingBackup(parsed.payload);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const [syncMeta, setSyncMeta] = useState<DataSyncMeta>(initialData.meta);
   const [syncModalOpen, setSyncModalOpen] = useState<boolean>(false);

@@ -5,6 +5,8 @@ import {
   type PaymentMethod,
   type RegistrationCheckMap,
   type SpendLedgerEntry,
+  type TransitCardType,
+  type UserCardSetting,
   type UserCardSettings,
 } from '../types/creditCard';
 
@@ -25,6 +27,38 @@ export type BackupParseResult =
   | { ok: false; error: string };
 
 const SYNC_HASH_PREFIX = '#sync=';
+const COMPACT_V2_PREFIX = 'c2.';
+const DEFLATE_V2_PREFIX = 'z2.';
+const TRANSIT_LIST = ['無交通卡', '悠遊卡', '一卡通', 'icash 2.0'] as const satisfies readonly TransitCardType[];
+
+interface CompactCardSetting {
+  n?: string;
+  t?: number | string;
+  p?: string;
+  r?: string;
+  b?: number;
+}
+
+type CompactSpendTuple = [
+  string,
+  string,
+  string,
+  number,
+  string,
+  string,
+  string?,
+];
+
+interface CompactBackupPayloadV2 {
+  v: 2;
+  c?: string[];
+  s?: Record<string, CompactCardSetting>;
+  b?: BankBillingDays;
+  g?: string[];
+  l?: CompactSpendTuple[];
+  m?: Merchant[];
+  p?: number;
+}
 
 function bytesToBase64Url(bytes: Uint8Array): string {
   let binary = '';
@@ -44,6 +78,219 @@ function base64UrlToBytes(code: string): Uint8Array {
     bytes[i] = binary.charCodeAt(i);
   }
   return bytes;
+}
+
+function extractCodePart(input: string): string {
+  const trimmed = input.trim();
+  const hashIdx = trimmed.indexOf(SYNC_HASH_PREFIX);
+  if (hashIdx !== -1) {
+    return trimmed.slice(hashIdx + SYNC_HASH_PREFIX.length).trim();
+  }
+  return trimmed;
+}
+
+async function deflateRawBytes(input: Uint8Array): Promise<Uint8Array | null> {
+  try {
+    if (typeof CompressionStream === 'undefined') return null;
+    const copy = new Uint8Array(input.byteLength);
+    copy.set(input);
+    const stream = new Blob([copy])
+      .stream()
+      .pipeThrough(new CompressionStream('deflate-raw'));
+    const buf = await new Response(stream).arrayBuffer();
+    return new Uint8Array(buf);
+  } catch {
+    return null;
+  }
+}
+
+async function inflateRawBytes(input: Uint8Array): Promise<Uint8Array | null> {
+  try {
+    if (typeof DecompressionStream === 'undefined') return null;
+    const copy = new Uint8Array(input.byteLength);
+    copy.set(input);
+    const stream = new Blob([copy])
+      .stream()
+      .pipeThrough(new DecompressionStream('deflate-raw'));
+    const buf = await new Response(stream).arrayBuffer();
+    return new Uint8Array(buf);
+  } catch {
+    return null;
+  }
+}
+
+function compactBackupPayload(payload: UserBackupPayload): CompactBackupPayloadV2 {
+  const out: CompactBackupPayloadV2 = { v: 2 };
+
+  if (payload.myCardIds.length > 0) {
+    out.c = payload.myCardIds;
+  }
+
+  const compactSettings: Record<string, CompactCardSetting> = {};
+  for (const [cardId, setting] of Object.entries(payload.cardSettings)) {
+    const compact: CompactCardSetting = {};
+    if (setting.selectedNetwork) compact.n = setting.selectedNetwork;
+    if (setting.selectedTransitCard) {
+      const idx = (TRANSIT_LIST as readonly string[]).indexOf(
+        setting.selectedTransitCard,
+      );
+      compact.t = idx >= 0 ? idx : setting.selectedTransitCard;
+    }
+    if (setting.selectedPlan) compact.p = setting.selectedPlan;
+    if (setting.selectedTier) compact.r = setting.selectedTier;
+    if (typeof setting.billingDay === 'number') compact.b = setting.billingDay;
+    if (Object.keys(compact).length > 0) {
+      compactSettings[cardId] = compact;
+    }
+  }
+  if (Object.keys(compactSettings).length > 0) {
+    out.s = compactSettings;
+  }
+
+  if (payload.bankBillingDays && Object.keys(payload.bankBillingDays).length > 0) {
+    out.b = payload.bankBillingDays;
+  }
+
+  const activeRegs = Object.entries(payload.regChecks)
+    .filter(([, checked]) => Boolean(checked))
+    .map(([key]) => key);
+  if (activeRegs.length > 0) {
+    out.g = activeRegs;
+  }
+
+  if (payload.spendLedger.length > 0) {
+    out.l = payload.spendLedger.map((item) =>
+      item.note
+        ? [
+            item.cardId,
+            item.capGroupKey,
+            item.cycleKey,
+            item.amount,
+            item.merchantName,
+            item.dateISO,
+            item.note,
+          ]
+        : [
+            item.cardId,
+            item.capGroupKey,
+            item.cycleKey,
+            item.amount,
+            item.merchantName,
+            item.dateISO,
+          ],
+    );
+  }
+
+  if (payload.customMerchants.length > 0) {
+    out.m = payload.customMerchants;
+  }
+
+  if (payload.preferredPayments !== undefined) {
+    const prefSet = new Set<string>(payload.preferredPayments);
+    const allEnabled =
+      prefSet.size === STANDARD_PAYMENTS.length &&
+      STANDARD_PAYMENTS.every((pm) => prefSet.has(pm));
+    if (!allEnabled) {
+      let mask = 0;
+      STANDARD_PAYMENTS.forEach((pm, idx) => {
+        if (prefSet.has(pm)) {
+          mask |= 1 << idx;
+        }
+      });
+      out.p = mask;
+    }
+  }
+
+  return out;
+}
+
+function expandCompactPayload(raw: Record<string, unknown>): BackupParseResult {
+  if (raw.v !== 2) {
+    return validateBackupPayload(raw);
+  }
+
+  const myCardIds = Array.isArray(raw.c)
+    ? raw.c.filter((id): id is string => typeof id === 'string')
+    : [];
+
+  const cardSettings: UserCardSettings = {};
+  if (raw.s && typeof raw.s === 'object' && !Array.isArray(raw.s)) {
+    for (const [cardId, val] of Object.entries(raw.s)) {
+      if (!val || typeof val !== 'object' || Array.isArray(val)) continue;
+      const obj = val as Record<string, unknown>;
+      const restored: UserCardSetting = {};
+      if (typeof obj.n === 'string' && obj.n) restored.selectedNetwork = obj.n;
+      if (typeof obj.t === 'number' && Number.isInteger(obj.t)) {
+        const mapped = TRANSIT_LIST[obj.t];
+        if (mapped) restored.selectedTransitCard = mapped;
+      } else if (typeof obj.t === 'string' && obj.t) {
+        restored.selectedTransitCard = obj.t as TransitCardType;
+      }
+      if (typeof obj.p === 'string' && obj.p) restored.selectedPlan = obj.p;
+      if (typeof obj.r === 'string' && obj.r) restored.selectedTier = obj.r;
+      if (typeof obj.b === 'number' && Number.isFinite(obj.b)) {
+        restored.billingDay = Math.round(obj.b);
+      }
+      if (Object.keys(restored).length > 0) {
+        cardSettings[cardId] = restored;
+      }
+    }
+  }
+
+  const regChecks: RegistrationCheckMap = {};
+  if (Array.isArray(raw.g)) {
+    for (const key of raw.g) {
+      if (typeof key === 'string' && key) {
+        regChecks[key] = true;
+      }
+    }
+  }
+
+  const spendLedger: SpendLedgerEntry[] = [];
+  if (Array.isArray(raw.l)) {
+    raw.l.forEach((tuple, idx) => {
+      if (!Array.isArray(tuple) || tuple.length < 6) return;
+      const [cardId, capGroupKey, cycleKey, amount, merchantName, dateISO, note] = tuple;
+      if (
+        typeof cardId === 'string' &&
+        typeof capGroupKey === 'string' &&
+        typeof cycleKey === 'string' &&
+        typeof amount === 'number' &&
+        Number.isFinite(amount) &&
+        typeof merchantName === 'string' &&
+        typeof dateISO === 'string'
+      ) {
+        spendLedger.push({
+          id: `sp_imp_${idx}_${dateISO}`,
+          cardId,
+          capGroupKey,
+          cycleKey,
+          amount,
+          merchantName,
+          dateISO,
+          ...(typeof note === 'string' && note ? { note } : {}),
+        });
+      }
+    });
+  }
+
+  const customMerchants = Array.isArray(raw.m) ? raw.m : [];
+  const preferredPayments: PaymentMethod[] =
+    typeof raw.p === 'number' && Number.isFinite(raw.p)
+      ? STANDARD_PAYMENTS.filter((_, idx) => ((raw.p as number) & (1 << idx)) !== 0)
+      : [...STANDARD_PAYMENTS];
+
+  return validateBackupPayload({
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    myCardIds,
+    cardSettings,
+    ...(raw.b && typeof raw.b === 'object' ? { bankBillingDays: raw.b } : {}),
+    regChecks,
+    spendLedger,
+    customMerchants,
+    preferredPayments,
+  });
 }
 
 export function validateBackupPayload(raw: unknown): BackupParseResult {
@@ -156,9 +403,23 @@ export function validateBackupPayload(raw: unknown): BackupParseResult {
 }
 
 export function encodeBackupToCode(payload: UserBackupPayload): string {
-  const json = JSON.stringify(payload);
+  const compact = compactBackupPayload(payload);
+  const json = JSON.stringify(compact);
   const bytes = new TextEncoder().encode(json);
-  return bytesToBase64Url(bytes);
+  return `${COMPACT_V2_PREFIX}${bytesToBase64Url(bytes)}`;
+}
+
+export async function encodeBackupToCodeAsync(
+  payload: UserBackupPayload,
+): Promise<string> {
+  const compact = compactBackupPayload(payload);
+  const json = JSON.stringify(compact);
+  const rawBytes = new TextEncoder().encode(json);
+  const compressed = await deflateRawBytes(rawBytes);
+  if (compressed && compressed.byteLength < rawBytes.byteLength) {
+    return `${DEFLATE_V2_PREFIX}${bytesToBase64Url(compressed)}`;
+  }
+  return `${COMPACT_V2_PREFIX}${bytesToBase64Url(rawBytes)}`;
 }
 
 export function decodeBackupFromCode(input: string): BackupParseResult {
@@ -167,13 +428,19 @@ export function decodeBackupFromCode(input: string): BackupParseResult {
     return { ok: false, error: '請貼上同步連結或同步代碼。' };
   }
 
-  let code = trimmed;
-  const hashIdx = trimmed.indexOf(SYNC_HASH_PREFIX);
-  if (hashIdx !== -1) {
-    code = trimmed.slice(hashIdx + SYNC_HASH_PREFIX.length).trim();
-  }
+  const code = extractCodePart(trimmed);
 
   try {
+    if (code.startsWith(COMPACT_V2_PREFIX)) {
+      const bytes = base64UrlToBytes(code.slice(COMPACT_V2_PREFIX.length));
+      const jsonText = new TextDecoder().decode(bytes);
+      const parsed: unknown = JSON.parse(jsonText);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return { ok: false, error: '同步代碼格式錯誤（非有效資料物件）。' };
+      }
+      return expandCompactPayload(parsed as Record<string, unknown>);
+    }
+
     const bytes = base64UrlToBytes(code);
     const jsonText = new TextDecoder().decode(bytes);
     const parsed: unknown = JSON.parse(jsonText);
@@ -186,8 +453,52 @@ export function decodeBackupFromCode(input: string): BackupParseResult {
   }
 }
 
+export async function decodeBackupFromCodeAsync(
+  input: string,
+): Promise<BackupParseResult> {
+  const trimmed = input.trim();
+  if (!trimmed) {
+    return { ok: false, error: '請貼上同步連結或同步代碼。' };
+  }
+
+  const code = extractCodePart(trimmed);
+  if (code.startsWith(DEFLATE_V2_PREFIX)) {
+    try {
+      const compressed = base64UrlToBytes(code.slice(DEFLATE_V2_PREFIX.length));
+      const inflated = await inflateRawBytes(compressed);
+      if (!inflated) {
+        return {
+          ok: false,
+          error: '目前瀏覽器不支援解壓縮此同步代碼，請改用較新瀏覽器或匯入 JSON 備份檔。',
+        };
+      }
+      const jsonText = new TextDecoder().decode(inflated);
+      const parsed: unknown = JSON.parse(jsonText);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return { ok: false, error: '同步代碼格式錯誤（非有效資料物件）。' };
+      }
+      return expandCompactPayload(parsed as Record<string, unknown>);
+    } catch {
+      return {
+        ok: false,
+        error: '無法解析這組壓縮同步代碼或連結，請確認是否完整複製（沒有遺漏字元）。',
+      };
+    }
+  }
+
+  return decodeBackupFromCode(trimmed);
+}
+
 export function buildSyncUrl(payload: UserBackupPayload): string {
   const code = encodeBackupToCode(payload);
+  const base = `${window.location.origin}${window.location.pathname}`;
+  return `${base}${SYNC_HASH_PREFIX}${code}`;
+}
+
+export async function buildSyncUrlAsync(
+  payload: UserBackupPayload,
+): Promise<string> {
+  const code = await encodeBackupToCodeAsync(payload);
   const base = `${window.location.origin}${window.location.pathname}`;
   return `${base}${SYNC_HASH_PREFIX}${code}`;
 }

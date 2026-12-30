@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import {
+  AlertTriangle,
   Check,
   Copy,
   Download,
   GitMerge,
   Link2,
+  Maximize2,
   QrCode,
   Replace,
   Share2,
@@ -14,9 +16,11 @@ import {
 } from 'lucide-react';
 import {
   buildSyncUrl,
-  decodeBackupFromCode,
+  buildSyncUrlAsync,
+  decodeBackupFromCodeAsync,
   downloadBackupJson,
   encodeBackupToCode,
+  encodeBackupToCodeAsync,
   parseBackupJsonFile,
   type UserBackupPayload,
 } from '../utils/userBackup';
@@ -35,6 +39,8 @@ export function UserSyncModal({
   const [pasteInput, setPasteInput] = useState<string>('');
   const [copiedType, setCopiedType] = useState<'url' | 'code' | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
+  const [compactQrOnly, setCompactQrOnly] = useState<boolean>(false);
+  const [qrZoomOpen, setQrZoomOpen] = useState<boolean>(false);
   const [importMode, setImportMode] = useState<'merge' | 'overwrite'>('merge');
   const [feedback, setFeedback] = useState<{
     type: 'success' | 'error';
@@ -43,15 +49,63 @@ export function UserSyncModal({
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const syncUrl = useMemo(() => buildSyncUrl(payload), [payload]);
-  const syncCode = useMemo(() => encodeBackupToCode(payload), [payload]);
+  const hasExtraHistory =
+    payload.spendLedger.length > 0 || payload.customMerchants.length > 0;
+
+  const effectiveQrPayload = useMemo<UserBackupPayload>(() => {
+    if (!compactQrOnly) return payload;
+    return {
+      ...payload,
+      spendLedger: [],
+      customMerchants: [],
+    };
+  }, [payload, compactQrOnly]);
+
+  const fallbackSyncCode = useMemo(
+    () => encodeBackupToCode(effectiveQrPayload),
+    [effectiveQrPayload],
+  );
+  const fallbackSyncUrl = useMemo(
+    () => buildSyncUrl(effectiveQrPayload),
+    [effectiveQrPayload],
+  );
+
+  const [compressedSync, setCompressedSync] = useState<{
+    key: string;
+    code: string;
+    url: string;
+  } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      encodeBackupToCodeAsync(effectiveQrPayload),
+      buildSyncUrlAsync(effectiveQrPayload),
+    ]).then(([code, url]) => {
+      if (!active) return;
+      setCompressedSync({ key: fallbackSyncCode, code, url });
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [effectiveQrPayload, fallbackSyncCode]);
+
+  const syncCode =
+    compressedSync?.key === fallbackSyncCode ? compressedSync.code : fallbackSyncCode;
+  const syncUrl =
+    compressedSync?.key === fallbackSyncCode ? compressedSync.url : fallbackSyncUrl;
 
   useEffect(() => {
     let active = true;
     QRCode.toDataURL(syncUrl, {
-      width: 220,
-      margin: 1,
-      errorCorrectionLevel: 'M',
+      width: 512,
+      margin: 4,
+      errorCorrectionLevel: 'L',
+      color: {
+        dark: '#000000',
+        light: '#ffffff',
+      },
     })
       .then((url) => {
         if (active) setQrDataUrl(url);
@@ -84,8 +138,8 @@ export function UserSyncModal({
     }
   };
 
-  const handleImportFromText = () => {
-    const result = decodeBackupFromCode(pasteInput);
+  const handleImportFromText = async () => {
+    const result = await decodeBackupFromCodeAsync(pasteInput);
     if (!result.ok) {
       setFeedback({ type: 'error', text: result.error });
       return;
@@ -189,22 +243,53 @@ export function UserSyncModal({
             </h3>
             <div className="sync-qr-layout">
               {qrDataUrl ? (
-                <div className="sync-qr-box">
+                <button
+                  type="button"
+                  className="sync-qr-box"
+                  onClick={() => setQrZoomOpen(true)}
+                  title="點擊全螢幕放大 QR Code"
+                >
                   <img
                     src={qrDataUrl}
                     alt="跨裝置同步 QR Code"
                     className="sync-qr-img"
                   />
-                  <span>手機相機掃描直接帶入</span>
-                </div>
+                  <span className="sync-qr-caption">
+                    <Maximize2 size={12} />
+                    點擊放大 QR Code（手機相機掃描）
+                  </span>
+                </button>
               ) : (
                 <div className="sync-qr-fallback">QR Code 產生中...</div>
               )}
 
               <div className="sync-qr-actions">
                 <p className="tab-desc">
-                  用手機相機掃描左側 QR Code（或複製連結傳給自己），在新裝置打開後可選擇「智慧合併」，不會洗掉新裝置原本的資料。
+                  用手機相機掃描左側 QR Code（可點擊圖片全螢幕放大），或複製連結傳給自己，在新裝置打開後選擇「智慧合併」即會帶入。
                 </p>
+
+                {hasExtraHistory && (
+                  <label className="sync-qr-compact-toggle">
+                    <input
+                      type="checkbox"
+                      checked={compactQrOnly}
+                      onChange={(e) => setCompactQrOnly(e.target.checked)}
+                    />
+                    <span>
+                      精簡 QR（僅同步卡包、設定與登錄，不含速記／自訂地點）
+                    </span>
+                  </label>
+                )}
+
+                {syncUrl.length > 800 && (
+                  <div className="sync-qr-warn">
+                    <AlertTriangle size={14} />
+                    <span>
+                      資料較長（{syncUrl.length} 字元），若手機仍不好對焦，請點擊左側 QR 放大、勾選「精簡 QR」或直接「複製同步連結」。
+                    </span>
+                  </div>
+                )}
+
                 <div className="sync-btn-row">
                   <button
                     type="button"
@@ -298,6 +383,38 @@ export function UserSyncModal({
           </div>
         </div>
       </div>
+
+      {qrZoomOpen && qrDataUrl && (
+        <div
+          className="sync-qr-zoom-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="放大檢視同步 QR Code"
+          onClick={() => setQrZoomOpen(false)}
+        >
+          <div className="sync-qr-zoom-card" onClick={(e) => e.stopPropagation()}>
+            <div className="sync-qr-zoom-header">
+              <strong>手機相機對準下方 QR Code 掃描</strong>
+              <button
+                type="button"
+                className="modal-close-btn"
+                onClick={() => setQrZoomOpen(false)}
+                aria-label="關閉放大檢視"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <img
+              src={qrDataUrl}
+              alt="放大版跨裝置同步 QR Code"
+              className="sync-qr-zoom-img"
+            />
+            <p className="sync-qr-zoom-hint">
+              已啟用精簡壓縮編碼；若螢幕反光不易對焦，可調高螢幕亮度或點此背景關閉後改用「複製同步連結」。
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
