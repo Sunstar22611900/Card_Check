@@ -9,13 +9,17 @@ import type {
   PaymentMethod,
   RecommendationOutput,
   SpendContextMode,
+  SwitchPlanSuggestion,
   UserCardSettings,
 } from '../types/creditCard';
 import { getBaseRateInfo, getRuleConditionText, getRuleTitle } from './dataLoaders';
 import {
+  getCardPlanOptions,
   getEffectiveNetwork,
+  getEffectiveTier,
   getEffectiveTransitCard,
   matchesCardVariant,
+  matchesTierPatch,
 } from './userTracking';
 
 export interface MerchantSearchHit {
@@ -597,6 +601,20 @@ export function recommendForMerchant(
       : undefined;
 
     const matched: MatchedRuleOption[] = [];
+    const otherPlanMatches: MatchedRuleOption[] = [];
+
+    const selectedPlanName = isOwned ? ownedSetting?.selectedPlan : undefined;
+    const planOptions = getCardPlanOptions(card);
+    const activeTier = isOwned ? getEffectiveTier(card, ownedSetting) : undefined;
+    const activeTierPlan =
+      selectedPlanName && card.planMode === 'tier'
+        ? planOptions.find((p) => p.name === selectedPlanName)
+        : undefined;
+    const isExclusivePlanActive = Boolean(
+      selectedPlanName &&
+        card.planMode === 'exclusive' &&
+        planOptions.some((p) => p.name === selectedPlanName),
+    );
 
     for (const rule of card.rules) {
       if (isOwned && !matchesCardVariant(rule, card, ownedSetting)) {
@@ -615,35 +633,111 @@ export function recommendForMerchant(
         if (payments.length === 0) {
           continue;
         }
-        matched.push(
+
+        let adjusted: MatchedRuleOption =
           payments === evaluated.recommendedPayments
             ? evaluated
-            : { ...evaluated, recommendedPayments: payments },
-        );
+            : { ...evaluated, recommendedPayments: payments };
+
+        if (activeTier?.rulePatches) {
+          for (const patch of activeTier.rulePatches) {
+            if (matchesTierPatch(adjusted.ruleTitle, adjusted.sharedCapGroup, patch)) {
+              adjusted = {
+                ...adjusted,
+                rate: patch.rate ?? adjusted.rate,
+                maxRate: patch.maxRate ?? patch.rate ?? adjusted.maxRate,
+                maxEligibleSpend:
+                  patch.maxEligibleSpend !== undefined
+                    ? patch.maxEligibleSpend
+                    : adjusted.maxEligibleSpend,
+                maxRewardAmount:
+                  patch.maxRewardAmount !== undefined
+                    ? patch.maxRewardAmount
+                    : adjusted.maxRewardAmount,
+              };
+            }
+          }
+        }
+
+        if (activeTierPlan && adjusted.planName) {
+          const overrideRate = activeTierPlan.rateOverride ?? adjusted.rate;
+          adjusted = {
+            ...adjusted,
+            rate: overrideRate,
+            maxRate: overrideRate,
+            planName: activeTierPlan.name,
+            maxEligibleSpend:
+              activeTierPlan.maxEligibleSpendOverride ?? adjusted.maxEligibleSpend,
+            maxRewardAmount:
+              activeTierPlan.maxRewardAmountOverride ?? adjusted.maxRewardAmount,
+          };
+        }
+
+        if (
+          isExclusivePlanActive &&
+          adjusted.planName &&
+          adjusted.planName !== selectedPlanName
+        ) {
+          otherPlanMatches.push(adjusted);
+        } else {
+          matched.push(adjusted);
+        }
       }
     }
 
     const baseMatch = evaluateBaseRate(card, effectiveMerchant, isOverseasContext);
     if (baseMatch) {
-      matched.push(baseMatch);
+      let adjustedBase = baseMatch;
+      if (activeTier) {
+        const isOverseas = adjustedBase.matchType === 'base_overseas';
+        const overrideBase = isOverseas
+          ? activeTier.overseasBaseOverride
+          : activeTier.domesticBaseOverride;
+        if (typeof overrideBase === 'number') {
+          adjustedBase = {
+            ...adjustedBase,
+            rate: overrideBase,
+            maxRate: overrideBase,
+          };
+        }
+      }
+      matched.push(adjustedBase);
     }
 
-    matched.sort((a, b) => {
+    const sortRuleOptions = (a: MatchedRuleOption, b: MatchedRuleOption) => {
       if (b.rate !== a.rate) return b.rate - a.rate;
       if (b.maxRate !== a.maxRate) return b.maxRate - a.maxRate;
       return MATCH_PRIORITY[b.matchType] - MATCH_PRIORITY[a.matchType];
-    });
+    };
+
+    matched.sort(sortRuleOptions);
+    otherPlanMatches.sort(sortRuleOptions);
 
     const bestRule = matched[0] ?? null;
     const alternativeRules = matched.slice(1);
+    const effectiveRate = bestRule ? bestRule.rate : 0;
+
+    let switchPlanSuggestion: SwitchPlanSuggestion | undefined;
+    if (isExclusivePlanActive && otherPlanMatches.length > 0) {
+      const topOther = otherPlanMatches[0];
+      if (topOther.planName && topOther.rate > effectiveRate) {
+        switchPlanSuggestion = {
+          targetPlan: topOther.planName,
+          rate: topOther.rate,
+          maxRate: topOther.maxRate,
+          ruleTitle: topOther.ruleTitle,
+        };
+      }
+    }
 
     return {
       card,
       isOwned,
       bestRule,
       alternativeRules,
-      effectiveRate: bestRule ? bestRule.rate : 0,
+      effectiveRate,
       effectiveMaxRate: bestRule ? bestRule.maxRate : 0,
+      switchPlanSuggestion,
     };
   });
 

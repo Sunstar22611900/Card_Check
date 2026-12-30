@@ -378,6 +378,100 @@
       "悠遊卡",
       "icash 2.0",
       "無交通卡"
+    ],
+    "planMode": "exclusive",
+    "availablePlans": [
+      {
+        "name": "樂饗購",
+        "label": "樂饗購（餐飲/百貨/外送/藥妝）"
+      },
+      {
+        "name": "玩數位",
+        "label": "玩數位（電商/影音/AI工具）"
+      },
+      {
+        "name": "趣旅行",
+        "label": "趣旅行（海外/航空/高鐵/訂房）"
+      },
+      {
+        "name": "集精選",
+        "label": "集精選（全家/中油直營/IKEA）"
+      },
+      {
+        "name": "全支付",
+        "label": "全支付（全聯/大全聯/全支付）"
+      },
+      {
+        "name": "台塑家",
+        "label": "台塑家（7-11/全家/萊爾富/台塑加油）"
+      }
+    ],
+    "tierLabel": "權益等級",
+    "availableTiers": [
+      {
+        "name": "Level 1",
+        "label": "Level 1（未設自扣/繳費：2%）",
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "樂饗購",
+            "rate": 2,
+            "maxRate": 2
+          },
+          {
+            "matchTitleIncludes": "玩數位",
+            "rate": 2,
+            "maxRate": 2
+          },
+          {
+            "matchTitleIncludes": "趣旅行",
+            "rate": 2,
+            "maxRate": 2
+          }
+        ]
+      },
+      {
+        "name": "Level 2",
+        "label": "Level 2（App繳費或自扣：3%）",
+        "isDefault": true,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "樂饗購",
+            "rate": 3,
+            "maxRate": 3
+          },
+          {
+            "matchTitleIncludes": "玩數位",
+            "rate": 3,
+            "maxRate": 3
+          },
+          {
+            "matchTitleIncludes": "趣旅行",
+            "rate": 3,
+            "maxRate": 3
+          }
+        ]
+      },
+      {
+        "name": "Level 3",
+        "label": "Level 3（財管貴賓：3.3%）",
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "樂饗購",
+            "rate": 3.3,
+            "maxRate": 3.3
+          },
+          {
+            "matchTitleIncludes": "玩數位",
+            "rate": 3.3,
+            "maxRate": 3.3
+          },
+          {
+            "matchTitleIncludes": "趣旅行",
+            "rate": 3.3,
+            "maxRate": 3.3
+          }
+        ]
+      }
     ]
   },
   {
@@ -853,6 +947,95 @@
     "availableTransitCards": [
       "無交通卡",
       "悠遊卡"
+    ],
+    "planMode": "exclusive",
+    "availablePlans": [
+      {
+        "name": "天天刷",
+        "label": "天天刷（雙鐵/加油/藥妝/台新Pay超商）"
+      },
+      {
+        "name": "大筆刷",
+        "label": "大筆刷（百貨/居家/服飾）"
+      },
+      {
+        "name": "好饗刷",
+        "label": "好饗刷（餐飲/外送/影城）"
+      },
+      {
+        "name": "數趣刷",
+        "label": "數趣刷（網購/影音/AI）"
+      },
+      {
+        "name": "玩旅刷",
+        "label": "玩旅刷（海外/航空/訂房）"
+      },
+      {
+        "name": "Pay著刷",
+        "label": "Pay著刷（LINE Pay/台新Pay）"
+      },
+      {
+        "name": "假日刷",
+        "label": "假日刷（假日2%/保費1.3%）"
+      },
+      {
+        "name": "Chill刷",
+        "label": "Chill刷 2.0（路易莎/壽司郎/影音）"
+      }
+    ],
+    "tierLabel": "自扣等級",
+    "availableTiers": [
+      {
+        "name": "Level 1",
+        "label": "Level 1（未設台新自扣：1.3%）",
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "Chill 刷 2.0（10%",
+            "rate": 1.3,
+            "maxRate": 1.3
+          },
+          {
+            "matchTitleIncludes": "Chill 刷 2.0（5%",
+            "rate": 1.3,
+            "maxRate": 1.3
+          },
+          {
+            "matchTitleIncludes": "Pay著刷",
+            "rate": 1.3,
+            "maxRate": 1.3
+          },
+          {
+            "matchTitleIncludes": "天天刷",
+            "rate": 1.3,
+            "maxRate": 1.3
+          },
+          {
+            "matchTitleIncludes": "大筆刷",
+            "rate": 1.3,
+            "maxRate": 1.3
+          },
+          {
+            "matchTitleIncludes": "好饗刷",
+            "rate": 1.3,
+            "maxRate": 1.3
+          },
+          {
+            "matchTitleIncludes": "數趣刷",
+            "rate": 1.3,
+            "maxRate": 1.3
+          },
+          {
+            "matchTitleIncludes": "玩旅刷",
+            "rate": 1.3,
+            "maxRate": 1.3
+          }
+        ]
+      },
+      {
+        "name": "Level 2",
+        "label": "Level 2（已設台新自扣/新核卡：3.3%）",
+        "isDefault": true
+      }
     ]
   },
   {
@@ -1104,6 +1287,30 @@
       "悠遊卡",
       "icash 2.0",
       "無交通卡"
+    ],
+    "planMode": "tier",
+    "availablePlans": [
+      {
+        "name": "簡單選",
+        "label": "簡單選（3% / 月上限1,000點）",
+        "rateOverride": 3,
+        "maxEligibleSpendOverride": 50000,
+        "maxRewardAmountOverride": 1000
+      },
+      {
+        "name": "任意選",
+        "label": "任意選（3.5% / 月上限1,000點）",
+        "rateOverride": 3.5,
+        "maxEligibleSpendOverride": 40000,
+        "maxRewardAmountOverride": 1000
+      },
+      {
+        "name": "UP選",
+        "label": "UP選（4.5% / 月上限5,000點）",
+        "rateOverride": 4.5,
+        "maxEligibleSpendOverride": 142857,
+        "maxRewardAmountOverride": 5000
+      }
     ]
   },
   {
@@ -1271,6 +1478,97 @@
     "availableTransitCards": [
       "悠遊卡",
       "無交通卡"
+    ],
+    "tierLabel": "大戶等級",
+    "availableTiers": [
+      {
+        "name": "大大等級",
+        "label": "大大等級（未達30萬：國內1% / 國外2%）",
+        "domesticBaseOverride": 1,
+        "overseasBaseOverride": 2,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "國內一般消費",
+            "rate": 1,
+            "maxRate": 1,
+            "maxEligibleSpend": null,
+            "maxRewardAmount": null
+          },
+          {
+            "matchTitleIncludes": "國外一般消費",
+            "rate": 2,
+            "maxRate": 2,
+            "maxEligibleSpend": null,
+            "maxRewardAmount": null
+          },
+          {
+            "matchTitleIncludes": "悠遊卡自動加值",
+            "rate": 0,
+            "maxRate": 0,
+            "maxEligibleSpend": null,
+            "maxRewardAmount": null
+          }
+        ]
+      },
+      {
+        "name": "大戶等級",
+        "label": "大戶等級（月均30萬：國內3.5% / 國外4.5% / 上限1.6萬）",
+        "isDefault": true,
+        "domesticBaseOverride": 3.5,
+        "overseasBaseOverride": 4.5,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "國內一般消費",
+            "rate": 3.5,
+            "maxRate": 3.5,
+            "maxEligibleSpend": 16000,
+            "maxRewardAmount": 400
+          },
+          {
+            "matchTitleIncludes": "國外一般消費",
+            "rate": 4.5,
+            "maxRate": 4.5,
+            "maxEligibleSpend": 16000,
+            "maxRewardAmount": 400
+          },
+          {
+            "matchTitleIncludes": "悠遊卡自動加值",
+            "rate": 3,
+            "maxRate": 3,
+            "maxEligibleSpend": 16667,
+            "maxRewardAmount": 500
+          }
+        ]
+      },
+      {
+        "name": "大戶 Plus",
+        "label": "大戶 Plus（月均100萬+任務：國內5% / 國外6% / 上限2.5萬）",
+        "domesticBaseOverride": 5,
+        "overseasBaseOverride": 6,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "國內一般消費",
+            "rate": 5,
+            "maxRate": 5,
+            "maxEligibleSpend": 25000,
+            "maxRewardAmount": 1000
+          },
+          {
+            "matchTitleIncludes": "國外一般消費",
+            "rate": 6,
+            "maxRate": 6,
+            "maxEligibleSpend": 25000,
+            "maxRewardAmount": 1000
+          },
+          {
+            "matchTitleIncludes": "悠遊卡自動加值",
+            "rate": 5,
+            "maxRate": 5,
+            "maxEligibleSpend": 10000,
+            "maxRewardAmount": 500
+          }
+        ]
+      }
     ]
   },
   {
@@ -1739,6 +2037,42 @@
     "availableTransitCards": [
       "一卡通",
       "無交通卡"
+    ],
+    "tierLabel": "新舊戶資格",
+    "availableTiers": [
+      {
+        "name": "舊戶自扣",
+        "label": "舊戶自扣登錄（LINE Pay 2% / 偶數日7%）",
+        "isDefault": true,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "國內 LINE Pay",
+            "rate": 2,
+            "maxRate": 2
+          },
+          {
+            "matchTitleIncludes": "偶數日",
+            "rate": 7,
+            "maxRate": 7
+          }
+        ]
+      },
+      {
+        "name": "新戶前6個月",
+        "label": "新戶核卡前6個月（LINE Pay 8% / 偶數日13%）",
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "國內 LINE Pay",
+            "rate": 8,
+            "maxRate": 8
+          },
+          {
+            "matchTitleIncludes": "偶數日",
+            "rate": 13,
+            "maxRate": 13
+          }
+        ]
+      }
     ]
   },
   {
@@ -2158,6 +2492,60 @@
     "registrations": [],
     "availableTransitCards": [
       "無交通卡"
+    ],
+    "tierLabel": "自扣條件",
+    "availableTiers": [
+      {
+        "name": "未設滙豐自扣",
+        "label": "未設滙豐自扣（三大通路3.88% / 保費0.88%）",
+        "isDefault": true,
+        "domesticBaseOverride": 0.88,
+        "overseasBaseOverride": 0.88,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "國內餐廳",
+            "rate": 3.88,
+            "maxRate": 4.88
+          },
+          {
+            "matchTitleIncludes": "指定百貨",
+            "rate": 3.88,
+            "maxRate": 3.88
+          },
+          {
+            "matchTitleIncludes": "保險費",
+            "rate": 0.88,
+            "maxRate": 0.88
+          }
+        ]
+      },
+      {
+        "name": "已設滙豐自扣",
+        "label": "已設滙豐自扣（三大通路4.88% / 海外7國餐飲5.88% / 保費1.88%）",
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "國內餐廳",
+            "rate": 4.88,
+            "maxRate": 5.88,
+            "maxEligibleSpend": 20000,
+            "maxRewardAmount": 200
+          },
+          {
+            "matchTitleIncludes": "指定百貨",
+            "rate": 4.88,
+            "maxRate": 4.88,
+            "maxEligibleSpend": 20000,
+            "maxRewardAmount": 200
+          },
+          {
+            "matchTitleIncludes": "保險費",
+            "rate": 1.88,
+            "maxRate": 1.88,
+            "maxEligibleSpend": 20000,
+            "maxRewardAmount": 200
+          }
+        ]
+      }
     ]
   },
   {
@@ -2616,6 +3004,72 @@
     "availableTransitCards": [
       "悠遊卡",
       "無交通卡"
+    ],
+    "tierLabel": "DAWAY 資格",
+    "availableTiers": [
+      {
+        "name": "未達 DAWAY GO",
+        "label": "未達任務（國內0.5% / 國外2.5%）",
+        "domesticBaseOverride": 0.5,
+        "overseasBaseOverride": 2.5,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "國內 LINE Pay",
+            "rate": 0.5,
+            "maxRate": 0.5,
+            "maxEligibleSpend": null,
+            "maxRewardAmount": null
+          },
+          {
+            "matchTitleIncludes": "國外 LINE Pay",
+            "rate": 2.5,
+            "maxRate": 2.5,
+            "maxEligibleSpend": null,
+            "maxRewardAmount": null
+          }
+        ]
+      },
+      {
+        "name": "舊戶 DAWAY GO",
+        "label": "舊戶 DAWAY GO（國內LINE Pay 2% / 上限2萬）",
+        "isDefault": true,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "國內 LINE Pay",
+            "rate": 2,
+            "maxRate": 2,
+            "maxEligibleSpend": 20000,
+            "maxRewardAmount": 300
+          },
+          {
+            "matchTitleIncludes": "國外 LINE Pay",
+            "rate": 4,
+            "maxRate": 4,
+            "maxEligibleSpend": 20000,
+            "maxRewardAmount": 300
+          }
+        ]
+      },
+      {
+        "name": "新戶 DAWAY GO",
+        "label": "新戶 DAWAY GO（國內8% / 國外10% / 加碼上限8,333）",
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "國內 LINE Pay",
+            "rate": 8,
+            "maxRate": 8,
+            "maxEligibleSpend": 8333,
+            "maxRewardAmount": 500
+          },
+          {
+            "matchTitleIncludes": "國外 LINE Pay",
+            "rate": 10,
+            "maxRate": 10,
+            "maxEligibleSpend": 8333,
+            "maxRewardAmount": 500
+          }
+        ]
+      }
     ]
   },
   {
@@ -3325,6 +3779,38 @@
     "availableTransitCards": [
       "悠遊卡",
       "無交通卡"
+    ],
+    "tierLabel": "運動任務",
+    "availableTiers": [
+      {
+        "name": "未達運動任務",
+        "label": "僅自扣+電子帳單（國內外僅1%）",
+        "domesticBaseOverride": 1,
+        "overseasBaseOverride": 1,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "運動達標",
+            "rate": 1,
+            "maxRate": 1,
+            "maxEligibleSpend": null,
+            "maxRewardAmount": null
+          }
+        ]
+      },
+      {
+        "name": "達標10,000大卡",
+        "label": "運動達標1萬大卡（5% / 上限6,667）",
+        "isDefault": true,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "運動達標",
+            "rate": 5,
+            "maxRate": 5,
+            "maxEligibleSpend": 6667,
+            "maxRewardAmount": 200
+          }
+        ]
+      }
     ]
   },
   {
@@ -3537,6 +4023,51 @@
     "availableTransitCards": [
       "悠遊卡",
       "無交通卡"
+    ],
+    "tierLabel": "資產與資格",
+    "availableTiers": [
+      {
+        "name": "未達10萬門檻",
+        "label": "未達10萬往來（國內1% / 國外2%無上限）",
+        "domesticBaseOverride": 1,
+        "overseasBaseOverride": 2,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "精選通路",
+            "rate": 2,
+            "maxRate": 2,
+            "maxEligibleSpend": null,
+            "maxRewardAmount": null
+          }
+        ]
+      },
+      {
+        "name": "資產達10萬/大戶",
+        "label": "資產達10萬/大戶（精選6% / 上限2萬）",
+        "isDefault": true,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "精選通路",
+            "rate": 6,
+            "maxRate": 6,
+            "maxEligibleSpend": 20000,
+            "maxRewardAmount": 800
+          }
+        ]
+      },
+      {
+        "name": "新申辦綁AP/GP",
+        "label": "新申辦＋資產10萬（綁Apple/Google Pay 8% / 上限1萬）",
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "精選通路",
+            "rate": 8,
+            "maxRate": 8,
+            "maxEligibleSpend": 10000,
+            "maxRewardAmount": 200
+          }
+        ]
+      }
     ]
   },
   {
@@ -4140,6 +4671,56 @@
     ],
     "availableTransitCards": [
       "無交通卡"
+    ],
+    "tierLabel": "點數兌換條件",
+    "availableTiers": [
+      {
+        "name": "一般兌換",
+        "label": "一般兌換（指定通路3% / 保費1%）",
+        "isDefault": true,
+        "domesticBaseOverride": 1,
+        "overseasBaseOverride": 1,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "街口支付",
+            "rate": 3,
+            "maxRate": 3
+          },
+          {
+            "matchTitleIncludes": "指定網購",
+            "rate": 3,
+            "maxRate": 3
+          },
+          {
+            "matchTitleIncludes": "保險費",
+            "rate": 1,
+            "maxRate": 1
+          }
+        ]
+      },
+      {
+        "name": "30萬資產翻倍",
+        "label": "30萬資產＋滿5,000點翻倍（指定6% / 保費2%）",
+        "domesticBaseOverride": 2,
+        "overseasBaseOverride": 2,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "街口支付",
+            "rate": 6,
+            "maxRate": 6
+          },
+          {
+            "matchTitleIncludes": "指定網購",
+            "rate": 6,
+            "maxRate": 6
+          },
+          {
+            "matchTitleIncludes": "保險費",
+            "rate": 2,
+            "maxRate": 2
+          }
+        ]
+      }
     ]
   },
   {
@@ -4427,6 +5008,36 @@
       "一卡通",
       "悠遊卡",
       "無交通卡"
+    ],
+    "tierLabel": "卡別等級",
+    "availableTiers": [
+      {
+        "name": "一般版 M 卡",
+        "label": "一般版幸福 M 卡（不含高鐵 / 月上限5,000）",
+        "isDefault": true,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "指定交通",
+            "rate": 6,
+            "maxRate": 6,
+            "maxEligibleSpend": 5000,
+            "maxRewardAmount": 300
+          }
+        ]
+      },
+      {
+        "name": "M 世界卡",
+        "label": "聯邦 M 世界卡（含高鐵6% / 月上限2萬元）",
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "指定交通",
+            "rate": 6,
+            "maxRate": 6,
+            "maxEligibleSpend": 20000,
+            "maxRewardAmount": 1200
+          }
+        ]
+      }
     ]
   },
   {
@@ -4770,6 +5381,64 @@
     "registrations": [],
     "availableTransitCards": [
       "無交通卡"
+    ],
+    "tierLabel": "卡別等級",
+    "availableTiers": [
+      {
+        "name": "旅人輕旅卡",
+        "label": "輕旅卡（免年費：國內外20元/哩，約2%）",
+        "domesticBaseOverride": 2,
+        "overseasBaseOverride": 2,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "海外消費",
+            "rate": 2,
+            "maxRate": 2
+          },
+          {
+            "matchTitleIncludes": "國內一般消費",
+            "rate": 2,
+            "maxRate": 2
+          }
+        ]
+      },
+      {
+        "name": "旅人御璽卡",
+        "label": "御璽卡（年費2,500：海外15元/國內18元/哩）",
+        "isDefault": true,
+        "domesticBaseOverride": 2.2,
+        "overseasBaseOverride": 2.7,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "海外消費",
+            "rate": 2.7,
+            "maxRate": 2.7
+          },
+          {
+            "matchTitleIncludes": "國內一般消費",
+            "rate": 2.2,
+            "maxRate": 2.2
+          }
+        ]
+      },
+      {
+        "name": "旅人無限卡",
+        "label": "無限卡（年費8,000：海外10元/國內18元/哩）",
+        "domesticBaseOverride": 2.2,
+        "overseasBaseOverride": 4,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "海外消費",
+            "rate": 4,
+            "maxRate": 4
+          },
+          {
+            "matchTitleIncludes": "國內一般消費",
+            "rate": 2.2,
+            "maxRate": 2.2
+          }
+        ]
+      }
     ]
   },
   {
@@ -5079,6 +5748,36 @@
     "availableTransitCards": [
       "悠遊卡",
       "無交通卡"
+    ],
+    "tierLabel": "保費資格",
+    "availableTiers": [
+      {
+        "name": "既有卡友",
+        "label": "既有卡友（保費1.2%無上限）",
+        "isDefault": true,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "保費 1.2%",
+            "rate": 1.2,
+            "maxRate": 1.2,
+            "maxEligibleSpend": null,
+            "maxRewardAmount": null
+          }
+        ]
+      },
+      {
+        "name": "2027H1新卡登錄",
+        "label": "2027H1新卡登錄（最高4.2% / 加碼上限1萬）",
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "保費 1.2%",
+            "rate": 4.2,
+            "maxRate": 4.2,
+            "maxEligibleSpend": 10000,
+            "maxRewardAmount": 300
+          }
+        ]
+      }
     ]
   },
   {
@@ -5211,6 +5910,61 @@
     "availableTransitCards": [
       "悠遊卡",
       "無交通卡"
+    ],
+    "tierLabel": "卡別等級",
+    "availableTiers": [
+      {
+        "name": "御璽/極致御璽卡",
+        "label": "御璽/極致御璽（國內30元/哩，海外倍速）",
+        "isDefault": true,
+        "domesticBaseOverride": 1.33,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "長榮官網",
+            "rate": 2.7,
+            "maxRate": 2.7
+          },
+          {
+            "matchTitleIncludes": "國內一般消費",
+            "rate": 1.33,
+            "maxRate": 1.33
+          }
+        ]
+      },
+      {
+        "name": "無限卡",
+        "label": "無限卡（國內22元/哩，海外倍速）",
+        "domesticBaseOverride": 1.8,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "長榮官網",
+            "rate": 3.6,
+            "maxRate": 3.6
+          },
+          {
+            "matchTitleIncludes": "國內一般消費",
+            "rate": 1.8,
+            "maxRate": 1.8
+          }
+        ]
+      },
+      {
+        "name": "極致無限卡",
+        "label": "極致無限卡（國內20元/海外倍速10元/哩）",
+        "domesticBaseOverride": 2,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "長榮官網",
+            "rate": 4,
+            "maxRate": 4
+          },
+          {
+            "matchTitleIncludes": "國內一般消費",
+            "rate": 2,
+            "maxRate": 2
+          }
+        ]
+      }
     ]
   },
   {
@@ -5728,6 +6482,36 @@
       "悠遊卡",
       "一卡通",
       "無交通卡"
+    ],
+    "tierLabel": "新舊戶資格",
+    "availableTiers": [
+      {
+        "name": "舊戶",
+        "label": "舊戶（行動支付登錄3.5% / 月上限6,667）",
+        "isDefault": true,
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "六大行動支付",
+            "rate": 3.5,
+            "maxRate": 6,
+            "maxEligibleSpend": 6667,
+            "maxRewardAmount": 200
+          }
+        ]
+      },
+      {
+        "name": "新卡前3個月",
+        "label": "新卡核卡前3個月（行動支付9.5% / 上限2,222）",
+        "rulePatches": [
+          {
+            "matchTitleIncludes": "六大行動支付",
+            "rate": 9.5,
+            "maxRate": 12,
+            "maxEligibleSpend": 2222,
+            "maxRewardAmount": 200
+          }
+        ]
+      }
     ]
   }
 ]

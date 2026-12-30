@@ -1,6 +1,9 @@
 import type {
   CardDetail,
+  CardPlanOption,
   CardRegistrationItem,
+  CardTierOption,
+  CardTierRulePatch,
   RegistrationCheckMap,
   SpendLedgerEntry,
   TransitCardType,
@@ -185,4 +188,39 @@ export function getEligibleRegistrations(
 ): CardRegistrationItem[] {
   const list = card.registrations ?? [];
   return list.filter((item) => matchesCardVariant(item, card, setting));
+}
+
+export function getCardPlanOptions(card: CardDetail): CardPlanOption[] {
+  return Array.isArray(card.availablePlans) ? card.availablePlans : [];
+}
+
+export function getCardTierOptions(card: CardDetail): CardTierOption[] {
+  return Array.isArray(card.availableTiers) ? card.availableTiers : [];
+}
+
+export function getEffectiveTier(
+  card: CardDetail,
+  setting?: UserCardSetting,
+): CardTierOption | undefined {
+  const tiers = getCardTierOptions(card);
+  if (tiers.length === 0) return undefined;
+  if (setting?.selectedTier) {
+    const matched = tiers.find((t) => t.name === setting.selectedTier);
+    if (matched) return matched;
+  }
+  return tiers.find((t) => t.isDefault) ?? tiers[0];
+}
+
+export function matchesTierPatch(
+  ruleTitle: string,
+  sharedCapGroup: string | undefined,
+  patch: CardTierRulePatch,
+): boolean {
+  if (patch.matchSharedCapGroup && sharedCapGroup === patch.matchSharedCapGroup) {
+    return true;
+  }
+  if (patch.matchTitleIncludes && ruleTitle.includes(patch.matchTitleIncludes)) {
+    return true;
+  }
+  return false;
 }

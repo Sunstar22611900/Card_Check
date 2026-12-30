@@ -74,10 +74,39 @@ export interface CardRegistrationItem {
   requiredTransitCards?: TransitCardType[];
 }
 
+export interface CardPlanOption {
+  name: string;
+  label?: string;
+  rateOverride?: number;
+  maxEligibleSpendOverride?: number;
+  maxRewardAmountOverride?: number;
+}
+
+export interface CardTierRulePatch {
+  matchTitleIncludes?: string;
+  matchCategory?: string;
+  matchSharedCapGroup?: string;
+  rate?: number;
+  maxRate?: number;
+  maxEligibleSpend?: number | null;
+  maxRewardAmount?: number | null;
+}
+
+export interface CardTierOption {
+  name: string;
+  label: string;
+  isDefault?: boolean;
+  domesticBaseOverride?: number;
+  overseasBaseOverride?: number;
+  rulePatches?: CardTierRulePatch[];
+}
+
 export interface UserCardSetting {
   billingDay?: number;
   selectedNetwork?: string;
   selectedTransitCard?: TransitCardType;
+  selectedPlan?: string;
+  selectedTier?: string;
 }
 
 export type UserCardSettings = Record<string, UserCardSetting>;
@@ -184,6 +213,10 @@ export interface CardDetail {
   cycleType?: CycleType;
   cycleNote?: string;
   registrations?: CardRegistrationItem[];
+  planMode?: 'exclusive' | 'tier';
+  availablePlans?: CardPlanOption[];
+  tierLabel?: string;
+  availableTiers?: CardTierOption[];
 }
 
 export interface Merchant {
@@ -227,6 +260,13 @@ export interface MatchedRuleOption {
   requiredTransitCards?: TransitCardType[];
 }
 
+export interface SwitchPlanSuggestion {
+  targetPlan: string;
+  rate: number;
+  maxRate: number;
+  ruleTitle: string;
+}
+
 export interface CardRecommendation {
   card: CardDetail;
   isOwned: boolean;
@@ -234,6 +274,7 @@ export interface CardRecommendation {
   alternativeRules: MatchedRuleOption[];
   effectiveRate: number;
   effectiveMaxRate: number;
+  switchPlanSuggestion?: SwitchPlanSuggestion;
 }
 
 export interface RecommendationOutput {

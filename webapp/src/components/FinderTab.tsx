@@ -49,8 +49,11 @@ import {
 } from '../utils/billingCycle';
 import {
   getCardNetworks,
+  getCardPlanOptions,
+  getCardTierOptions,
   getCardTransitOptions,
   getEffectiveNetwork,
+  getEffectiveTier,
   getEffectiveTransitCard,
   getEligibleRegistrations,
   sumCycleSpend,
@@ -301,65 +304,150 @@ export function FinderTab({
   }, [recommendation, showAllOtherCards]);
 
   const renderOwnedTracker = (item: CardRecommendation) => {
-    const { card, bestRule, effectiveRate } = item;
+    const { card, bestRule, effectiveRate, switchPlanSuggestion } = item;
     const userSetting = cardSettings[card.id];
     const networks = getCardNetworks(card);
     const transitOpts = getCardTransitOptions(card);
+    const planOptions = getCardPlanOptions(card);
+    const tierOptions = getCardTierOptions(card);
+    const effectiveTier = getEffectiveTier(card, userSetting);
     const effectiveNet = getEffectiveNetwork(card, userSetting);
     const effectiveTransit = getEffectiveTransitCard(card, userSetting);
     const hasUnsetVariant =
       (networks.length > 1 && !effectiveNet) ||
       (transitOpts.length > 1 && !effectiveTransit);
 
+    const renderTierSwitcher = () => {
+      if (tierOptions.length === 0) return null;
+      return (
+        <div className="finder-tier-bar">
+          <label className="variant-select-label variant-plan-full">
+            <span>{card.tierLabel || '回饋等級'}：</span>
+            <select
+              className="variant-select"
+              value={effectiveTier?.name ?? ''}
+              onChange={(e) =>
+                onUpdateCardSetting(card.id, {
+                  selectedTier: e.target.value || undefined,
+                })
+              }
+              aria-label={`設定 ${card.name} ${card.tierLabel || '回饋等級'}`}
+            >
+              {tierOptions.map((tier) => (
+                <option key={tier.name} value={tier.name}>
+                  {tier.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      );
+    };
+
+    const renderPlanSwitcher = () => {
+      if (planOptions.length === 0) return null;
+      return (
+        <div className="finder-plan-bar">
+          <label className="variant-select-label variant-plan-full">
+            <span>目前方案：</span>
+            <select
+              className="variant-select"
+              value={userSetting?.selectedPlan ?? ''}
+              onChange={(e) =>
+                onUpdateCardSetting(card.id, {
+                  selectedPlan: e.target.value || undefined,
+                })
+              }
+              aria-label={`設定 ${card.name} 目前方案`}
+            >
+              <option value="">自動推薦最佳方案</option>
+              {planOptions.map((pl) => (
+                <option key={pl.name} value={pl.name}>
+                  {pl.label || pl.name}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          {switchPlanSuggestion && (
+            <div className="plan-switch-banner">
+              <span>
+                ⚠️ 目前「{userSetting?.selectedPlan}」無高回饋；改切「
+                <strong>{switchPlanSuggestion.targetPlan}</strong>」可享{' '}
+                <strong>{switchPlanSuggestion.rate}%</strong>
+              </span>
+              <button
+                type="button"
+                className="plan-switch-btn"
+                onClick={() =>
+                  onUpdateCardSetting(card.id, {
+                    selectedPlan: switchPlanSuggestion.targetPlan,
+                  })
+                }
+              >
+                改切為 {switchPlanSuggestion.targetPlan}
+              </button>
+            </div>
+          )}
+        </div>
+      );
+    };
+
     if (!bestRule) {
-      if (!hasUnsetVariant) return null;
+      if (!hasUnsetVariant && planOptions.length === 0 && tierOptions.length === 0) {
+        return null;
+      }
       return (
         <div className="tracker-box">
-          <div className="variant-selectors-row">
-            {networks.length > 1 && (
-              <label className="variant-select-label">
-                <span>卡別：</span>
-                <select
-                  className="variant-select"
-                  value={userSetting?.selectedNetwork ?? ''}
-                  onChange={(e) =>
-                    onUpdateCardSetting(card.id, {
-                      selectedNetwork: e.target.value || undefined,
-                    })
-                  }
-                >
-                  <option value="">請選擇卡別</option>
-                  {networks.map((net) => (
-                    <option key={net} value={net}>
-                      {net}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-            {transitOpts.length > 1 && (
-              <label className="variant-select-label">
-                <span>交通卡：</span>
-                <select
-                  className="variant-select"
-                  value={userSetting?.selectedTransitCard ?? ''}
-                  onChange={(e) =>
-                    onUpdateCardSetting(card.id, {
-                      selectedTransitCard:
-                        (e.target.value as TransitCardType) || undefined,
-                    })
-                  }
-                >
-                  <option value="">請選擇票證</option>
-                  {transitOpts.map((tr) => (
-                    <option key={tr} value={tr}>
-                      {tr}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-          </div>
+          {renderTierSwitcher()}
+          {renderPlanSwitcher()}
+          {hasUnsetVariant && (
+            <div className="variant-selectors-row">
+              {networks.length > 1 && !effectiveNet && (
+                <label className="variant-select-label">
+                  <span>卡別：</span>
+                  <select
+                    className="variant-select"
+                    value={userSetting?.selectedNetwork ?? ''}
+                    onChange={(e) =>
+                      onUpdateCardSetting(card.id, {
+                        selectedNetwork: e.target.value || undefined,
+                      })
+                    }
+                  >
+                    <option value="">請選擇卡別</option>
+                    {networks.map((net) => (
+                      <option key={net} value={net}>
+                        {net}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {transitOpts.length > 1 && !effectiveTransit && (
+                <label className="variant-select-label">
+                  <span>交通卡：</span>
+                  <select
+                    className="variant-select"
+                    value={userSetting?.selectedTransitCard ?? ''}
+                    onChange={(e) =>
+                      onUpdateCardSetting(card.id, {
+                        selectedTransitCard:
+                          (e.target.value as TransitCardType) || undefined,
+                      })
+                    }
+                  >
+                    <option value="">請選擇票證</option>
+                    {transitOpts.map((tr) => (
+                      <option key={tr} value={tr}>
+                        {tr}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+            </div>
+          )}
         </div>
       );
     }
@@ -428,6 +516,8 @@ export function FinderTab({
 
     return (
       <div className="tracker-box">
+        {renderTierSwitcher()}
+        {renderPlanSwitcher()}
         {(networks.length > 1 || transitOpts.length > 1 || effectiveNet || effectiveTransit) && (
           <div className="finder-variant-bar">
             <div className="variant-fixed-pills">
@@ -1398,7 +1488,7 @@ export function FinderTab({
                     className="btn btn-outline"
                     onClick={onGoToWallet}
                   >
-                    前往「我的卡包」選卡
+                    前往「推薦熱門卡片」挑選
                   </button>
                 </div>
               </div>
